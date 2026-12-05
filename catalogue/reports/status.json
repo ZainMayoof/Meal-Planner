@@ -1,0 +1,14 @@
+{
+  "recipeCount": 40,
+  "categoryCounts": {
+    "breakfast": 10,
+    "lunch": 15,
+    "dinner": 15
+  },
+  "ingredientCount": 61,
+  "productCount": 60,
+  "completeCostCount": 40,
+  "completeNutritionCount": 40,
+  "imageCount": 40,
+  "missingProductIngredients": []
+}
