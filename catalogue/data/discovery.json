@@ -1,0 +1,826 @@
+{
+  "checkedAt": "2026-12-05T13:42:37.410Z",
+  "retainedFields": "Only API recipe IDs, titles and image URLs; category and query are Cooked editorial metadata.",
+  "rows": [
+    {
+      "category": "breakfast",
+      "query": "banana pancakes",
+      "candidates": [
+        {
+          "id": 633998,
+          "title": "Banana Blueberry Pancakes",
+          "imageUrl": "https://img.spoonacular.com/recipes/633998-312x231.jpg"
+        },
+        {
+          "id": 1021260,
+          "title": "Simple Protein Pancakes",
+          "imageUrl": "https://img.spoonacular.com/recipes/1021260-312x231.jpg"
+        },
+        {
+          "id": 661758,
+          "title": "Strawberry Banana Stuffed Pancakes",
+          "imageUrl": "https://img.spoonacular.com/recipes/661758-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "breakfast",
+      "query": "blueberry pancakes",
+      "candidates": [
+        {
+          "id": 715638,
+          "title": "Fresh Blueberry Pancakes",
+          "imageUrl": "https://img.spoonacular.com/recipes/715638-312x231.jpg"
+        },
+        {
+          "id": 633998,
+          "title": "Banana Blueberry Pancakes",
+          "imageUrl": "https://img.spoonacular.com/recipes/633998-312x231.jpg"
+        },
+        {
+          "id": 649762,
+          "title": "Lemon Ricotta Blueberry Pancakes",
+          "imageUrl": "https://img.spoonacular.com/recipes/649762-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "breakfast",
+      "query": "avocado toast",
+      "candidates": [
+        {
+          "id": 803366,
+          "title": "Chipotle Fried Egg Avocado Toast",
+          "imageUrl": "https://img.spoonacular.com/recipes/803366-312x231.png"
+        }
+      ]
+    },
+    {
+      "category": "breakfast",
+      "query": "overnight oats",
+      "candidates": [
+        {
+          "id": 1697783,
+          "title": "Tiramisu Overnight Oats",
+          "imageUrl": "https://img.spoonacular.com/recipes/1697783-312x231.jpg"
+        },
+        {
+          "id": 639303,
+          "title": "Chocolatey Overnight Oats with Strawberries",
+          "imageUrl": "https://img.spoonacular.com/recipes/639303-312x231.jpg"
+        },
+        {
+          "id": 639131,
+          "title": "Chocolate Overnight Oats & Berries",
+          "imageUrl": "https://img.spoonacular.com/recipes/639131-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "breakfast",
+      "query": "french toast",
+      "candidates": [
+        {
+          "id": 657306,
+          "title": "Pumpkin French Toast",
+          "imageUrl": "https://img.spoonacular.com/recipes/657306-312x231.jpg"
+        },
+        {
+          "id": 661071,
+          "title": "Spicy Coconut French Toast",
+          "imageUrl": "https://img.spoonacular.com/recipes/661071-312x231.jpg"
+        },
+        {
+          "id": 636588,
+          "title": "Butternut Squash French Toast",
+          "imageUrl": "https://img.spoonacular.com/recipes/636588-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "breakfast",
+      "query": "shakshuka",
+      "candidates": []
+    },
+    {
+      "category": "breakfast",
+      "query": "spinach omelette",
+      "candidates": [
+        {
+          "id": 1697687,
+          "title": "Spinach Mushroom Omelette with Parmesan",
+          "imageUrl": "https://img.spoonacular.com/recipes/1697687-312x231.jpg"
+        },
+        {
+          "id": 650239,
+          "title": "Loaded Veggie Omelet",
+          "imageUrl": "https://img.spoonacular.com/recipes/650239-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "breakfast",
+      "query": "apple oatmeal",
+      "candidates": [
+        {
+          "id": 655212,
+          "title": "Peanut Butter and Apple Oatmeal Breakfast Bars",
+          "imageUrl": "https://img.spoonacular.com/recipes/655212-312x231.jpg"
+        },
+        {
+          "id": 638604,
+          "title": "Chilled Swiss Oatmeal",
+          "imageUrl": "https://img.spoonacular.com/recipes/638604-312x231.jpg"
+        },
+        {
+          "id": 647261,
+          "title": "Honey Nut Raspberry Baked Oatmeal",
+          "imageUrl": "https://img.spoonacular.com/recipes/647261-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "breakfast",
+      "query": "breakfast burrito",
+      "candidates": [
+        {
+          "id": 634882,
+          "title": "Best Breakfast Burrito",
+          "imageUrl": "https://img.spoonacular.com/recipes/634882-312x231.jpg"
+        },
+        {
+          "id": 1096058,
+          "title": "Sausage and Egg Breakfast Burrito",
+          "imageUrl": "https://img.spoonacular.com/recipes/1096058-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "breakfast",
+      "query": "yogurt",
+      "candidates": [
+        {
+          "id": 665540,
+          "title": "Yogurt Cake",
+          "imageUrl": "https://img.spoonacular.com/recipes/665540-312x231.jpg"
+        },
+        {
+          "id": 652111,
+          "title": "Mixed Berry Yogurt with Almonds",
+          "imageUrl": "https://img.spoonacular.com/recipes/652111-312x231.jpg"
+        },
+        {
+          "id": 634834,
+          "title": "Benedictine Yogurt Cake",
+          "imageUrl": "https://img.spoonacular.com/recipes/634834-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "chicken rice",
+      "candidates": [
+        {
+          "id": 637996,
+          "title": "Chicken Brown \"Fried\" Rice",
+          "imageUrl": "https://img.spoonacular.com/recipes/637996-312x231.jpg"
+        },
+        {
+          "id": 1095990,
+          "title": "Chicken Enchilada Rice Casserole",
+          "imageUrl": "https://img.spoonacular.com/recipes/1095990-312x231.jpg"
+        },
+        {
+          "id": 1096017,
+          "title": "Mexican Chicken & Rice Bowl",
+          "imageUrl": "https://img.spoonacular.com/recipes/1096017-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "chicken salad",
+      "candidates": [
+        {
+          "id": 633132,
+          "title": "Avocado Chicken Salad",
+          "imageUrl": "https://img.spoonacular.com/recipes/633132-312x231.jpg"
+        },
+        {
+          "id": 650378,
+          "title": "Curry Chicken Salad",
+          "imageUrl": "https://img.spoonacular.com/recipes/650378-312x231.jpg"
+        },
+        {
+          "id": 632821,
+          "title": "Asian Chicken Salad",
+          "imageUrl": "https://img.spoonacular.com/recipes/632821-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "chicken pasta",
+      "candidates": [
+        {
+          "id": 638245,
+          "title": "Chicken Pasta With Anchovy Rosemary Sauce",
+          "imageUrl": "https://img.spoonacular.com/recipes/638245-312x231.jpg"
+        },
+        {
+          "id": 645651,
+          "title": "Grilled Chicken Pasta With Gorgonzola Walnut Cream Sauce",
+          "imageUrl": "https://img.spoonacular.com/recipes/645651-312x231.jpg"
+        },
+        {
+          "id": 654913,
+          "title": "Pasta With Chicken and Mushrooms",
+          "imageUrl": "https://img.spoonacular.com/recipes/654913-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "tuna pasta",
+      "candidates": [
+        {
+          "id": 648279,
+          "title": "Italian Tuna Pasta",
+          "imageUrl": "https://img.spoonacular.com/recipes/648279-312x231.jpg"
+        },
+        {
+          "id": 654959,
+          "title": "Pasta With Tuna",
+          "imageUrl": "https://img.spoonacular.com/recipes/654959-312x231.jpg"
+        },
+        {
+          "id": 1095769,
+          "title": "Mediterranean-inspired Tuna Almond Whole-wheat Spaghetti",
+          "imageUrl": "https://img.spoonacular.com/recipes/1095769-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "shawarma",
+      "candidates": []
+    },
+    {
+      "category": "lunch",
+      "query": "chickpea salad",
+      "candidates": [
+        {
+          "id": 652423,
+          "title": "Moroccan Couscous and Chickpea Salad",
+          "imageUrl": "https://img.spoonacular.com/recipes/652423-312x231.jpg"
+        },
+        {
+          "id": 658025,
+          "title": "Butternut Squash, Red Onion and Chickpea Salad",
+          "imageUrl": "https://img.spoonacular.com/recipes/658025-312x231.jpg"
+        },
+        {
+          "id": 716004,
+          "title": "Quinoa and Chickpea Salad with Sun-Dried Tomatoes and Dried Cherries",
+          "imageUrl": "https://img.spoonacular.com/recipes/716004-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "chicken fried rice",
+      "candidates": [
+        {
+          "id": 716361,
+          "title": "Stir Fried Quinoa, Brown Rice and Chicken Breast",
+          "imageUrl": "https://img.spoonacular.com/recipes/716361-312x231.jpg"
+        },
+        {
+          "id": 637996,
+          "title": "Chicken Brown \"Fried\" Rice",
+          "imageUrl": "https://img.spoonacular.com/recipes/637996-312x231.jpg"
+        },
+        {
+          "id": 649048,
+          "title": "Korean Extra Crispy Fried Chicken",
+          "imageUrl": "https://img.spoonacular.com/recipes/649048-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "burrito bowl",
+      "candidates": []
+    },
+    {
+      "category": "lunch",
+      "query": "shrimp pasta",
+      "candidates": [
+        {
+          "id": 644212,
+          "title": "Garlic & Shrimp Pasta",
+          "imageUrl": "https://img.spoonacular.com/recipes/644212-312x231.jpg"
+        },
+        {
+          "id": 643564,
+          "title": "Fresh Pesto Shrimp Pasta",
+          "imageUrl": "https://img.spoonacular.com/recipes/643564-312x231.jpg"
+        },
+        {
+          "id": 659988,
+          "title": "Shrimp pasta with white wine tomato cream sauce",
+          "imageUrl": "https://img.spoonacular.com/recipes/659988-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "chicken fajitas",
+      "candidates": [
+        {
+          "id": 638085,
+          "title": "Chicken Fajitas By Mommie Cooks",
+          "imageUrl": "https://img.spoonacular.com/recipes/638085-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "tomato mozzarella pasta",
+      "candidates": [
+        {
+          "id": 633766,
+          "title": "Baked Rigatoni",
+          "imageUrl": "https://img.spoonacular.com/recipes/633766-312x231.jpg"
+        },
+        {
+          "id": 1096014,
+          "title": "Spaghetti Squash Boats",
+          "imageUrl": "https://img.spoonacular.com/recipes/1096014-312x231.jpg"
+        },
+        {
+          "id": 633765,
+          "title": "Baked Rigatoni With Sausage",
+          "imageUrl": "https://img.spoonacular.com/recipes/633765-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "teriyaki chicken",
+      "candidates": [
+        {
+          "id": 653973,
+          "title": "Orange Teriyaki Chicken",
+          "imageUrl": "https://img.spoonacular.com/recipes/653973-312x231.jpg"
+        },
+        {
+          "id": 638382,
+          "title": "Chicken Teriyaki with Soba Noodles",
+          "imageUrl": "https://img.spoonacular.com/recipes/638382-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "tuna sandwich",
+      "candidates": [
+        {
+          "id": 1697751,
+          "title": "Ridiculously Easy Gourmet Tuna Sandwich",
+          "imageUrl": "https://img.spoonacular.com/recipes/1697751-312x231.jpg"
+        },
+        {
+          "id": 663931,
+          "title": "Tuna Mexi Melts",
+          "imageUrl": "https://img.spoonacular.com/recipes/663931-312x231.jpg"
+        },
+        {
+          "id": 1095945,
+          "title": "Tuna Sandwich Savory Cake (Swedish Smörgåstårta)",
+          "imageUrl": "https://img.spoonacular.com/recipes/1095945-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "vegetable fried rice",
+      "candidates": [
+        {
+          "id": 642138,
+          "title": "Easy Vegetable Fried Rice",
+          "imageUrl": "https://img.spoonacular.com/recipes/642138-312x231.jpg"
+        },
+        {
+          "id": 716426,
+          "title": "Cauliflower, Brown Rice, and Vegetable Fried Rice",
+          "imageUrl": "https://img.spoonacular.com/recipes/716426-312x231.jpg"
+        },
+        {
+          "id": 716311,
+          "title": "Mango Fried Rice",
+          "imageUrl": "https://img.spoonacular.com/recipes/716311-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "greek chicken",
+      "candidates": [
+        {
+          "id": 645384,
+          "title": "Greek Yogurt Chicken Salad",
+          "imageUrl": "https://img.spoonacular.com/recipes/645384-312x231.jpg"
+        },
+        {
+          "id": 879449,
+          "title": "Cranberry Pecan Greek Yogurt Chicken Salad",
+          "imageUrl": "https://img.spoonacular.com/recipes/879449-312x231.png"
+        },
+        {
+          "id": 1098350,
+          "title": "Light Greek Lemon Chicken Orzo Soup",
+          "imageUrl": "https://img.spoonacular.com/recipes/1098350-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "bolognese",
+      "candidates": [
+        {
+          "id": 633068,
+          "title": "Authentic Bolognese Sauce",
+          "imageUrl": "https://img.spoonacular.com/recipes/633068-312x231.jpg"
+        },
+        {
+          "id": 634900,
+          "title": "Best Ever Bolognese Sauce",
+          "imageUrl": "https://img.spoonacular.com/recipes/634900-312x231.jpg"
+        },
+        {
+          "id": 652819,
+          "title": "My \"Secret\" Bolognese Sauce",
+          "imageUrl": "https://img.spoonacular.com/recipes/652819-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "lemon salmon",
+      "candidates": [
+        {
+          "id": 660926,
+          "title": "Spice-Rubbed Lemon Barbecue Salmon",
+          "imageUrl": "https://img.spoonacular.com/recipes/660926-312x231.jpg"
+        },
+        {
+          "id": 660490,
+          "title": "Sockeye Salmon on Kiwi & Lemon Puree",
+          "imageUrl": "https://img.spoonacular.com/recipes/660490-312x231.jpg"
+        },
+        {
+          "id": 660368,
+          "title": "Smoked Salmon Eggs Benedict With Lemon Dill Hollandaise",
+          "imageUrl": "https://img.spoonacular.com/recipes/660368-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "chicken tikka",
+      "candidates": [
+        {
+          "id": 658967,
+          "title": "Saffron Chicken Tikka",
+          "imageUrl": "https://img.spoonacular.com/recipes/658967-312x231.jpg"
+        },
+        {
+          "id": 641908,
+          "title": "Easy Chicken Tikka Masala",
+          "imageUrl": "https://img.spoonacular.com/recipes/641908-312x231.jpg"
+        },
+        {
+          "id": 640621,
+          "title": "Creamy Chicken Tikka Masala",
+          "imageUrl": "https://img.spoonacular.com/recipes/640621-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "beef stir fry",
+      "candidates": [
+        {
+          "id": 644554,
+          "title": "Ginger Beef Stir Fry",
+          "imageUrl": "https://img.spoonacular.com/recipes/644554-312x231.jpg"
+        },
+        {
+          "id": 634710,
+          "title": "Beef Teriyaki Stir Fry",
+          "imageUrl": "https://img.spoonacular.com/recipes/634710-312x231.jpg"
+        },
+        {
+          "id": 638549,
+          "title": "Chili and Garlic Spiced Beef and Broccoli Stir Fry",
+          "imageUrl": "https://img.spoonacular.com/recipes/638549-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "chicken mushroom",
+      "candidates": [
+        {
+          "id": 654913,
+          "title": "Pasta With Chicken and Mushrooms",
+          "imageUrl": "https://img.spoonacular.com/recipes/654913-312x231.jpg"
+        },
+        {
+          "id": 655582,
+          "title": "Penne Pasta With Chicken And Mushrooms",
+          "imageUrl": "https://img.spoonacular.com/recipes/655582-312x231.jpg"
+        },
+        {
+          "id": 638375,
+          "title": "Chicken Tarragon With Eryngii Mushroom",
+          "imageUrl": "https://img.spoonacular.com/recipes/638375-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "mushroom pasta",
+      "candidates": [
+        {
+          "id": 639337,
+          "title": "Chorizo, Bacon, Mushroom and Pea Pasta",
+          "imageUrl": "https://img.spoonacular.com/recipes/639337-312x231.jpg"
+        },
+        {
+          "id": 652610,
+          "title": "Mushroom & Sundried Tomato Pasta",
+          "imageUrl": "https://img.spoonacular.com/recipes/652610-312x231.jpg"
+        },
+        {
+          "id": 652130,
+          "title": "Mixed Mushroom Sauce Over Tagliatelle Pasta",
+          "imageUrl": "https://img.spoonacular.com/recipes/652130-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "chicken burger",
+      "candidates": [
+        {
+          "id": 1697575,
+          "title": "Crispy Chicken Burger",
+          "imageUrl": "https://img.spoonacular.com/recipes/1697575-312x231.jpg"
+        },
+        {
+          "id": 632300,
+          "title": "Amazing Chicken Burgers",
+          "imageUrl": "https://img.spoonacular.com/recipes/632300-312x231.jpg"
+        },
+        {
+          "id": 638566,
+          "title": "Chili Lime Chicken Burgers",
+          "imageUrl": "https://img.spoonacular.com/recipes/638566-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "beef tacos",
+      "candidates": [
+        {
+          "id": 1505411,
+          "title": "Ground Beef Street Tacos",
+          "imageUrl": "https://img.spoonacular.com/recipes/1505411-312x231.jpg"
+        },
+        {
+          "id": 1063645,
+          "title": "The Secret to Easy Skillet Filet Mignon Steak Tacos",
+          "imageUrl": "https://img.spoonacular.com/recipes/1063645-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "lentil soup",
+      "candidates": [
+        {
+          "id": 652393,
+          "title": "Moosewood Lentil Soup",
+          "imageUrl": "https://img.spoonacular.com/recipes/652393-312x231.jpg"
+        },
+        {
+          "id": 715415,
+          "title": "Red Lentil Soup with Chicken and Turnips",
+          "imageUrl": "https://img.spoonacular.com/recipes/715415-312x231.jpg"
+        },
+        {
+          "id": 649405,
+          "title": "Lebanese Lentil Soup",
+          "imageUrl": "https://img.spoonacular.com/recipes/649405-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "chicken quesadilla",
+      "candidates": [
+        {
+          "id": 732255,
+          "title": "Cheesy Cowboy Quesadillas",
+          "imageUrl": "https://img.spoonacular.com/recipes/732255-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "chicken potatoes",
+      "candidates": [
+        {
+          "id": 663824,
+          "title": "Trinidadian Chicken Potato Curry",
+          "imageUrl": "https://img.spoonacular.com/recipes/663824-312x231.jpg"
+        },
+        {
+          "id": 660220,
+          "title": "Skillet Roasted Chicken & Potatoes",
+          "imageUrl": "https://img.spoonacular.com/recipes/660220-312x231.jpg"
+        },
+        {
+          "id": 646651,
+          "title": "Herb chicken with sweet potato mash and sautéed broccoli",
+          "imageUrl": "https://img.spoonacular.com/recipes/646651-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "chickpea curry",
+      "candidates": [
+        {
+          "id": 638496,
+          "title": "Chickpea and Pumpkin Curry",
+          "imageUrl": "https://img.spoonacular.com/recipes/638496-312x231.jpg"
+        },
+        {
+          "id": 641072,
+          "title": "Curried Chickpeas and Vegetables",
+          "imageUrl": "https://img.spoonacular.com/recipes/641072-312x231.jpg"
+        },
+        {
+          "id": 637426,
+          "title": "Channa-Chickpea, Potato & Cauliflower Curry",
+          "imageUrl": "https://img.spoonacular.com/recipes/637426-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "meatballs",
+      "candidates": [
+        {
+          "id": 632851,
+          "title": "Asian Meatballs",
+          "imageUrl": "https://img.spoonacular.com/recipes/632851-312x231.jpg"
+        },
+        {
+          "id": 637690,
+          "title": "Cheesy Turkey Meatballs",
+          "imageUrl": "https://img.spoonacular.com/recipes/637690-312x231.jpg"
+        },
+        {
+          "id": 632891,
+          "title": "Asian Style Meatballs",
+          "imageUrl": "https://img.spoonacular.com/recipes/632891-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "honey chicken",
+      "candidates": [
+        {
+          "id": 649503,
+          "title": "Lemon and Honey Chicken",
+          "imageUrl": "https://img.spoonacular.com/recipes/649503-312x231.jpg"
+        },
+        {
+          "id": 647201,
+          "title": "Honey Citrus Chicken",
+          "imageUrl": "https://img.spoonacular.com/recipes/647201-312x231.jpg"
+        },
+        {
+          "id": 632840,
+          "title": "Asian Honey-Glazed Chicken",
+          "imageUrl": "https://img.spoonacular.com/recipes/632840-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "dinner",
+      "query": "vegetable pizza",
+      "candidates": [
+        {
+          "id": 662264,
+          "title": "summer vegetable pizza",
+          "imageUrl": "https://img.spoonacular.com/recipes/662264-312x231.jpg"
+        },
+        {
+          "id": 716300,
+          "title": "Plantain Pizza",
+          "imageUrl": "https://img.spoonacular.com/recipes/716300-312x231.jpg"
+        },
+        {
+          "id": 647124,
+          "title": "Homemade Thin Crust Pizza + Pesto + Potato",
+          "imageUrl": "https://img.spoonacular.com/recipes/647124-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "breakfast",
+      "query": "eggs tomato",
+      "candidates": [
+        {
+          "id": 656486,
+          "title": "Poached eggs in tomatoes",
+          "imageUrl": "https://img.spoonacular.com/recipes/656486-312x231.jpg"
+        },
+        {
+          "id": 656481,
+          "title": "Poached Egg With Spinach and Tomato",
+          "imageUrl": "https://img.spoonacular.com/recipes/656481-312x231.jpg"
+        },
+        {
+          "id": 716432,
+          "title": "Finger Foods: Frittata Muffins",
+          "imageUrl": "https://img.spoonacular.com/recipes/716432-312x231.jpg"
+        },
+        {
+          "id": 662276,
+          "title": "Sun Dried Tomato and Herb Baked Eggs",
+          "imageUrl": "https://img.spoonacular.com/recipes/662276-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "chicken wrap",
+      "candidates": [
+        {
+          "id": 654390,
+          "title": "Palestinian Chicken Wraps",
+          "imageUrl": "https://img.spoonacular.com/recipes/654390-312x231.jpg"
+        },
+        {
+          "id": 1096273,
+          "title": "Chicken Lettuce Wraps",
+          "imageUrl": "https://img.spoonacular.com/recipes/1096273-312x231.jpg"
+        },
+        {
+          "id": 651585,
+          "title": "Mexican Chicken Lettuce Wraps",
+          "imageUrl": "https://img.spoonacular.com/recipes/651585-312x231.jpg"
+        },
+        {
+          "id": 638074,
+          "title": "Chicken Enchilada Salad Wraps",
+          "imageUrl": "https://img.spoonacular.com/recipes/638074-312x231.jpg"
+        }
+      ]
+    },
+    {
+      "category": "lunch",
+      "query": "beef rice",
+      "candidates": [
+        {
+          "id": 649030,
+          "title": "Korean Beef Rice Bowl",
+          "imageUrl": "https://img.spoonacular.com/recipes/649030-312x231.jpg"
+        },
+        {
+          "id": 641111,
+          "title": "Curry Beef Over Rice Noodles",
+          "imageUrl": "https://img.spoonacular.com/recipes/641111-312x231.jpg"
+        },
+        {
+          "id": 1000566,
+          "title": "Easy Instant Pot Beef Tips and Rice",
+          "imageUrl": "https://img.spoonacular.com/recipes/1000566-312x231.jpg"
+        },
+        {
+          "id": 636812,
+          "title": "California Wild Rice & Beef Cabbage Wrap With Crunchy Ricotta Cheese",
+          "imageUrl": "https://img.spoonacular.com/recipes/636812-312x231.jpg"
+        }
+      ]
+    }
+  ]
+}

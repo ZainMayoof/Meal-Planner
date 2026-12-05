@@ -1,0 +1,3068 @@
+[
+  {
+    "id": "cooked-01",
+    "title": "Banana blueberry pancakes",
+    "primaryCategory": "breakfast",
+    "eligibleMeals": [
+      "breakfast"
+    ],
+    "servings": 2,
+    "servingDescription": "Four small pancakes",
+    "estimatedMinutes": 20,
+    "source": {
+      "spoonacularId": 633998,
+      "title": "Banana Blueberry Pancakes",
+      "url": "https://spoonacular.com/recipes/banana-blueberry-pancakes-633998",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "flour",
+        "grams": 100.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "egg",
+        "grams": 50.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "milk",
+        "grams": 120.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "banana",
+        "grams": 100.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "blueberry",
+        "grams": 80.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "baking-powder",
+        "grams": 4.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 8.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Mash the banana; beat in the egg and milk.",
+      "Stir flour and baking powder together, then fold into the wet mixture with the blueberries.",
+      "Brush a nonstick pan with the measured oil. Cook eight small pancakes over medium heat, about 2 minutes per side, until the centres are set."
+    ],
+    "allergens": [
+      "egg",
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-01-photo"
+  },
+  {
+    "id": "cooked-02",
+    "title": "Blueberry pancakes",
+    "primaryCategory": "breakfast",
+    "eligibleMeals": [
+      "breakfast"
+    ],
+    "servings": 2,
+    "servingDescription": "Four small pancakes",
+    "estimatedMinutes": 20,
+    "source": {
+      "spoonacularId": 715638,
+      "title": "Fresh Blueberry Pancakes",
+      "url": "https://spoonacular.com/recipes/fresh-blueberry-pancakes-715638",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "flour",
+        "grams": 110.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "egg",
+        "grams": 50.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "milk",
+        "grams": 150.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "blueberry",
+        "grams": 120.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "baking-powder",
+        "grams": 4.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "sugar",
+        "grams": 10.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 8.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Mix flour, baking powder and sugar in a bowl.",
+      "Beat egg with milk, stir into the dry ingredients and fold in blueberries.",
+      "Use the oil to grease a medium-hot pan. Cook eight pancakes until bubbles form, then flip and cook until set."
+    ],
+    "allergens": [
+      "egg",
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-02-photo"
+  },
+  {
+    "id": "cooked-03",
+    "title": "Avocado egg toast",
+    "primaryCategory": "breakfast",
+    "eligibleMeals": [
+      "breakfast"
+    ],
+    "servings": 2,
+    "servingDescription": "Two small toast slices with one egg",
+    "estimatedMinutes": 15,
+    "source": {
+      "spoonacularId": 803366,
+      "title": "Chipotle Fried Egg Avocado Toast",
+      "url": "https://spoonacular.com/recipes/chipotle-fried-egg-avocado-toast-803366",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "bread",
+        "grams": 120.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "avocado",
+        "grams": 140.0,
+        "preparation": "raw flesh"
+      },
+      {
+        "ingredientId": "egg",
+        "grams": 100.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 5.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "lemon",
+        "grams": 10.0,
+        "preparation": "fresh squeezed"
+      },
+      {
+        "ingredientId": "paprika",
+        "grams": 1.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 1.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Toast four small slices of bread totalling the listed weight.",
+      "Mash avocado with lemon, paprika and salt; spread over toast.",
+      "Heat the oil in a pan and cook two eggs until whites and yolks are firm. Divide between the toast."
+    ],
+    "allergens": [
+      "egg",
+      "wheat"
+    ],
+    "imageId": "cooked-03-photo"
+  },
+  {
+    "id": "cooked-04",
+    "title": "Chocolate strawberry overnight oats",
+    "primaryCategory": "breakfast",
+    "eligibleMeals": [
+      "breakfast"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 490,
+    "source": {
+      "spoonacularId": 639303,
+      "title": "Chocolatey Overnight Oats with Strawberries",
+      "url": "https://spoonacular.com/recipes/chocolatey-overnight-oats-with-strawberries-639303",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "oats",
+        "grams": 100.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "milk",
+        "grams": 200.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "yogurt",
+        "grams": 120.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "cocoa",
+        "grams": 10.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "strawberry",
+        "grams": 160.0,
+        "preparation": "hulled raw"
+      },
+      {
+        "ingredientId": "honey",
+        "grams": 12.0,
+        "preparation": "ready to eat"
+      }
+    ],
+    "instructions": [
+      "Combine oats, milk, yogurt, cocoa and honey in a covered container.",
+      "Refrigerate for at least 8 hours.",
+      "Wash and hull the strawberries, slice, then divide oats and fruit between two servings."
+    ],
+    "allergens": [
+      "milk"
+    ],
+    "imageId": "cooked-04-photo"
+  },
+  {
+    "id": "cooked-05",
+    "title": "Pumpkin French toast",
+    "primaryCategory": "breakfast",
+    "eligibleMeals": [
+      "breakfast"
+    ],
+    "servings": 2,
+    "servingDescription": "Two slices",
+    "estimatedMinutes": 45,
+    "source": {
+      "spoonacularId": 657306,
+      "title": "Pumpkin French Toast",
+      "url": "https://spoonacular.com/recipes/pumpkin-french-toast-657306",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "bread",
+        "grams": 140.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "egg",
+        "grams": 100.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "milk",
+        "grams": 80.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "pumpkin",
+        "grams": 100.0,
+        "preparation": "boiled, drained and mashed; weigh after cooking"
+      },
+      {
+        "ingredientId": "cinnamon",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 8.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "honey",
+        "grams": 12.0,
+        "preparation": "ready to eat"
+      }
+    ],
+    "instructions": [
+      "For the puree, peel and deseed fresh pumpkin. Cut into cubes, boil in water for 15-20 minutes until tender, drain thoroughly and mash smooth. Weigh the required cooked amount and let it cool before using.",
+      "Whisk eggs, milk, pumpkin and cinnamon in a shallow dish.",
+      "Soak four slices of bread briefly on each side, sharing all the mixture between them.",
+      "Oil a nonstick pan and cook over medium-low heat, about 3 minutes each side, until the egg mixture is fully set. Divide and drizzle with honey."
+    ],
+    "allergens": [
+      "egg",
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-05-photo"
+  },
+  {
+    "id": "cooked-06",
+    "title": "Eggs in tomato sauce",
+    "primaryCategory": "breakfast",
+    "eligibleMeals": [
+      "breakfast"
+    ],
+    "servings": 2,
+    "servingDescription": "Two eggs with half the sauce and bread",
+    "estimatedMinutes": 30,
+    "source": {
+      "spoonacularId": 656486,
+      "title": "Poached eggs in tomatoes",
+      "url": "https://spoonacular.com/recipes/poached-eggs-in-tomatoes-656486",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "egg",
+        "grams": 200.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 400.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 100.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "pepper",
+        "grams": 100.0,
+        "preparation": "raw deseeded"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "cumin",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "bread",
+        "grams": 100.0,
+        "preparation": "ready to eat"
+      }
+    ],
+    "instructions": [
+      "Dice onion, pepper and tomatoes; mince garlic.",
+      "Soften onion and pepper in oil for 6 minutes. Add garlic, cumin, salt and tomatoes; simmer 12 minutes.",
+      "Make four hollows, add the eggs and cover until whites and yolks are firm. Serve with the bread."
+    ],
+    "allergens": [
+      "egg",
+      "wheat"
+    ],
+    "imageId": "cooked-06-photo"
+  },
+  {
+    "id": "cooked-07",
+    "title": "Spinach mushroom omelette",
+    "primaryCategory": "breakfast",
+    "eligibleMeals": [
+      "breakfast"
+    ],
+    "servings": 2,
+    "servingDescription": "One omelette and half the bread",
+    "estimatedMinutes": 20,
+    "source": {
+      "spoonacularId": 1697687,
+      "title": "Spinach Mushroom Omelette with Parmesan",
+      "url": "https://spoonacular.com/recipes/spinach-mushroom-omelette-with-parmesan-1697687",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "egg",
+        "grams": 200.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "spinach",
+        "grams": 100.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "mushroom",
+        "grams": 150.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "parmesan",
+        "grams": 20.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 1.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "bread",
+        "grams": 80.0,
+        "preparation": "ready to eat"
+      }
+    ],
+    "instructions": [
+      "Slice mushrooms and cook in half the oil until their moisture evaporates. Add spinach and wilt.",
+      "Beat eggs with salt and parmesan. Divide the filling and egg mixture into two batches.",
+      "Use the remaining oil to cook two omelettes over low heat until fully set. Serve with toasted bread."
+    ],
+    "allergens": [
+      "egg",
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-07-photo"
+  },
+  {
+    "id": "cooked-08",
+    "title": "Apple peanut butter oat squares",
+    "primaryCategory": "breakfast",
+    "eligibleMeals": [
+      "breakfast"
+    ],
+    "servings": 2,
+    "servingDescription": "Two oat squares",
+    "estimatedMinutes": 35,
+    "source": {
+      "spoonacularId": 655212,
+      "title": "Peanut Butter and Apple Oatmeal Breakfast Bars",
+      "url": "https://spoonacular.com/recipes/peanut-butter-and-apple-oatmeal-breakfast-bars-655212",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "oats",
+        "grams": 120.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "apple",
+        "grams": 160.0,
+        "preparation": "raw cored with skin"
+      },
+      {
+        "ingredientId": "peanut-butter",
+        "grams": 40.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "egg",
+        "grams": 50.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "milk",
+        "grams": 100.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "cinnamon",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "honey",
+        "grams": 15.0,
+        "preparation": "ready to eat"
+      }
+    ],
+    "instructions": [
+      "Heat oven to 180 C. Grate the cored apple.",
+      "Mix apple with oats, peanut butter, egg, milk, cinnamon and honey.",
+      "Press into a small lined baking dish; bake 25 minutes until set through the centre. Cool slightly and cut into four equal squares."
+    ],
+    "allergens": [
+      "egg",
+      "milk",
+      "peanut"
+    ],
+    "imageId": "cooked-08-photo"
+  },
+  {
+    "id": "cooked-09",
+    "title": "Egg and pepper breakfast burrito",
+    "primaryCategory": "breakfast",
+    "eligibleMeals": [
+      "breakfast"
+    ],
+    "servings": 2,
+    "servingDescription": "One burrito",
+    "estimatedMinutes": 20,
+    "source": {
+      "spoonacularId": 634882,
+      "title": "Best Breakfast Burrito",
+      "url": "https://spoonacular.com/recipes/best-breakfast-burrito-634882",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "tortilla",
+        "grams": 90,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "egg",
+        "grams": 150.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "pepper",
+        "grams": 100.0,
+        "preparation": "raw deseeded"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 50.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "cheddar",
+        "grams": 30.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 8.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 100.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 1.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Dice vegetables. Cook onion and pepper in oil for 5 minutes.",
+      "Beat eggs with salt, add to the pan and stir until fully set.",
+      "Warm two tortillas. Divide eggs, grated cheddar and chopped tomato between them, fold in the sides and roll."
+    ],
+    "allergens": [
+      "egg",
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-09-photo"
+  },
+  {
+    "id": "cooked-10",
+    "title": "Berry almond yogurt",
+    "primaryCategory": "breakfast",
+    "eligibleMeals": [
+      "breakfast"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 10,
+    "source": {
+      "spoonacularId": 652111,
+      "title": "Mixed Berry Yogurt with Almonds",
+      "url": "https://spoonacular.com/recipes/mixed-berry-yogurt-with-almonds-652111",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "yogurt",
+        "grams": 400.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "blueberry",
+        "grams": 100.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "strawberry",
+        "grams": 100.0,
+        "preparation": "hulled raw"
+      },
+      {
+        "ingredientId": "almond",
+        "grams": 30.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "oats",
+        "grams": 40.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "honey",
+        "grams": 12.0,
+        "preparation": "ready to eat"
+      }
+    ],
+    "instructions": [
+      "Toast oats and chopped almonds in a dry pan for 3 minutes, stirring; cool.",
+      "Wash berries and slice the strawberries.",
+      "Divide yogurt into two shallow dishes, top with fruit and toasted mixture, and drizzle with honey."
+    ],
+    "allergens": [
+      "milk",
+      "tree-nut"
+    ],
+    "imageId": "cooked-10-photo"
+  },
+  {
+    "id": "cooked-11",
+    "title": "Mexican-style chicken rice",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 35,
+    "source": {
+      "spoonacularId": 1096017,
+      "title": "Mexican Chicken & Rice Bowl",
+      "url": "https://spoonacular.com/recipes/mexican-chicken-rice-bowl-1096017",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 280.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "rice",
+        "grams": 130.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 200.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "pepper",
+        "grams": 120.0,
+        "preparation": "raw deseeded"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 80.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "cumin",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "paprika",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 300.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Simmer rice with the listed water and half the salt, covered, until tender; rest off heat.",
+      "Dice chicken and vegetables. Cook chicken in oil until it reaches 74 C; transfer to a clean plate.",
+      "Cook onion and pepper in the same pan for 6 minutes, add tomatoes and spices and simmer 5 minutes. Return chicken, heat through and serve over rice."
+    ],
+    "allergens": [],
+    "imageId": "cooked-11-photo"
+  },
+  {
+    "id": "cooked-12",
+    "title": "Avocado chicken salad",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 25,
+    "source": {
+      "spoonacularId": 633132,
+      "title": "Avocado Chicken Salad",
+      "url": "https://spoonacular.com/recipes/avocado-chicken-salad-633132",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 280.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "avocado",
+        "grams": 140.0,
+        "preparation": "raw flesh"
+      },
+      {
+        "ingredientId": "lettuce",
+        "grams": 160.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "cucumber",
+        "grams": 160.0,
+        "preparation": "raw with peel"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 160.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "lemon",
+        "grams": 25.0,
+        "preparation": "fresh squeezed"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "bread",
+        "grams": 80.0,
+        "preparation": "ready to eat"
+      }
+    ],
+    "instructions": [
+      "Season chicken with half the salt and cook in half the oil until its centre reaches 74 C. Rest, then slice.",
+      "Wash and chop lettuce, cucumber and tomatoes. Cube the avocado.",
+      "Whisk remaining oil, salt and lemon. Toss with vegetables and chicken and serve with bread."
+    ],
+    "allergens": [
+      "wheat"
+    ],
+    "imageId": "cooked-12-photo"
+  },
+  {
+    "id": "cooked-13",
+    "title": "Chicken mushroom pasta",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 30,
+    "source": {
+      "spoonacularId": 654913,
+      "title": "Pasta With Chicken and Mushrooms",
+      "url": "https://spoonacular.com/recipes/pasta-with-chicken-and-mushrooms-654913",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 250.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "pasta",
+        "grams": 150.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "mushroom",
+        "grams": 200.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "cream",
+        "grams": 60.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "milk",
+        "grams": 100.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "parmesan",
+        "grams": 20.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Boil pasta in water until tender; drain.",
+      "Slice chicken and mushrooms. Cook chicken in oil to 74 C and set aside.",
+      "Brown mushrooms with garlic, add milk and cream and simmer 3 minutes. Return chicken and pasta, add salt and parmesan and heat through."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-13-photo"
+  },
+  {
+    "id": "cooked-14",
+    "title": "Tomato tuna pasta",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 25,
+    "source": {
+      "spoonacularId": 648279,
+      "title": "Italian Tuna Pasta",
+      "url": "https://spoonacular.com/recipes/italian-tuna-pasta-648279",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "pasta",
+        "grams": 160.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "tuna",
+        "grams": 200.0,
+        "preparation": "canned drained"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 300.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 80.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "oregano",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Cook pasta in boiling water and drain.",
+      "Soften chopped onion in oil, then add minced garlic, chopped tomato, oregano and salt; simmer 12 minutes.",
+      "Drain and weigh the tuna. Fold it and the pasta into the sauce and heat until steaming."
+    ],
+    "allergens": [
+      "fish",
+      "wheat"
+    ],
+    "imageId": "cooked-14-photo"
+  },
+  {
+    "id": "cooked-15",
+    "title": "Lemon onion chicken wraps",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "One wrap",
+    "estimatedMinutes": 30,
+    "source": {
+      "spoonacularId": 654390,
+      "title": "Palestinian Chicken Wraps",
+      "url": "https://spoonacular.com/recipes/palestinian-chicken-wraps-654390",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 280.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "tortilla",
+        "grams": 90,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 180.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "lemon",
+        "grams": 25.0,
+        "preparation": "fresh squeezed"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 12.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "cumin",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "paprika",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "yogurt",
+        "grams": 80.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Slice onion and chicken. Soften onion in half the oil for 10 minutes.",
+      "Cook chicken with remaining oil, cumin, paprika and salt until it reaches 74 C. Mix in onions and half the lemon.",
+      "Mix yogurt with remaining lemon. Warm two tortillas, spread with yogurt, add chicken and onions, then roll."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-15-photo"
+  },
+  {
+    "id": "cooked-16",
+    "title": "Maftoul chickpea salad",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 35,
+    "source": {
+      "spoonacularId": 652423,
+      "title": "Moroccan Couscous and Chickpea Salad",
+      "url": "https://spoonacular.com/recipes/moroccan-couscous-and-chickpea-salad-652423",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "couscous",
+        "grams": 120.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "chickpea",
+        "grams": 240.0,
+        "preparation": "canned drained"
+      },
+      {
+        "ingredientId": "cucumber",
+        "grams": 160.0,
+        "preparation": "raw with peel"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 200.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "carrot",
+        "grams": 80.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "lemon",
+        "grams": 30.0,
+        "preparation": "fresh squeezed"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 12.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "cumin",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 150.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Cook the dry maftoul in simmering water according to its package directions until tender, about 15-20 minutes. Drain and cool.",
+      "Drain chickpeas; dice cucumber and tomatoes and grate carrot.",
+      "Whisk oil, lemon, cumin and salt. Toss with maftoul, chickpeas and vegetables."
+    ],
+    "allergens": [
+      "wheat"
+    ],
+    "imageId": "cooked-16-photo"
+  },
+  {
+    "id": "cooked-17",
+    "title": "Chicken brown fried rice",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 50,
+    "source": {
+      "spoonacularId": 637996,
+      "title": "Chicken Brown \"Fried\" Rice",
+      "url": "https://spoonacular.com/recipes/chicken-brown-fried-rice-637996",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "brown-rice",
+        "grams": 130.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "chicken",
+        "grams": 240.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "egg",
+        "grams": 100.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "carrot",
+        "grams": 100.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "peas",
+        "grams": 100.0,
+        "preparation": "frozen"
+      },
+      {
+        "ingredientId": "soy-sauce",
+        "grams": 25.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 12.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 350.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Cook brown rice in the listed water until tender. Spread briefly on a clean tray while preparing the pan; do not leave at room temperature for extended cooling.",
+      "Dice chicken and carrot. Fry in half the oil until chicken reaches 74 C; add peas and garlic and cook through.",
+      "Push to one side, add remaining oil and scramble the eggs until set. Add rice and soy sauce and stir-fry until piping hot."
+    ],
+    "allergens": [
+      "egg",
+      "soy",
+      "wheat"
+    ],
+    "imageId": "cooked-17-photo"
+  },
+  {
+    "id": "cooked-18",
+    "title": "Ginger beef rice",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 30,
+    "source": {
+      "spoonacularId": 649030,
+      "title": "Korean Beef Rice Bowl",
+      "url": "https://spoonacular.com/recipes/korean-beef-rice-bowl-649030",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "beef",
+        "grams": 280.0,
+        "preparation": "raw 90 percent lean"
+      },
+      {
+        "ingredientId": "rice",
+        "grams": 130.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "carrot",
+        "grams": 120.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "cucumber",
+        "grams": 120.0,
+        "preparation": "raw with peel"
+      },
+      {
+        "ingredientId": "soy-sauce",
+        "grams": 25.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "honey",
+        "grams": 12.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "ginger",
+        "grams": 12.0,
+        "preparation": "raw peeled"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 8.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 300.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Cook rice with the listed water until tender.",
+      "Brown minced beef in oil, breaking it up, until it reaches 71 C. Add grated carrot, ginger and garlic; cook 4 minutes.",
+      "Add soy sauce and honey and stir for 2 minutes. Serve over rice with sliced cucumber."
+    ],
+    "allergens": [
+      "soy",
+      "wheat"
+    ],
+    "imageId": "cooked-18-photo"
+  },
+  {
+    "id": "cooked-19",
+    "title": "Garlic shrimp pasta",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 25,
+    "source": {
+      "spoonacularId": 644212,
+      "title": "Garlic & Shrimp Pasta",
+      "url": "https://spoonacular.com/recipes/garlic-shrimp-pasta-644212",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "shrimp",
+        "grams": 280.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "pasta",
+        "grams": 160.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 200.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 10.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 15.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "lemon",
+        "grams": 25.0,
+        "preparation": "fresh squeezed"
+      },
+      {
+        "ingredientId": "black-pepper",
+        "grams": 1.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Boil pasta until tender and drain.",
+      "Heat oil, stir garlic for 30 seconds, then add diced tomatoes and simmer 5 minutes.",
+      "Add peeled shrimp and cook until opaque and firm, about 3 to 5 minutes. Toss with pasta, lemon, salt and pepper."
+    ],
+    "allergens": [
+      "crustacean",
+      "wheat"
+    ],
+    "imageId": "cooked-19-photo"
+  },
+  {
+    "id": "cooked-20",
+    "title": "Chicken fajitas",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "One large filled tortilla",
+    "estimatedMinutes": 30,
+    "source": {
+      "spoonacularId": 638085,
+      "title": "Chicken Fajitas By Mommie Cooks",
+      "url": "https://spoonacular.com/recipes/chicken-fajitas-by-mommie-cooks-638085",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 280.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "tortilla",
+        "grams": 90,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "pepper",
+        "grams": 250.0,
+        "preparation": "raw deseeded"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 150.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 12.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "cumin",
+        "grams": 3.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "paprika",
+        "grams": 3.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "lemon",
+        "grams": 20.0,
+        "preparation": "fresh squeezed"
+      },
+      {
+        "ingredientId": "yogurt",
+        "grams": 80.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Slice chicken, pepper and onion into thin strips.",
+      "Cook chicken in half the oil with spices and salt until it reaches 74 C. Set aside; cook vegetables in remaining oil until tender.",
+      "Return chicken, add lemon and heat through. Divide between two warm tortillas and top with yogurt."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-20-photo"
+  },
+  {
+    "id": "cooked-21",
+    "title": "Tomato mozzarella pasta bake",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 40,
+    "source": {
+      "spoonacularId": 633766,
+      "title": "Baked Rigatoni",
+      "url": "https://spoonacular.com/recipes/baked-rigatoni-633766",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "pasta",
+        "grams": 160.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 400.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "mozzarella",
+        "grams": 100.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 80.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "oregano",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Heat oven to 200 C. Boil pasta 2 minutes less than package directions; drain.",
+      "Soften diced onion in oil. Add garlic, chopped tomatoes, oregano and salt and simmer 12 minutes.",
+      "Mix pasta with sauce, put in a baking dish and scatter mozzarella over it. Bake 15 minutes until bubbling."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-21-photo"
+  },
+  {
+    "id": "cooked-22",
+    "title": "Orange soy chicken",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 30,
+    "source": {
+      "spoonacularId": 653973,
+      "title": "Orange Teriyaki Chicken",
+      "url": "https://spoonacular.com/recipes/orange-teriyaki-chicken-653973",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 280.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "rice",
+        "grams": 130.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "orange-juice",
+        "grams": 120.0,
+        "preparation": "fresh"
+      },
+      {
+        "ingredientId": "soy-sauce",
+        "grams": 25.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "honey",
+        "grams": 15.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "ginger",
+        "grams": 10.0,
+        "preparation": "raw peeled"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "pepper",
+        "grams": 150.0,
+        "preparation": "raw deseeded"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 300.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Cook rice with the measured water.",
+      "Dice chicken and pepper and fry in oil until chicken reaches 74 C.",
+      "Add orange juice, soy sauce, honey, ginger and garlic. Simmer until the sauce lightly coats the chicken, then serve over rice."
+    ],
+    "allergens": [
+      "soy",
+      "wheat"
+    ],
+    "imageId": "cooked-22-photo"
+  },
+  {
+    "id": "cooked-23",
+    "title": "Tuna yogurt sandwich",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "One sandwich",
+    "estimatedMinutes": 15,
+    "source": {
+      "spoonacularId": 1697751,
+      "title": "Ridiculously Easy Gourmet Tuna Sandwich",
+      "url": "https://spoonacular.com/recipes/ridiculously-easy-gourmet-tuna-sandwich-1697751",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "bread",
+        "grams": 160.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "tuna",
+        "grams": 200.0,
+        "preparation": "canned drained"
+      },
+      {
+        "ingredientId": "yogurt",
+        "grams": 70.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "cucumber",
+        "grams": 120.0,
+        "preparation": "raw with peel"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 120.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "lettuce",
+        "grams": 60.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "lemon",
+        "grams": 15.0,
+        "preparation": "fresh squeezed"
+      },
+      {
+        "ingredientId": "black-pepper",
+        "grams": 1.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Drain tuna and mix with yogurt, lemon and black pepper.",
+      "Wash and slice cucumber, tomatoes and lettuce.",
+      "Divide filling and vegetables between four slices of bread totalling the listed weight, forming two sandwiches."
+    ],
+    "allergens": [
+      "fish",
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-23-photo"
+  },
+  {
+    "id": "cooked-24",
+    "title": "Vegetable egg fried rice",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 30,
+    "source": {
+      "spoonacularId": 642138,
+      "title": "Easy Vegetable Fried Rice",
+      "url": "https://spoonacular.com/recipes/easy-vegetable-fried-rice-642138",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "rice",
+        "grams": 140.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "egg",
+        "grams": 100.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "carrot",
+        "grams": 120.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "peas",
+        "grams": 120.0,
+        "preparation": "frozen"
+      },
+      {
+        "ingredientId": "pepper",
+        "grams": 120.0,
+        "preparation": "raw deseeded"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 80.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "soy-sauce",
+        "grams": 25.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 12.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 320.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Cook rice with the measured water. Keep preparation continuous rather than leaving cooked rice out.",
+      "Dice onion, carrot and pepper; stir-fry in half the oil until tender, then add peas.",
+      "Push vegetables aside and scramble eggs in remaining oil until set. Add rice and soy sauce and cook until piping hot."
+    ],
+    "allergens": [
+      "egg",
+      "soy",
+      "wheat"
+    ],
+    "imageId": "cooked-24-photo"
+  },
+  {
+    "id": "cooked-25",
+    "title": "Greek yogurt chicken salad",
+    "primaryCategory": "lunch",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 25,
+    "source": {
+      "spoonacularId": 645384,
+      "title": "Greek Yogurt Chicken Salad",
+      "url": "https://spoonacular.com/recipes/greek-yogurt-chicken-salad-645384",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 280.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "yogurt",
+        "grams": 120.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "cucumber",
+        "grams": 160.0,
+        "preparation": "raw with peel"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 160.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "lettuce",
+        "grams": 100.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "lemon",
+        "grams": 20.0,
+        "preparation": "fresh squeezed"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 8.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "oregano",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "bread",
+        "grams": 100.0,
+        "preparation": "ready to eat"
+      }
+    ],
+    "instructions": [
+      "Season chicken with salt and oregano. Cook in oil until the centre reaches 74 C; rest and dice.",
+      "Combine yogurt and lemon. Wash and dice cucumber and tomatoes and slice lettuce.",
+      "Toss chicken and vegetables with dressing. Serve with bread."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-25-photo"
+  },
+  {
+    "id": "cooked-26",
+    "title": "Beef tomato spaghetti",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 40,
+    "source": {
+      "spoonacularId": 634900,
+      "title": "Best Ever Bolognese Sauce",
+      "url": "https://spoonacular.com/recipes/best-ever-bolognese-sauce-634900",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "beef",
+        "grams": 250.0,
+        "preparation": "raw 90 percent lean"
+      },
+      {
+        "ingredientId": "pasta",
+        "grams": 160.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 400.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 100.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "carrot",
+        "grams": 80.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "oregano",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Soften diced onion and carrot in oil for 6 minutes. Add beef and break into crumbs; cook to 71 C.",
+      "Add garlic, chopped tomatoes, oregano and salt; simmer 20 minutes, stirring.",
+      "Boil pasta until tender, drain and divide with the sauce."
+    ],
+    "allergens": [
+      "wheat"
+    ],
+    "imageId": "cooked-26-photo"
+  },
+  {
+    "id": "cooked-27",
+    "title": "Paprika lemon salmon and potatoes",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 40,
+    "source": {
+      "spoonacularId": 660926,
+      "title": "Spice-Rubbed Lemon Barbecue Salmon",
+      "url": "https://spoonacular.com/recipes/spice-rubbed-lemon-barbecue-salmon-660926",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "salmon",
+        "grams": 300.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "potato",
+        "grams": 350.0,
+        "preparation": "raw skin on"
+      },
+      {
+        "ingredientId": "zucchini",
+        "grams": 250.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "lemon",
+        "grams": 30.0,
+        "preparation": "fresh squeezed"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 15.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "paprika",
+        "grams": 3.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Heat oven to 200 C. Cut potatoes into small wedges, toss with half the oil and salt and roast 20 minutes.",
+      "Add sliced zucchini and salmon to the tray. Coat with remaining oil, garlic, paprika and lemon.",
+      "Roast another 12 to 18 minutes until potatoes are tender and salmon reaches 63 C."
+    ],
+    "allergens": [
+      "fish"
+    ],
+    "imageId": "cooked-27-photo"
+  },
+  {
+    "id": "cooked-28",
+    "title": "Chicken tikka-style curry",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 40,
+    "source": {
+      "spoonacularId": 641908,
+      "title": "Easy Chicken Tikka Masala",
+      "url": "https://spoonacular.com/recipes/easy-chicken-tikka-masala-641908",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 280.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "yogurt",
+        "grams": 100.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 300.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 120.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 8.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "ginger",
+        "grams": 10.0,
+        "preparation": "raw peeled"
+      },
+      {
+        "ingredientId": "curry",
+        "grams": 5.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "paprika",
+        "grams": 3.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "cream",
+        "grams": 50.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "rice",
+        "grams": 120.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 280.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Cook rice with the measured water. Mix diced chicken with yogurt and paprika.",
+      "Soften onion in oil; add garlic, ginger and curry powder and stir for 1 minute.",
+      "Add chicken and its yogurt coating, chopped tomatoes and salt. Simmer until chicken reaches 74 C; stir in cream and heat through. Serve with rice."
+    ],
+    "allergens": [
+      "milk"
+    ],
+    "imageId": "cooked-28-photo"
+  },
+  {
+    "id": "cooked-29",
+    "title": "Ginger beef and pepper stir-fry",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 30,
+    "source": {
+      "spoonacularId": 644554,
+      "title": "Ginger Beef Stir Fry",
+      "url": "https://spoonacular.com/recipes/ginger-beef-stir-fry-644554",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "beef",
+        "grams": 280.0,
+        "preparation": "raw 90 percent lean"
+      },
+      {
+        "ingredientId": "pepper",
+        "grams": 200.0,
+        "preparation": "raw deseeded"
+      },
+      {
+        "ingredientId": "carrot",
+        "grams": 120.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 80.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "ginger",
+        "grams": 15.0,
+        "preparation": "raw peeled"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "soy-sauce",
+        "grams": 25.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "rice",
+        "grams": 130.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 300.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Cook rice with the listed water.",
+      "Brown minced beef in oil until it reaches 71 C, then set aside. Thinly slice pepper, carrot and onion and stir-fry in the same pan.",
+      "Add ginger and garlic, return beef and stir in soy sauce. Heat through and serve with rice."
+    ],
+    "allergens": [
+      "soy",
+      "wheat"
+    ],
+    "imageId": "cooked-29-photo"
+  },
+  {
+    "id": "cooked-30",
+    "title": "Herb chicken with mushrooms and rice",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 35,
+    "source": {
+      "spoonacularId": 638375,
+      "title": "Chicken Tarragon With Eryngii Mushroom",
+      "url": "https://spoonacular.com/recipes/chicken-tarragon-with-eryngii-mushroom-638375",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 280.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "mushroom",
+        "grams": 250.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "rice",
+        "grams": 130.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "milk",
+        "grams": 120.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 80.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "oregano",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 300.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Cook rice with the listed water.",
+      "Slice chicken and cook in half the oil until it reaches 74 C; set aside.",
+      "Cook sliced mushrooms and onion in remaining oil until browned. Add garlic, oregano, salt and milk; simmer 3 minutes. Return chicken and serve with rice."
+    ],
+    "allergens": [
+      "milk"
+    ],
+    "imageId": "cooked-30-photo"
+  },
+  {
+    "id": "cooked-31",
+    "title": "Creamy mushroom pasta",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 25,
+    "source": {
+      "spoonacularId": 652130,
+      "title": "Mixed Mushroom Sauce Over Tagliatelle Pasta",
+      "url": "https://spoonacular.com/recipes/mixed-mushroom-sauce-over-tagliatelle-pasta-652130",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "pasta",
+        "grams": 160.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "mushroom",
+        "grams": 300.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "cream",
+        "grams": 70.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "milk",
+        "grams": 100.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 80.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "parmesan",
+        "grams": 25.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Boil pasta until tender; drain.",
+      "Cook sliced mushrooms and onion in oil over medium-high heat until their water evaporates and they brown.",
+      "Add garlic, milk, cream and salt; simmer briefly, then toss with pasta and parmesan."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-31-photo"
+  },
+  {
+    "id": "cooked-32",
+    "title": "Chicken burgers",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "One burger on two bread slices",
+    "estimatedMinutes": 30,
+    "source": {
+      "spoonacularId": 632300,
+      "title": "Amazing Chicken Burgers",
+      "url": "https://spoonacular.com/recipes/amazing-chicken-burgers-632300",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 300.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "breadcrumbs",
+        "grams": 30.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "egg",
+        "grams": 50.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "bread",
+        "grams": 160.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "lettuce",
+        "grams": 60.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 120.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "yogurt",
+        "grams": 60.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "paprika",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Finely mince chicken with clean equipment. Mix with breadcrumbs, egg, paprika and salt; form two patties.",
+      "Cook patties in oil over medium heat, turning, until their centres reach 74 C.",
+      "Toast four slices of bread. Sandwich each patty with yogurt, washed lettuce and tomato."
+    ],
+    "allergens": [
+      "egg",
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-32-photo"
+  },
+  {
+    "id": "cooked-33",
+    "title": "Beef soft tacos",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Two small tacos",
+    "estimatedMinutes": 25,
+    "source": {
+      "spoonacularId": 1505411,
+      "title": "Ground Beef Street Tacos",
+      "url": "https://spoonacular.com/recipes/ground-beef-street-tacos-1505411",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "beef",
+        "grams": 280.0,
+        "preparation": "raw 90 percent lean"
+      },
+      {
+        "ingredientId": "tortilla",
+        "grams": 180,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 180.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 80.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "lettuce",
+        "grams": 80.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "cheddar",
+        "grams": 40.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "cumin",
+        "grams": 3.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "paprika",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 8.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Cook diced onion in oil, add beef and spices and cook to 71 C.",
+      "Chop tomatoes and lettuce and grate cheddar.",
+      "Warm four small tortillas totalling the listed weight. Divide cooked beef and toppings between them."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-33-photo"
+  },
+  {
+    "id": "cooked-34",
+    "title": "Lemon lentil soup",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 40,
+    "source": {
+      "spoonacularId": 649405,
+      "title": "Lebanese Lentil Soup",
+      "url": "https://spoonacular.com/recipes/lebanese-lentil-soup-649405",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "lentil",
+        "grams": 150.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 120.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "carrot",
+        "grams": 160.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "potato",
+        "grams": 180.0,
+        "preparation": "raw skin on"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 8.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "lemon",
+        "grams": 35.0,
+        "preparation": "fresh squeezed"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 12.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "cumin",
+        "grams": 3.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 3.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 1000.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "bread",
+        "grams": 100.0,
+        "preparation": "ready to eat"
+      }
+    ],
+    "instructions": [
+      "Rinse lentils; dice onion, carrot and potato.",
+      "Soften onion in oil, add garlic and cumin, then lentils, carrot, potato, salt and measured water. Simmer 25 to 30 minutes until lentils are soft.",
+      "Blend partially if desired, stir in lemon and divide with bread."
+    ],
+    "allergens": [
+      "wheat"
+    ],
+    "imageId": "cooked-34-photo"
+  },
+  {
+    "id": "cooked-35",
+    "title": "Chicken cheese quesadillas",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "One folded quesadilla",
+    "estimatedMinutes": 30,
+    "source": {
+      "spoonacularId": 732255,
+      "title": "Cheesy Cowboy Quesadillas",
+      "url": "https://spoonacular.com/recipes/cheesy-cowboy-quesadillas-732255",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 240.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "tortilla",
+        "grams": 90,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "cheddar",
+        "grams": 80.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "pepper",
+        "grams": 120.0,
+        "preparation": "raw deseeded"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 80.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 160.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "cumin",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Dice chicken and vegetables. Cook chicken in half the oil with cumin and salt until it reaches 74 C; add onion and pepper and soften.",
+      "Divide chicken mixture and cheese between two 45 g tortillas, fold closed and brush with remaining oil.",
+      "Toast in a pan on both sides until crisp and cheese melts. Cut and serve with chopped tomato."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-35-photo"
+  },
+  {
+    "id": "cooked-36",
+    "title": "Roasted chicken and potatoes",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 45,
+    "source": {
+      "spoonacularId": 660220,
+      "title": "Skillet Roasted Chicken & Potatoes",
+      "url": "https://spoonacular.com/recipes/skillet-roasted-chicken-potatoes-660220",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 300.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "potato",
+        "grams": 450.0,
+        "preparation": "raw skin on"
+      },
+      {
+        "ingredientId": "carrot",
+        "grams": 200.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 100.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 18.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "lemon",
+        "grams": 25.0,
+        "preparation": "fresh squeezed"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 8.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "oregano",
+        "grams": 3.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 3.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Heat oven to 200 C. Cut potatoes and carrots into small chunks and onion into wedges.",
+      "Toss vegetables with half the oil, oregano and half the salt; roast 20 minutes.",
+      "Add chicken coated in remaining oil, salt, garlic and lemon. Roast until chicken reaches 74 C and potatoes are tender, about 20 minutes more."
+    ],
+    "allergens": [],
+    "imageId": "cooked-36-photo"
+  },
+  {
+    "id": "cooked-37",
+    "title": "Chickpea pumpkin curry",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 60,
+    "source": {
+      "spoonacularId": 638496,
+      "title": "Chickpea and Pumpkin Curry",
+      "url": "https://spoonacular.com/recipes/chickpea-and-pumpkin-curry-638496",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chickpea",
+        "grams": 300.0,
+        "preparation": "canned drained"
+      },
+      {
+        "ingredientId": "pumpkin",
+        "grams": 250.0,
+        "preparation": "boiled, drained and mashed; weigh after cooking"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 200.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 100.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "coconut-milk",
+        "grams": 150.0,
+        "preparation": "canned"
+      },
+      {
+        "ingredientId": "curry",
+        "grams": 5.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "ginger",
+        "grams": 10.0,
+        "preparation": "raw peeled"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "rice",
+        "grams": 110.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 260.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "For the puree, peel and deseed fresh pumpkin. Cut into cubes, boil in water for 15-20 minutes until tender, drain thoroughly and mash smooth. Weigh the required cooked amount and let it cool before using.",
+      "Cook rice with measured water.",
+      "Soften onion in oil, add garlic, ginger and curry powder, then chopped tomato; simmer 5 minutes.",
+      "Add drained chickpeas, pumpkin puree, coconut milk and salt. Simmer 15 minutes, stirring, and serve with rice."
+    ],
+    "allergens": [],
+    "imageId": "cooked-37-photo"
+  },
+  {
+    "id": "cooked-38",
+    "title": "Soy ginger meatballs",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Six meatballs with half the rice and carrot",
+    "estimatedMinutes": 35,
+    "source": {
+      "spoonacularId": 632851,
+      "title": "Asian Meatballs",
+      "url": "https://spoonacular.com/recipes/asian-meatballs-632851",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "beef",
+        "grams": 280.0,
+        "preparation": "raw 90 percent lean"
+      },
+      {
+        "ingredientId": "breadcrumbs",
+        "grams": 30.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "egg",
+        "grams": 50.0,
+        "preparation": "raw edible contents"
+      },
+      {
+        "ingredientId": "ginger",
+        "grams": 12.0,
+        "preparation": "raw peeled"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 6.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "soy-sauce",
+        "grams": 25.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "honey",
+        "grams": 15.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 8.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "rice",
+        "grams": 130.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "carrot",
+        "grams": 180.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 300.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Cook rice in measured water. Mix beef, breadcrumbs, egg and half the ginger and garlic; form 12 meatballs.",
+      "Cook meatballs in oil, turning, until their centres reach 71 C. Add grated carrot and cook until tender.",
+      "Stir in soy sauce, honey and remaining ginger and garlic; heat through and serve with rice."
+    ],
+    "allergens": [
+      "egg",
+      "soy",
+      "wheat"
+    ],
+    "imageId": "cooked-38-photo"
+  },
+  {
+    "id": "cooked-39",
+    "title": "Honey soy chicken",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "Half the prepared recipe",
+    "estimatedMinutes": 30,
+    "source": {
+      "spoonacularId": 632840,
+      "title": "Asian Honey-Glazed Chicken",
+      "url": "https://spoonacular.com/recipes/asian-honey-glazed-chicken-632840",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "grams": 280.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "rice",
+        "grams": 130.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "pepper",
+        "grams": 200.0,
+        "preparation": "raw deseeded"
+      },
+      {
+        "ingredientId": "carrot",
+        "grams": 120.0,
+        "preparation": "raw trimmed"
+      },
+      {
+        "ingredientId": "soy-sauce",
+        "grams": 25.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "honey",
+        "grams": 25.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "garlic",
+        "grams": 8.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "ginger",
+        "grams": 10.0,
+        "preparation": "raw peeled"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "water",
+        "grams": 300.0,
+        "preparation": "liquid"
+      }
+    ],
+    "instructions": [
+      "Cook rice with the measured water.",
+      "Dice chicken and slice pepper and carrot. Cook chicken in oil to 74 C, then add vegetables and cook until tender.",
+      "Mix soy sauce, honey, garlic and ginger; add to pan and simmer briefly until glossy. Serve with rice."
+    ],
+    "allergens": [
+      "soy",
+      "wheat"
+    ],
+    "imageId": "cooked-39-photo"
+  },
+  {
+    "id": "cooked-40",
+    "title": "Summer vegetable flatbread pizza",
+    "primaryCategory": "dinner",
+    "eligibleMeals": [
+      "lunch",
+      "dinner"
+    ],
+    "servings": 2,
+    "servingDescription": "One small flatbread pizza",
+    "estimatedMinutes": 35,
+    "source": {
+      "spoonacularId": 662264,
+      "title": "summer vegetable pizza",
+      "url": "https://spoonacular.com/recipes/summer-vegetable-pizza-662264",
+      "verifiedOn": "2026-12-05"
+    },
+    "authorship": "independent Cooked formulation",
+    "kitchenTested": false,
+    "ingredients": [
+      {
+        "ingredientId": "flour",
+        "grams": 180.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "yogurt",
+        "grams": 120.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "baking-powder",
+        "grams": 6.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "tomato",
+        "grams": 250.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "mozzarella",
+        "grams": 100.0,
+        "preparation": "ready to eat"
+      },
+      {
+        "ingredientId": "zucchini",
+        "grams": 100.0,
+        "preparation": "raw"
+      },
+      {
+        "ingredientId": "pepper",
+        "grams": 100.0,
+        "preparation": "raw deseeded"
+      },
+      {
+        "ingredientId": "onion",
+        "grams": 60.0,
+        "preparation": "peeled raw"
+      },
+      {
+        "ingredientId": "olive-oil",
+        "grams": 10.0,
+        "preparation": "liquid"
+      },
+      {
+        "ingredientId": "oregano",
+        "grams": 2.0,
+        "preparation": "dry"
+      },
+      {
+        "ingredientId": "salt",
+        "grams": 2.0,
+        "preparation": "dry"
+      }
+    ],
+    "instructions": [
+      "Heat oven to 220 C. Mix flour, baking powder, yogurt and half the salt into a soft dough. Divide and roll into two thin rounds.",
+      "Simmer finely chopped tomatoes with oregano and remaining salt until thick. Thinly slice zucchini, pepper and onion.",
+      "Put dough on a lined tray, brush edges with oil and spread tomato sauce over bases. Add vegetables and mozzarella; bake 15 to 20 minutes until bases are cooked and edges golden."
+    ],
+    "allergens": [
+      "milk",
+      "wheat"
+    ],
+    "imageId": "cooked-40-photo"
+  }
+]
