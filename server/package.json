@@ -7,10 +7,10 @@
     "node": ">=22.14"
   },
   "scripts": {
+    "seed:substitutions": "node scripts/seed-substitutions.js",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "seed:demo": "node scripts/seed-demo.js",
-    "seed:substitutions": "node scripts/seed-substitutions.js",
     "test": "NODE_OPTIONS=--experimental-vm-modules jest",
     "coverage": "NODE_OPTIONS=--experimental-vm-modules jest --coverage"
   },
