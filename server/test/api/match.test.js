@@ -87,3 +87,9 @@ test('substitutes carry a ratio, and lettuce is not offered for spinach', async 
   expect(salad.ingredients.find(line => line.ingredientId === 'lettuce').substitutions[0])
     .toMatchObject({substituteId: 'spinach', ratio: 1});
 });
+
+test('a stored ratio is returned', async () => {
+  await Substitution.updateOne({ingredientId: 'lettuce', substituteId: 'spinach'}, {ratio: 0.75});
+  const body = await match(await makeUser(), 'cooked-12');
+  expect(body.ingredients.find(line => line.ingredientId === 'lettuce').substitutions[0].ratio).toBe(0.75);
+});

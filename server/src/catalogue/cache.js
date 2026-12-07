@@ -10,6 +10,7 @@ const RETRY_MS = 30 * 1000;
 let cache = null;
 let loadedAt = 0;
 let failedAt = 0;
+let lastError = null;
 let pending = null;
 
 const byId = rows => new Map(rows.map(row => [row.id, row]));
@@ -43,6 +44,7 @@ export function refreshCatalogue() {
     })
     .catch(error => {
       failedAt = Date.now();
+      lastError = error;
       throw error;
     })
     .finally(() => { pending = null; });
@@ -53,7 +55,11 @@ export async function getCatalogue() {
   // An empty result is not kept, so a catalogue seeded after startup is picked up at once.
   if (!cache || cache.recipes.size === 0) return refreshCatalogue();
   const age = Date.now() - loadedAt;
-  if (age >= MAX_STALE_MS) return refreshCatalogue();
+  if (age >= MAX_STALE_MS) {
+    // Too old to serve. During the wait, fail without querying the database again.
+    if (Date.now() - failedAt < RETRY_MS) throw lastError;
+    return refreshCatalogue();
+  }
   // A stale catalogue is served while it reloads, so a short outage does not stop browsing.
   if (age >= TTL_MS && Date.now() - failedAt >= RETRY_MS) {
     refreshCatalogue().catch(error => console.error(`Catalogue refresh failed (${error.name}).`));

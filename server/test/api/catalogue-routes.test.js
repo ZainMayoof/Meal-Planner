@@ -104,6 +104,8 @@ test('a catalogue older than an hour is not served when the reload fails', async
   const log = jest.spyOn(console, 'error').mockImplementation(() => {});
   try {
     await get('/api/recipes', 500);
+    await get('/api/recipes', 500);
+    expect(find).toHaveBeenCalledTimes(1);
   } finally {
     find.mockRestore();
     now.mockRestore();
