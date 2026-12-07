@@ -42,7 +42,7 @@ test('pagination', async () => {
 });
 
 test('saved preferences filter results only when asked', async () => {
-  const user = await User.create({name: 'Demo', preferences: {diet: 'Vegan', allergies: ['Dairy']}});
+  const user = await User.create({name: 'Demo', preferences: {diet: 'vegan', allergies: ['milk']}});
   const asUser = url => request(app).get(url).set('X-User-Id', user.id).expect(200).then(response => response.body);
   expect((await asUser('/api/recipes')).total).toBe(40);
   const body = await asUser('/api/recipes?usePreferences=true');
@@ -66,7 +66,7 @@ test('unknown recipe uses the error shape', async () => {
 
 test('ingredient autocomplete', async () => {
   const [egg] = await get('/api/ingredients?q=egg&limit=1');
-  expect(egg.acceptedUnits).toEqual(['g', 'kg', 'pcs']);
+  expect(egg.acceptedUnits).toEqual(['pcs', 'g', 'kg', 'ml', 'L', 'bags', 'cans', 'boxes']);
   expect(egg.product.priceIsEstimate).toBe(true);
 });
 

@@ -5,13 +5,16 @@ import {readConfig} from './config.js';
 import {errorHandler, notFound} from './middleware/errorHandler.js';
 import {healthRouter} from './routes/health.js';
 import {ingredientsRouter} from './routes/ingredients.js';
+import {inventoryRouter} from './routes/inventory.js';
+import {meRouter} from './routes/me.js';
 import {recipesRouter} from './routes/recipes.js';
 
 const imagesDir = fileURLToPath(new URL('../../catalogue/assets/', import.meta.url));
 
-export function createApp(config = readConfig()) {
+export function createApp(config = readConfig(), {clock} = {}) {
   const app = express();
   app.locals.config = config;
+  app.locals.clock = clock;
 
   app.use(cors({origin: config.corsOrigins.length ? config.corsOrigins : false}));
   app.use(express.json());
@@ -19,6 +22,8 @@ export function createApp(config = readConfig()) {
   app.use('/api/health', healthRouter);
   app.use('/api/recipes', recipesRouter);
   app.use('/api/ingredients', ingredientsRouter);
+  app.use('/api/me', meRouter);
+  app.use('/api/inventory', inventoryRouter);
 
   app.use(notFound);
   app.use(errorHandler);

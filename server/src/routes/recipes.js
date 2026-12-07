@@ -2,7 +2,8 @@ import {Router} from 'express';
 import {z} from 'zod';
 import {round} from '../../../catalogue/src/calculations.mjs';
 import {getCatalogue} from '../catalogue/cache.js';
-import {ALLERGENS, activeFilters, filterRecipes, mergePreferences, relaxations, sortRecipes} from '../domain/recipeSearch.js';
+import {ALLERGENS} from '../domain/preferences.js';
+import {activeFilters, filterRecipes, mergePreferences, relaxations, sortRecipes} from '../domain/recipeSearch.js';
 import {optionalUser} from '../middleware/currentUser.js';
 import {AppError} from '../middleware/errorHandler.js';
 import {validate} from '../middleware/validate.js';
@@ -51,10 +52,9 @@ export const recipesRouter = Router();
 // UC04, FR05
 recipesRouter.get('/', optionalUser, validate({query: listQuery}), async (req, res) => {
   const {sort, page, limit, usePreferences, ...query} = req.valid.query;
-  const merged = usePreferences === 'true' && req.user
-    ? mergePreferences(query, req.user.preferences ?? {})
-    : {filters: query, unrecognized: []};
-  const filters = activeFilters(merged.filters);
+  const filters = activeFilters(usePreferences === 'true' && req.user
+    ? mergePreferences(query, req.user.preferences)
+    : query);
 
   const catalogue = await getCatalogue();
   const all = [...catalogue.recipes.values()];
@@ -65,7 +65,7 @@ recipesRouter.get('/', optionalUser, validate({query: listQuery}), async (req, r
     total: matches.length,
     page,
     limit,
-    appliedFilters: {...filters, ...(merged.unrecognized.length && {unrecognizedAllergies: merged.unrecognized})},
+    appliedFilters: filters,
     // UC04 alternate flow
     ...(matches.length === 0 && Object.keys(filters).length > 0 && {
       suggestion: {

@@ -1,0 +1,13 @@
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// The only source of "today". Tests inject a clock.
+export function today(clock = () => new Date(), timeZone = 'Asia/Bahrain') {
+  return new Intl.DateTimeFormat('en-CA', {timeZone, year: 'numeric', month: '2-digit', day: '2-digit'}).format(clock());
+}
+
+const toUtc = date => Date.parse(`${date}T00:00:00Z`);
+const fromUtc = ms => new Date(ms).toISOString().slice(0, 10);
+
+export const isDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(toUtc(value)) && fromUtc(toUtc(value)) === value;
+export const addDays = (date, days) => fromUtc(toUtc(date) + days * DAY_MS);
+export const daysBetween = (from, to) => Math.round((toUtc(to) - toUtc(from)) / DAY_MS);
