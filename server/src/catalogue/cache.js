@@ -4,8 +4,12 @@ import {readConfig} from '../config.js';
 import {dietTags} from '../domain/diet.js';
 
 const TTL_MS = 10 * 60 * 1000;
+// Past this age the data, allergens included, is no longer trusted.
+const MAX_STALE_MS = 60 * 60 * 1000;
+const RETRY_MS = 30 * 1000;
 let cache = null;
 let loadedAt = 0;
+let failedAt = 0;
 let pending = null;
 
 const byId = rows => new Map(rows.map(row => [row.id, row]));
@@ -34,7 +38,12 @@ export function refreshCatalogue() {
     .then(result => {
       cache = result;
       loadedAt = Date.now();
+      failedAt = 0;
       return result;
+    })
+    .catch(error => {
+      failedAt = Date.now();
+      throw error;
     })
     .finally(() => { pending = null; });
   return pending;
@@ -43,8 +52,10 @@ export function refreshCatalogue() {
 export async function getCatalogue() {
   // An empty result is not kept, so a catalogue seeded after startup is picked up at once.
   if (!cache || cache.recipes.size === 0) return refreshCatalogue();
-  // A stale catalogue is served while it reloads, so a database outage does not stop browsing.
-  if (Date.now() - loadedAt >= TTL_MS) {
+  const age = Date.now() - loadedAt;
+  if (age >= MAX_STALE_MS) return refreshCatalogue();
+  // A stale catalogue is served while it reloads, so a short outage does not stop browsing.
+  if (age >= TTL_MS && Date.now() - failedAt >= RETRY_MS) {
     refreshCatalogue().catch(error => console.error(`Catalogue refresh failed (${error.name}).`));
   }
   return cache;

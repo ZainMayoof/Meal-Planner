@@ -15,7 +15,8 @@ const PAIRS = [
   ['yogurt', 'cream', 'Less tangy'],
   ['cream', 'yogurt', 'Tangier'],
   ['lemon', 'orange-juice', 'For acidity; sweeter'],
-  ...both('spinach', 'lettuce', 'Raw uses only'),
+  // One way only: lettuce is used raw, but the catalogue cooks its spinach.
+  ['lettuce', 'spinach', 'Raw uses only'],
   ...both('potato', 'pumpkin', 'Sweeter and softer, or starchier'),
   ['milk', 'coconut-milk', 'Richer, coconut flavour'],
   ['honey', 'sugar', 'Less moisture'],

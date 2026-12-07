@@ -97,3 +97,16 @@ test('a stale catalogue is still served when the reload fails', async () => {
     log.mockRestore();
   }
 });
+
+test('a catalogue older than an hour is not served when the reload fails', async () => {
+  const find = jest.spyOn(Recipe, 'find').mockImplementation(() => { throw new Error('database down'); });
+  const now = jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 2 * 60 * 60 * 1000);
+  const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    await get('/api/recipes', 500);
+  } finally {
+    find.mockRestore();
+    now.mockRestore();
+    log.mockRestore();
+  }
+});

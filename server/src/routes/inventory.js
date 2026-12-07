@@ -118,16 +118,26 @@ inventoryRouter.post('/', validate({body: createBody}), async (req, res) => {
 inventoryRouter.patch('/:itemId', validate({body: updateBody}), async (req, res) => {
   const changes = req.valid.body;
   const todayDate = todayFor(req);
-  const item = await InventoryItem.findOne(ownItem(req));
-  if (!item) throw missing();
+  const filter = ownItem(req);
   if (changes.expiryDate) assertNotPast(changes.expiryDate, todayDate);
 
-  item.set(changes);
-  if (changes.quantity !== undefined || changes.unit !== undefined) {
-    item.set({...await measure(item.ingredientId, {quantity: item.quantity, unit: item.unit}), status: 'active'});
-  }
-  await item.save();
-  res.json(present(item.toObject(), todayDate));
+  // In a transaction, so an edit cannot overwrite stock used at the same moment.
+  const updated = await inTransaction(async session => {
+    const item = await InventoryItem.findOne(filter).session(session);
+    if (!item) throw missing();
+    // The old number means something else in a new unit, for example 1 L read as 1 ml.
+    if (changes.unit && changes.unit !== item.unit && changes.quantity === undefined) {
+      const message = 'Send the quantity in the new unit.';
+      throw new AppError('VALIDATION_ERROR', message, [{field: 'quantity', message}]);
+    }
+    item.set(changes);
+    if (changes.quantity !== undefined) {
+      item.set({...await measure(item.ingredientId, {quantity: item.quantity, unit: item.unit}), status: 'active'});
+    }
+    await item.save({session});
+    return item.toObject();
+  });
+  res.json(present(updated, todayDate));
 });
 
 // UC03, FR04
@@ -140,6 +150,7 @@ inventoryRouter.delete('/:itemId', async (req, res) => {
 // UC03, FR04
 inventoryRouter.post('/:itemId/use', validate({body: useBody}), async (req, res) => {
   const filter = ownItem(req);
+  const todayDate = todayFor(req);
   const existing = await InventoryItem.findOne(filter).lean();
   if (!existing) throw missing();
   const {grams} = await measure(existing.ingredientId, req.valid.body);
@@ -152,5 +163,5 @@ inventoryRouter.post('/:itemId/use', validate({body: useBody}), async (req, res)
     await current.save({session});
     return {item: current.toObject(), usedGrams: used.usedGrams};
   });
-  res.json({item: present(item, todayFor(req)), usedGrams});
+  res.json({item: present(item, todayDate), usedGrams});
 });
