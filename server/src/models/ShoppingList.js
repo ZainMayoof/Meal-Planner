@@ -8,7 +8,8 @@ const item = new mongoose.Schema({
   purchased: {type: Boolean, default: false},
   purchasedAt: {type: Date, default: null},
   packs: {type: Number, min: 0, default: null},
-  costBhd: {type: Number, min: 0, default: null}
+  costBhd: {type: Number, min: 0, default: null},
+  addedToInventory: {type: Boolean, default: false}
 }, {_id: false, ...options});
 
 const shoppingListSchema = new mongoose.Schema({

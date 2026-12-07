@@ -1071,7 +1071,7 @@ What the plan needs beyond the fridge. **Serves:** UC08, FR10, FR11.
 
 **Errors:** `USER_REQUIRED` 400, `VALIDATION_ERROR` 400, `NOT_FOUND` 404, `INTERNAL_ERROR` 500
 
-Worked out on every request; only the check-off state is stored. When nothing is missing, `message` is "Everything is in stock." A checked row stays; `neededGrams` above 0 on it means more is needed than was bought.
+Worked out on every request; only the check-off state is stored. When nothing is missing, `message` is "Everything is in stock." A checked row stays. `paidBhd` is what it cost when checked. If more is needed than was bought, `extraPacks` is above 0 and `estCostBhd` includes those packs.
 
 **Example response** (`200`, shortened):
 

@@ -52,7 +52,7 @@ shoppingListRouter.patch('/items/:ingredientId', validate({query: weekQuery, bod
 
       const others = stored.filter(item => item.ingredientId !== ingredientId);
       const items = purchased
-        ? [...others, {ingredientId, purchased: true, purchasedAt: new Date(), packs: row.packs, costBhd: row.estCostBhd}]
+        ? [...others, {ingredientId, purchased: true, purchasedAt: new Date(), packs: row.packs, costBhd: row.estCostBhd, addedToInventory: Boolean(addToInventory)}]
         : others;
       await ShoppingList.updateOne({userId: req.userId, weekStart}, {$set: {items}}, {upsert: true, session, runValidators: true});
 
