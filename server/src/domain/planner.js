@@ -220,12 +220,12 @@ function fitBudget({catalogue, preferences, meals, lots, today, budget, weeklyUs
 }
 
 // UC06, FR07, FR08. Pure and repeatable for a given seed.
-export function generatePlan({catalogue, user, lots, weekStart, today, lockedMeals = [], seed = 0}) {
+export function generatePlan({catalogue, user, lots, weekStart, today, fromDate = today, lockedMeals = [], seed = 0}) {
   const {preferences} = user;
   const fixed = new Map(lockedMeals.map(meal => [position(meal), meal]));
   const week = Array.from({length: 7}, (unused, index) => addDays(weekStart, index))
     .flatMap(date => SLOTS.map(slot => ({date, slot})));
-  const open = week.filter(item => item.date >= today && !fixed.has(position(item)));
+  const open = week.filter(item => item.date >= fromDate && !fixed.has(position(item)));
 
   const failedConstraints = SLOTS
     .filter(slot => open.some(item => item.slot === slot) && candidatesFor(catalogue, slot, preferences).length === 0)
@@ -245,7 +245,7 @@ export function generatePlan({catalogue, user, lots, weekStart, today, lockedMea
       }
       continue;
     }
-    if (item.date < today) continue;
+    if (item.date < fromDate) continue;
 
     const candidates = candidatesFor(catalogue, item.slot, preferences);
     let usable = candidates.filter(recipe => allowed(recipe, item.date, meals, WEEKLY_USES));

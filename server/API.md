@@ -24,6 +24,9 @@ User routes need an `X-User-Id` header (or `DEV_USER_ID` in `.env`) until JWT lo
 | `GET /meal-plans/:planId/meals/:mealId/suggestions?limit=` | Replacement options |
 | `PATCH /meal-plans/:planId/meals/:mealId` | `{ revision, recipeId?, servings?, locked?, acknowledgeAllergen? }` |
 
+| `POST /meal-plans/:planId/meals/:mealId/cook`, `/skip`, `/reset` | Mark cooked or skipped, or undo |
+| `POST /meal-plans/:planId/replan` | Regenerate the remaining meals: `{ fromDate?, seed?, revision? }` |
+
 Recipe photos are served at `/images/:file`, outside the base path.
 
 ## Demo data (temporary)
@@ -40,6 +43,14 @@ Until authentication and profiles are done, `npm run seed:demo -w server` create
 - Diet and allergy warnings are checked against the user's current preferences on every response.
 - Warning codes: `OVER_BUDGET`, `VARIETY_RELAXED`, `SLOT_UNFILLED`, `DIET_MISMATCH`, `ALLERGEN_CONFLICT`.
 - `PLAN_INFEASIBLE` lists the failed constraints in `details`. Suggestions never propose dropping an allergy.
+
+## Cooking and replanning
+
+- `cook` deducts the scaled recipe from fridge lots, earliest expiry first, expired lots included. What the fridge lacks is recorded in the meal's `shortfall`. Cooking again answers `alreadyCooked: true` and changes nothing.
+- `skip` changes no stock. A cooked meal must be reset before it can be skipped.
+- `reset` returns a meal to `planned` and puts cooked stock back. Grams from lots deleted since are listed in `unrestored`.
+- These three answer with `plan`. They do not recalculate the budget.
+- `replan` keeps locked, cooked, skipped and earlier meals unchanged and answers `replacedCount`, `keptCount` and `plan`. If it fails, the stored plan is not changed. `fromDate` cannot be in the past.
 
 ## Recipe match
 
