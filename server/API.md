@@ -9,6 +9,7 @@ User routes need an `X-User-Id` header (or `DEV_USER_ID` in `.env`) until JWT lo
 | `GET /health` | Database status and catalogue counts |
 | `GET /recipes` | Search and filter recipes |
 | `GET /recipes/:recipeId?servings=` | One recipe, scaled |
+| `GET /recipes/:recipeId/match?servings=` | Recipe against the user's fridge, with safe substitutions |
 | `GET /ingredients?q=&limit=` | Ingredient autocomplete with `acceptedUnits` |
 | `GET /me` | Profile and preferences |
 | `PATCH /me/preferences` | Partial preference update |
@@ -23,6 +24,12 @@ Recipe photos are served at `/images/:file`, outside the base path.
 ## Demo data (temporary)
 
 Until authentication and profiles are done, `npm run seed:demo -w server` creates a demo user with a few fridge items and prints the id to set as `DEV_USER_ID`. Running it again replaces that user's fridge. Remove the script once real sign-up exists.
+
+## Recipe match
+
+Needs a user. `servings` defaults to `householdServings`. Expired lots and free-text items do not count. `coveragePct` is the share of ingredient lines that are fully available. Substitutions appear only on `partial` or `missing` lines, and never include one that conflicts with the user's allergies or diet.
+
+Load the starter substitutions with `npm run seed:substitutions -w server`.
 
 ## Preferences
 
