@@ -42,6 +42,10 @@ export function refreshCatalogue() {
 
 export async function getCatalogue() {
   // An empty result is not kept, so a catalogue seeded after startup is picked up at once.
-  const fresh = cache && cache.recipes.size > 0 && Date.now() - loadedAt < TTL_MS;
-  return fresh ? cache : refreshCatalogue();
+  if (!cache || cache.recipes.size === 0) return refreshCatalogue();
+  // A stale catalogue is served while it reloads, so a database outage does not stop browsing.
+  if (Date.now() - loadedAt >= TTL_MS) {
+    refreshCatalogue().catch(error => console.error(`Catalogue refresh failed (${error.name}).`));
+  }
+  return cache;
 }

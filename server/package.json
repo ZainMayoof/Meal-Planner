@@ -10,8 +10,8 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "seed:demo": "node scripts/seed-demo.js",
-    "test": "NODE_OPTIONS=--experimental-vm-modules jest",
-    "coverage": "NODE_OPTIONS=--experimental-vm-modules jest --coverage"
+    "test": "node --experimental-vm-modules ../node_modules/jest/bin/jest.js",
+    "coverage": "node --experimental-vm-modules ../node_modules/jest/bin/jest.js --coverage"
   },
   "jest": {
     "testEnvironment": "node",

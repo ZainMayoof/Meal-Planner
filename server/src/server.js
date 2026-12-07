@@ -16,6 +16,7 @@ if (Recipe.base !== mongoose) {
 
 loadEnv();
 const config = readConfig();
+if (!Number.isInteger(config.port) || config.port < 0 || config.port > 65535) fail('PORT must be a number from 0 to 65535.');
 if (!config.mongodbUri || !config.mongodbDb) fail('Set MONGODB_URI and MONGODB_DB in the .env file at the repository root.');
 
 try {

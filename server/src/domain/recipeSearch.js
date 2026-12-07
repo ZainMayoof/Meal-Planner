@@ -54,8 +54,10 @@ export const sortRecipes = (recipes, sort) => [...recipes].sort(
   (a, b) => sortValue[sort](a) - sortValue[sort](b) || a.title.localeCompare(b.title)
 );
 
+// Allergen exclusions are a safety filter, so removing them is never suggested.
 export function relaxations(recipes, filters, ingredients) {
   return Object.keys(filters)
+    .filter(key => key !== 'excludeAllergens')
     .map(removeFilter => {
       const {[removeFilter]: removed, ...rest} = filters;
       return {removeFilter, resultCount: filterRecipes(recipes, rest, ingredients).length};

@@ -1,4 +1,6 @@
+import {jest} from '@jest/globals';
 import request from 'supertest';
+import {Recipe} from '../../../catalogue/src/models.mjs';
 import {createApp} from '../../src/app.js';
 import {readConfig} from '../../src/config.js';
 import {User} from '../../src/models/User.js';
@@ -73,4 +75,25 @@ test('ingredient autocomplete', async () => {
 test('recipe photo is a JPEG', async () => {
   const response = await request(app).get('/images/cooked-01.jpg').expect(200);
   expect(response.headers['content-type']).toBe('image/jpeg');
+});
+
+test('removing the allergen filter is never suggested', async () => {
+  const body = await get('/api/recipes?diet=vegan&meal=breakfast&excludeAllergens=milk');
+  expect(body.total).toBe(0);
+  expect(body.suggestion.relaxations.map(item => item.removeFilter).sort()).toEqual(['diet', 'meal']);
+});
+
+test('a stale catalogue is still served when the reload fails', async () => {
+  const find = jest.spyOn(Recipe, 'find').mockImplementation(() => { throw new Error('database down'); });
+  const now = jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 11 * 60 * 1000);
+  const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    expect((await get('/api/recipes')).total).toBe(40);
+    await new Promise(resolve => setImmediate(resolve));
+    expect(log).toHaveBeenCalled();
+  } finally {
+    find.mockRestore();
+    now.mockRestore();
+    log.mockRestore();
+  }
 });
