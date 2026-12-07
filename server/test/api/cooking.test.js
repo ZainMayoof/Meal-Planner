@@ -106,12 +106,21 @@ test('skip changes no stock, and a cooked meal cannot be skipped', async () => {
   await as(user).post(`${base}/skip`).expect(409);
 });
 
-test('another user cannot cook, reset or replan', async () => {
-  const {base, planUrl} = await setup();
+test('another user cannot cook, reset or replan, and nothing changes', async () => {
+  const {user, plan, base, planUrl} = await setup({stock: 1000});
   const other = await User.create({name: 'Other'});
-  for (const url of [`${base}/cook`, `${base}/skip`, `${base}/reset`, `${planUrl}/replan`]) {
-    await as(other).post(url).expect(404);
-  }
+  const state = async () => ({plan: await stored(plan.id), lots: await lotsOf(user)});
+  const refused = async () => {
+    const before = await state();
+    for (const url of [`${base}/cook`, `${base}/skip`, `${base}/reset`, `${planUrl}/replan`]) {
+      await as(other).post(url).expect(404);
+    }
+    expect(await state()).toEqual(before);
+  };
+  await refused();
+  // Again with a cooked meal, where reset has stock to give back.
+  await as(user).post(`${base}/cook`).expect(200);
+  await refused();
 });
 
 test('replan keeps locked and cooked meals identical', async () => {
