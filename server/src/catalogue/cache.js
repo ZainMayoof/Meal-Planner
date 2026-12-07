@@ -12,10 +12,13 @@ const byId = rows => new Map(rows.map(row => [row.id, row]));
 const readAll = Model => Model.find({}, {_id: 0}).lean();
 
 async function load() {
-  const [recipes, ingredients, products, images] = (await Promise.all(
-    [Recipe, Ingredient, Product, ImageAsset].map(readAll)
-  )).map(byId);
-  const {publicBaseUrl} = readConfig();
+  const rows = await Promise.all([Recipe, Ingredient, Product, ImageAsset].map(readAll));
+  return buildCatalogue(rows, readConfig().publicBaseUrl);
+}
+
+// Takes [recipes, ingredients, products, images] and adds the derived recipe fields.
+export function buildCatalogue(rows, publicBaseUrl = '') {
+  const [recipes, ingredients, products, images] = rows.map(byId);
 
   for (const recipe of recipes.values()) {
     const image = images.get(recipe.imageId);

@@ -11,3 +11,8 @@ const fromUtc = ms => new Date(ms).toISOString().slice(0, 10);
 export const isDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(toUtc(value)) && fromUtc(toUtc(value)) === value;
 export const addDays = (date, days) => fromUtc(toUtc(date) + days * DAY_MS);
 export const daysBetween = (from, to) => Math.round((toUtc(to) - toUtc(from)) / DAY_MS);
+
+const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+export const weekdayName = date => WEEKDAYS[new Date(toUtc(date)).getUTCDay()];
+// Weeks start on Sunday.
+export const weekStartOf = date => addDays(date, -new Date(toUtc(date)).getUTCDay());
