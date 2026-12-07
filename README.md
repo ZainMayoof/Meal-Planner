@@ -6,32 +6,31 @@ COSC 484 / 485 Web Engineering project, supervised by Dr. Husain Hameed.
 
 **Live prototype:** https://zainmayoof.github.io/Meal-Planner/
 
-> **Looking for the prototype screens?** They're on the [`prototype` branch](https://github.com/ZainMayoof/Meal-Planner/tree/prototype). `main` only holds reviewed code, so the pages and assets listed below aren't on this branch yet.
+> **Which is which?** The app is in [`client/`](client) (React) and [`server/`](server) (API). The early HTML prototype is kept in [`prototype/`](prototype) for reference and is not connected to the API. The live link above is served from the [`prototype` branch](https://github.com/ZainMayoof/Meal-Planner/tree/prototype).
 
 ![Cooked dashboard](docs/screenshots/dashboard.png)
 
-## Current stage: interactive prototype
+## Interactive prototype (earlier milestone)
 
-The [`prototype` branch](https://github.com/ZainMayoof/Meal-Planner/tree/prototype) holds a clickable front-end prototype built with HTML, CSS and JavaScript. Our instructor approved this in place of Figma. Every page is linked, and each form has working validation, error messages and success messages. Sample data and the browser's `localStorage` stand in for the backend, which comes in the next milestone.
+The [`prototype/`](prototype) folder holds a clickable front-end prototype built with HTML, CSS and JavaScript. Our instructor approved this in place of Figma. Every page is linked, and each form has working validation, error messages and success messages. Sample data and the browser's `localStorage` stand in for the backend.
 
 ### Run it locally
 
 No install or build step is needed.
 
-1. Clone the repo and switch to the prototype branch:
+1. Clone the repo:
    ```bash
    git clone https://github.com/ZainMayoof/Meal-Planner.git
    cd Meal-Planner
-   git checkout prototype
    ```
-2. Open `index.html` (or `pages/Sign-in.html`) in Chrome, Edge or Safari.
+2. Open `prototype/index.html` (or `prototype/pages/Sign-in.html`) in Chrome, Edge or Safari.
 3. Enter any email and password to sign in. You can also create an account first: the name you choose then appears in the app.
 
 Keep the `pages` and `assets` folders together. The pages load their styles, scripts and images from `assets`.
 
 ### Pages
 
-All files below are on the `prototype` branch.
+All files below are in `prototype/`.
 
 | Page | File | What it covers |
 |---|---|---|
@@ -58,14 +57,16 @@ All files below are on the `prototype` branch.
 
 ## Project structure
 
-Layout of the `prototype` branch:
-
 ```
-index.html            Redirects to the sign-in page
-pages/                One HTML file per screen
-assets/css/styles.css Shared styles and design tokens (colours, spacing)
-assets/js/app.js      Shared behaviour: pop-ups, messages, form validation, search
-assets/images/        Meal photos
+client/               React and Tailwind CSS web app
+server/               Express REST API
+catalogue/            Recipes, ingredients, prices, photos and their database models
+prototype/            Early HTML prototype, kept for reference
+  index.html            Redirects to the sign-in page
+  pages/                One HTML file per screen
+  assets/css/styles.css Shared styles and design tokens (colours, spacing)
+  assets/js/app.js      Shared behaviour: pop-ups, messages, form validation, search
+  assets/images/        Meal photos
 docs/                 Screenshots and the navigation-flow diagram
 ```
 
