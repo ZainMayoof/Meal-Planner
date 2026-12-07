@@ -3,7 +3,8 @@ import mongoose from 'mongoose';
 import {z} from 'zod';
 import {getCatalogue} from '../catalogue/cache.js';
 import {inTransaction} from '../db.js';
-import {planCooking, requiredGrams, restoreLot} from '../domain/cooking.js';
+import {planCooking, requiredGrams, restoreLot, stockFingerprint} from '../domain/cooking.js';
+import {mergeLot} from '../domain/inventory.js';
 import {isDate, today, weekStartOf} from '../domain/dates.js';
 import {
   budgetFor, calendar, generatePlan, MEAL_WARNING_CODES, mealWarnings, overBudgetWarning, priceMeals, suggestReplacements,
@@ -38,6 +39,8 @@ const replanBody = z.strictObject({
   seed: z.number().int().min(0).max(2147483647).default(0),
   revision: z.number().int().min(0).optional()
 });
+
+const actionBody = z.strictObject({revision: z.number().int().min(0).optional()});
 
 const snapshot = ({diet, allergies, dailyCalorieTarget, householdServings, weeklyBudgetBhd}) =>
   ({diet, allergies, dailyCalorieTarget, householdServings, weeklyBudgetBhd});
@@ -204,7 +207,28 @@ async function mealInSession(req, session) {
   const plan = valid && await MealPlan.findOne({_id: planId, userId: req.userId}).session(session).lean();
   const meal = plan && plan.meals.find(item => String(item._id) === mealId);
   if (!meal) throw new AppError('NOT_FOUND', 'Meal not found.');
-  return meal;
+  return {meal, revision: plan.revision};
+}
+
+// A late retry carries an old revision, so it cannot undo what happened since.
+function assertCurrent(req, revision) {
+  const sent = req.valid.body.revision;
+  if (sent !== undefined && sent !== revision) throw changed();
+}
+
+// Returns cooked grams to a lot. If the emptied lot was meanwhile replaced by a new one
+// with the same ingredient and expiry date, the grams join that lot instead.
+async function giveBack(lot, grams, catalogue, session) {
+  const ingredient = catalogue.ingredients.get(lot.ingredientId);
+  const restored = restoreLot(lot, grams, ingredient, catalogue.products.get(ingredient?.productId));
+  const replacement = lot.status === 'empty' && await InventoryItem.findOne({
+    _id: {$ne: lot._id}, userId: lot.userId, ingredientId: lot.ingredientId, expiryDate: lot.expiryDate, status: 'active'
+  }).session(session);
+  const target = replacement || lot;
+  target.set(replacement
+    ? mergeLot(replacement, {unit: lot.unit, ...restored, gramsIsEstimate: lot.gramsIsEstimate})
+    : restored);
+  await target.save({session});
 }
 
 // Changes the status only if the meal is still in one of the expected states.
@@ -227,13 +251,16 @@ async function respondWithPlan(req, res, extra) {
 }
 
 // UC10, FR14. Stock is deducted exactly once (C5).
-mealPlansRouter.post('/:planId/meals/:mealId/cook', async (req, res) => {
+mealPlansRouter.post('/:planId/meals/:mealId/cook', validate({body: actionBody}), async (req, res) => {
   const {recipes, ingredients} = await getCatalogue();
   const alreadyCooked = await inTransaction(async session => {
-    const meal = await mealInSession(req, session);
+    const {meal, revision} = await mealInSession(req, session);
+    if (meal.status === 'cooked') return true;
+    assertCurrent(req, revision);
+    const recipe = recipes.get(meal.recipeId);
+    if (!recipe) throw new AppError('CONFLICT', 'This recipe is no longer available. Choose another recipe first.');
     if (!await setStatus(req, session, ['planned', 'skipped'], {status: 'cooked'})) return true;
 
-    const recipe = recipes.get(meal.recipeId);
     const lots = await InventoryItem
       .find({userId: req.userId, status: 'active', ingredientId: {$ne: null}})
       .sort({expiryDate: 1, createdAt: 1}).session(session).lean();
@@ -252,21 +279,25 @@ mealPlansRouter.post('/:planId/meals/:mealId/cook', async (req, res) => {
 });
 
 // UC10, FR14
-mealPlansRouter.post('/:planId/meals/:mealId/skip', async (req, res) => {
+mealPlansRouter.post('/:planId/meals/:mealId/skip', validate({body: actionBody}), async (req, res) => {
   await inTransaction(async session => {
-    const meal = await mealInSession(req, session);
+    const {meal, revision} = await mealInSession(req, session);
     // Skipping a cooked meal would strand its deductions.
     if (meal.status === 'cooked') throw new AppError('CONFLICT', 'Undo the cooked meal before skipping it.');
+    if (meal.status === 'skipped') return;
+    assertCurrent(req, revision);
     await setStatus(req, session, ['planned'], {status: 'skipped'});
   });
   await respondWithPlan(req, res, {});
 });
 
 // UC10, FR14: "Undo"
-mealPlansRouter.post('/:planId/meals/:mealId/reset', async (req, res) => {
-  const {ingredients, products} = await getCatalogue();
+mealPlansRouter.post('/:planId/meals/:mealId/reset', validate({body: actionBody}), async (req, res) => {
+  const catalogue = await getCatalogue();
   const unrestored = await inTransaction(async session => {
-    const meal = await mealInSession(req, session);
+    const {meal, revision} = await mealInSession(req, session);
+    if (meal.status === 'planned') return [];
+    assertCurrent(req, revision);
     const cleared = {status: 'planned', deductions: [], shortfall: []};
     if (!await setStatus(req, session, ['cooked'], cleared)) {
       await setStatus(req, session, ['skipped'], cleared);
@@ -280,9 +311,7 @@ mealPlansRouter.post('/:planId/meals/:mealId/reset', async (req, res) => {
         lost.push({ingredientId, grams});
         continue;
       }
-      const ingredient = ingredients.get(lot.ingredientId);
-      lot.set(restoreLot(lot, grams, ingredient, products.get(ingredient?.productId)));
-      await lot.save({session});
+      await giveBack(lot, grams, catalogue, session);
     }
     return lost;
   });
@@ -308,13 +337,17 @@ mealPlansRouter.post('/:planId/replan', validate({body: replanBody}), async (req
     if (revision !== undefined && revision !== plan.revision) throw changed();
 
     const kept = plan.meals.filter(meal => meal.locked || meal.status !== 'planned' || meal.date < fromDate);
-    const lots = await InventoryItem
-      .find({userId: req.userId, status: 'active', ingredientId: {$ne: null}}).session(session).lean();
+    const lots = await stockFor(req).session(session);
     const result = generatePlan({
       catalogue, user: req.user, lots, weekStart: plan.weekStart, today: todayDate, fromDate, lockedMeals: kept, seed
     });
     if (!result.ok) {
       throw new AppError('PLAN_INFEASIBLE', 'No plan satisfies your preferences.', result.failedConstraints);
+    }
+
+    // Read outside the transaction to see fridge changes made while planning.
+    if (stockFingerprint(await stockFor(req)) !== stockFingerprint(lots)) {
+      throw new AppError('CONFLICT', 'The fridge changed while planning, try again.');
     }
 
     // Kept meals are written back exactly as they were.

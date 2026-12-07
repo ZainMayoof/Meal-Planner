@@ -148,8 +148,10 @@ export function priceMeals({catalogue, meals, lots, today}) {
   let expiringGrams = 0;
   const priced = inOrder(meals).map(meal => {
     if (meal.status === 'skipped') return {...meal, estCostBhd: 0};
-    if (meal.status === 'cooked' || meal.date < today) return {...meal};
-    const bought = shop(catalogue, catalogue.recipes.get(meal.recipeId), meal.servings, meal.date, stock);
+    const recipe = catalogue.recipes.get(meal.recipeId);
+    // A recipe no longer in the catalogue keeps its recorded cost.
+    if (meal.status === 'cooked' || meal.date < today || !recipe) return {...meal};
+    const bought = shop(catalogue, recipe, meal.servings, meal.date, stock);
     stock = bought.lots;
     expiringGrams += bought.expiring;
     return {...meal, estCostBhd: bought.cost};
@@ -240,8 +242,9 @@ export function generatePlan({catalogue, user, lots, weekStart, today, fromDate 
   for (const item of week) {
     const locked = fixed.get(position(item));
     if (locked) {
-      if (locked.status === 'planned' && locked.date >= today) {
-        stock = shop(catalogue, catalogue.recipes.get(locked.recipeId), locked.servings, locked.date, stock).lots;
+      const recipe = catalogue.recipes.get(locked.recipeId);
+      if (recipe && locked.status === 'planned' && locked.date >= today) {
+        stock = shop(catalogue, recipe, locked.servings, locked.date, stock).lots;
       }
       continue;
     }
@@ -286,8 +289,9 @@ export function suggestReplacements({catalogue, user, lots, meals, meal, today, 
   let stock = lots;
   for (const other of inOrder(others)) {
     if (position(other) >= position(meal)) break;
-    if (other.status !== 'planned' || other.date < today) continue;
-    stock = shop(catalogue, catalogue.recipes.get(other.recipeId), other.servings, other.date, stock).lots;
+    const recipe = catalogue.recipes.get(other.recipeId);
+    if (!recipe || other.status !== 'planned' || other.date < today) continue;
+    stock = shop(catalogue, recipe, other.servings, other.date, stock).lots;
   }
   const candidates = candidatesFor(catalogue, meal.slot, user.preferences).filter(recipe => recipe.id !== meal.recipeId);
   const within = weeklyUses => candidates.filter(recipe => allowed(recipe, meal.date, others, weeklyUses));
@@ -312,13 +316,16 @@ export function suggestReplacements({catalogue, user, lots, meals, meal, today, 
     }));
 }
 
-export const MEAL_WARNING_CODES = ['DIET_MISMATCH', 'ALLERGEN_CONFLICT'];
+export const MEAL_WARNING_CODES = ['DIET_MISMATCH', 'ALLERGEN_CONFLICT', 'RECIPE_UNAVAILABLE'];
 
 // Checks every planned meal, since preferences can change after a meal was chosen.
 export function mealWarnings({catalogue, preferences, meals}) {
   return meals.filter(meal => meal.status === 'planned').flatMap(meal => {
     const recipe = catalogue.recipes.get(meal.recipeId);
-    const where = `${recipe.title} (${meal.slot}, ${meal.date})`;
+    const where = `${recipe?.title ?? meal.title} (${meal.slot}, ${meal.date})`;
+    if (!recipe) {
+      return [{code: 'RECIPE_UNAVAILABLE', message: `${where} is no longer in the catalogue. Choose another recipe.`}];
+    }
     const allergens = preferences.allergies.filter(tag => recipe.allergenSet.has(tag));
     return [
       ...(fitsDiet(recipe, preferences.diet) ? [] : [{code: 'DIET_MISMATCH', message: `${where} is not ${preferences.diet}.`}]),
