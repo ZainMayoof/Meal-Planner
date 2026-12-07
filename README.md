@@ -82,6 +82,20 @@ Needs Node.js 22.14 or newer. From the repository root:
 
 Run the tests with `npm test`. Routes are described in [`server/API.md`](server/API.md), and [`server/postman/`](server/postman) holds a Postman collection.
 
+## Run the web app
+
+The React and Tailwind CSS app is in [`client/`](client). Start the API first (above), then from the repository root:
+
+1. Install: `npm install`
+2. Start: `npm run dev:web`
+3. Open the address Vite prints (normally http://localhost:5173)
+
+In development the app forwards `/api` and `/images` to the API on your `PORT`. It reads and writes data only through the API, which is what connects to MongoDB Atlas.
+
+**Deploying:** on Vercel set the root directory to `client`, set `VITE_API_URL` to the API address, and set `CORS_ORIGIN` on the API to the web address. See [`client/.env.example`](client/.env.example). Do not deploy publicly until login is in place.
+
+Sign in and sign up are not connected yet, and there are no admin screens.
+
 ## Planned full stack
 
 | Layer | Technology |

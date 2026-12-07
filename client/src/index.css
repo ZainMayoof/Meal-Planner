@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", Inter, Arial, Helvetica, sans-serif;
+  --color-ink: #203b2e;
+  --color-muted: #5a685a;
+  --color-forest: #245d46;
+  --color-forest-soft: #3e7959;
+  --color-mint: #eaf1e6;
+  --color-canvas: #edf1ea;
+  --color-paper: #fffdf8;
+  --color-panel: #f7faf4;
+  --color-line: #dfe7dc;
+  --color-leaf: #83aa6c;
+  --color-coral: #c0442b;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-[15px] leading-normal text-ink antialiased;
+  }
+  button, a, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #d27b55; outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-[#f4f7f0] px-4 py-2.5 font-bold text-forest disabled:opacity-50; }
+  .btn-primary { @apply border-forest bg-forest text-white; }
+  .btn-danger { @apply border-coral bg-coral text-white; }
+  .btn-small { @apply rounded-lg px-3 py-1.5 text-xs; }
+  .panel { @apply rounded-2xl border border-line bg-panel p-5; }
+  .input { @apply h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3 text-ink disabled:bg-mint; }
+  .label { @apply grid gap-1.5 text-xs font-bold text-muted; }
+}

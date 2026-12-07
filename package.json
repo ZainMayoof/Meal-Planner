@@ -1,10 +1,12 @@
 {
   "name": "cooked",
   "private": true,
-  "workspaces": ["catalogue", "server"],
+  "workspaces": ["catalogue", "server", "client"],
   "scripts": {
-    "test": "npm test --workspaces",
+    "test": "npm test --workspaces --if-present",
     "start": "npm start -w server",
-    "dev": "npm run dev -w server"
+    "dev": "npm run dev -w server",
+    "dev:web": "npm run dev -w client",
+    "build:web": "npm run build -w client"
   }
 }
