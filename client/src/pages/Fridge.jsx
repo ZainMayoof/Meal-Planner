@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {api} from '../api.js';
-import {Badge, Empty, FormError, Loaded, Metric, Modal, PageHead, useAction, useToast} from '../components/ui.jsx';
+import {Badge, Callout, Empty, FormError, Loaded, Metric, Modal, PageHead, useAction, useToast} from '../components/ui.jsx';
 import {CATEGORIES, expiryText, shortDate, todayDate, UNITS} from '../format.js';
 import {useApi} from '../hooks.js';
 
@@ -96,7 +96,8 @@ const STATE = {expired: 'danger', soon: 'warn', ok: 'ok'};
 
 export function Fridge() {
   const request = useApi('/inventory', {keep: true});
-  const ingredients = useApi('/ingredients?limit=100').data ?? [];
+  const catalogue = useApi('/ingredients?limit=100');
+  const ingredients = catalogue.data ?? [];
   const toast = useToast();
   const [search, setSearch] = useState('');
   const [adding, setAdding] = useState(false);
@@ -111,7 +112,14 @@ export function Fridge() {
 
   return (
     <>
-      <PageHead title="Your fridge" actions={<button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>Add item</button>} />
+      <PageHead title="Your fridge" actions={<button type="button" className="btn btn-primary" disabled={!catalogue.data} onClick={() => setAdding(true)}>Add item</button>} />
+      {catalogue.error && (
+        <div className="mb-4">
+          <Callout tone="error">
+            The ingredient list did not load, so items cannot be added. <button type="button" className="underline" onClick={catalogue.reload}>Try again</button>
+          </Callout>
+        </div>
+      )}
       <Loaded request={request}>
         {({items}) => {
           const shown = items.filter(item => item.name.toLowerCase().includes(search.trim().toLowerCase()));

@@ -1,5 +1,7 @@
 const BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
 const USER_ID = import.meta.env.VITE_USER_ID;
+// Long enough for a sleeping host to wake up, short enough not to load for ever.
+const TIMEOUT_MS = 60_000;
 
 export class ApiError extends Error {
   constructor(status, error = {}) {
@@ -15,15 +17,20 @@ export async function api(path, {method = 'GET', body, signal} = {}) {
   if (USER_ID) headers['X-User-Id'] = USER_ID;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
 
+  const timeout = AbortSignal.timeout(TIMEOUT_MS);
   let response;
+  let data = null;
   try {
-    response = await fetch(`${BASE}/api${path}`, {method, headers, signal, body: body && JSON.stringify(body)});
+    response = await fetch(`${BASE}/api${path}`, {
+      method, headers, body: body && JSON.stringify(body), signal: signal ? AbortSignal.any([signal, timeout]) : timeout
+    });
+    if (response.status === 204) return null;
+    data = await response.json();
   } catch (error) {
-    if (error.name === 'AbortError') throw error;
-    throw new ApiError(0);
+    // A cancelled request is not a failure. A body that is not JSON is handled below.
+    if (signal?.aborted) throw error;
+    if (!response || timeout.aborted) throw new ApiError(0);
   }
-  if (response.status === 204) return null;
-  const data = await response.json().catch(() => null);
   if (!response.ok || data === null) throw new ApiError(response.status, data?.error);
   return data;
 }

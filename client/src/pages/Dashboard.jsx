@@ -52,7 +52,9 @@ function MealCard({meal, recipe, busy, onChange}) {
 const MACROS = [['Protein', 'proteinG', 4, 'bg-[#66a36b]'], ['Carbs', 'carbsG', 4, 'bg-[#5b7ee5]'], ['Fat', 'fatG', 9, 'bg-[#e8d654]']];
 
 function Nutrition({nutrition, meals, recipes}) {
-  const eaten = meals.filter(meal => meal.status !== 'skipped').map(meal => recipes[meal.recipeId]?.nutrition.perServing).filter(Boolean);
+  const counted = meals.filter(meal => meal.status !== 'skipped');
+  const eaten = counted.map(meal => recipes[meal.recipeId]?.nutrition.perServing).filter(Boolean);
+  const complete = eaten.length === counted.length;
   const rows = MACROS.map(([name, key, kcalPerGram, colour]) => {
     const total = eaten.reduce((sum, item) => sum + (item[key] ?? 0), 0);
     return {name, colour, grams: Math.round(total), kcal: total * kcalPerGram};
@@ -67,17 +69,21 @@ function Nutrition({nutrition, meals, recipes}) {
         </div>
         <p className="text-3xl font-bold">{Math.round(nutrition.kcal).toLocaleString('en')} <small className="text-xs font-normal text-muted">kcal</small></p>
       </div>
-      <div className="mt-3 flex h-3 gap-0.5 overflow-hidden rounded-full bg-mint" aria-hidden="true">
-        {rows.map(row => <span key={row.name} className={row.colour} style={{flex: row.kcal || 0}} />)}
-      </div>
-      <dl className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-3">
-        {rows.map(row => (
-          <div key={row.name} className="flex items-center justify-between gap-2 text-xs text-muted">
-            <dt className="flex items-center gap-2"><i className={`size-2 rounded-sm ${row.colour}`} />{row.name}</dt>
-            <dd><strong className="text-base text-ink">{row.grams} g</strong> {energy ? Math.round(row.kcal / energy * 100) : 0}%</dd>
+      {!complete ? <p className="mt-3 text-sm text-muted">Protein, carbs and fat show once every recipe has loaded. Reload the page if they do not.</p> : (
+        <>
+          <div className="mt-3 flex h-3 gap-0.5 overflow-hidden rounded-full bg-mint" aria-hidden="true">
+            {rows.map(row => <span key={row.name} className={row.colour} style={{flex: row.kcal || 0}} />)}
           </div>
-        ))}
-      </dl>
+          <dl className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-3">
+            {rows.map(row => (
+              <div key={row.name} className="flex items-center justify-between gap-2 text-xs text-muted">
+                <dt className="flex items-center gap-2"><i className={`size-2 rounded-sm ${row.colour}`} />{row.name}</dt>
+                <dd><strong className="text-base text-ink">{row.grams} g</strong> {energy ? Math.round(row.kcal / energy * 100) : 0}%</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
     </section>
   );
 }

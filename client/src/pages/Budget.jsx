@@ -34,6 +34,9 @@ export function Budget() {
   const swap = async option => {
     const done = await run(async () => {
       const plan = await api(`/meal-plans/week/${weekStart}`);
+      if (plan.meals.find(meal => meal.id === option.mealId)?.title !== option.currentTitle) {
+        throw new Error('That meal has changed since these swaps were worked out. Choose again.');
+      }
       await api(`/meal-plans/${plan.id}/meals/${option.mealId}`, {method: 'PATCH', body: {recipeId: option.alternativeRecipeId, revision: plan.revision}});
     });
     if (done) toast('Meal swapped.');

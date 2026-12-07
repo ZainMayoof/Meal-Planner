@@ -9,6 +9,7 @@ function Preferences({preferences}) {
   const toast = useToast();
   const {run, busy, error} = useAction();
   const [form, setForm] = useState({...preferences, proteinTargetG: preferences.proteinTargetG ?? ''});
+  const [saved, setSaved] = useState(preferences);
   const update = key => event => setForm(current => ({...current, [key]: event.target.value}));
   const toggle = tag => event => setForm(current => ({
     ...current,
@@ -25,7 +26,17 @@ function Preferences({preferences}) {
       householdServings: Number(form.householdServings),
       weeklyBudgetBhd: Number(String(form.weeklyBudgetBhd).replace(/\s*BD$/i, ''))
     };
-    if (await run(() => api('/me/preferences', {method: 'PATCH', body}))) toast('Preferences saved. Your next plan will use them.');
+    // Send only what changed, so changes saved elsewhere are not undone.
+    const changes = Object.fromEntries(Object.entries(body)
+      .filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(saved[key] ?? null)));
+    if (Object.keys(changes).length === 0) {
+      toast('Nothing to save.');
+      return;
+    }
+    if (await run(() => api('/me/preferences', {method: 'PATCH', body: changes}))) {
+      setSaved(body);
+      toast('Preferences saved. Your next plan will use them.');
+    }
   };
 
   return (
