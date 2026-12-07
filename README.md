@@ -105,7 +105,8 @@ Sign in and sign up are not connected yet, and there are no admin screens.
 | Backend | Node.js, Express.js (REST API) |
 | Database | MongoDB Atlas |
 | Authentication | JWT, bcrypt |
-| External services | Spoonacular Recipe API, Talabat Mart search links |
+| Recipe data | Our own catalogue of 40 recipes in MongoDB (no external recipe API) |
+| External services | Talabat Mart product links |
 | Hosting | Vercel (frontend), Render (backend), MongoDB Atlas |
 | Testing | Jest, React Testing Library, Postman |
 
@@ -118,7 +119,7 @@ Sign in and sign up are not connected yet, and there are no admin screens.
 | `frontend` | React layouts and reusable components |
 | `auth-admin` | Authentication, profiles, roles and admin features |
 | `database` | MongoDB Atlas setup, Mongoose models |
-| `recipes` | Recipe discovery and Spoonacular integration |
+| `recipes` | Recipe discovery and the recipe catalogue |
 | `meal-planner` | Weekly meal planning, shopping lists and budgeting |
 
 All work is done on a feature branch and merged through a pull request after a teammate reviews it.
