@@ -41,7 +41,7 @@ Until authentication and profiles are done, `npm run seed:demo -w server` create
 - Regenerating with `overwrite: true` keeps locked, cooked, skipped and past meals. A different `seed` gives a different week.
 - A `PATCH` must send the plan's `revision`; if the plan changed since, the answer is 409. Past meals cannot be edited.
 - Diet and allergy warnings are checked against the user's current preferences on every response.
-- Warning codes: `OVER_BUDGET`, `VARIETY_RELAXED`, `SLOT_UNFILLED`, `DIET_MISMATCH`, `ALLERGEN_CONFLICT`.
+- Warning codes: `OVER_BUDGET`, `VARIETY_RELAXED`, `SLOT_UNFILLED`, `DIET_MISMATCH`, `ALLERGEN_CONFLICT`, `RECIPE_UNAVAILABLE`.
 - `PLAN_INFEASIBLE` lists the failed constraints in `details`. Suggestions never propose dropping an allergy.
 
 ## Cooking and replanning
@@ -50,7 +50,9 @@ Until authentication and profiles are done, `npm run seed:demo -w server` create
 - `skip` changes no stock. A cooked meal must be reset before it can be skipped.
 - `reset` returns a meal to `planned` and puts cooked stock back. Grams from lots deleted since are listed in `unrestored`.
 - These three answer with `plan`. They do not recalculate the budget.
-- `replan` keeps locked, cooked, skipped and earlier meals unchanged and answers `replacedCount`, `keptCount` and `plan`. If it fails, the stored plan is not changed. `fromDate` cannot be in the past.
+- Send the plan's `revision` in the body of these three, so a late retry gets 409 instead of acting again. It is optional.
+- If an emptied lot has been replaced by a new one with the same ingredient and expiry date, `reset` adds to the new lot.
+- `replan` keeps locked, cooked, skipped and earlier meals unchanged and answers `replacedCount`, `keptCount` and `plan`. If it fails, the stored plan is not changed. `fromDate` cannot be in the past. A fridge change during replanning gives 409.
 
 ## Recipe match
 

@@ -43,3 +43,9 @@ export function restoreLot(lot, grams, ingredient, product) {
   }
   return {grams: total, quantity: round(total / perUnit), status: 'active'};
 }
+
+// Changes whenever a lot is added, removed or altered.
+export const stockFingerprint = lots => lots
+  .map(lot => `${lot._id}:${lot.ingredientId}:${lot.grams}:${lot.expiryDate}`)
+  .sort()
+  .join('|');

@@ -1,7 +1,9 @@
 import {jest} from '@jest/globals';
 import request from 'supertest';
 import {load} from '../../../catalogue/src/io.mjs';
+import {Recipe} from '../../../catalogue/src/models.mjs';
 import {createApp} from '../../src/app.js';
+import {refreshCatalogue} from '../../src/catalogue/cache.js';
 import {readConfig} from '../../src/config.js';
 import {InventoryItem} from '../../src/models/InventoryItem.js';
 import {MealPlan} from '../../src/models/MealPlan.js';
@@ -174,4 +176,64 @@ test('a stale revision cannot replan', async () => {
   const {user, planUrl} = await setup();
   await as(user).post(`${planUrl}/replan`, {revision: 0}).expect(409);
   await as(user).post(`${planUrl}/replan`, {revision: 1}).expect(200);
+});
+
+test('a late retry with an old revision does not act again', async () => {
+  const {user, base} = await setup({stock: 1000});
+  await as(user).post(`${base}/cook`, {revision: 1}).expect(200);
+  expect((await as(user).post(`${base}/cook`, {revision: 1}).expect(200)).body.alreadyCooked).toBe(true);
+  await as(user).post(`${base}/reset`, {revision: 2}).expect(200);
+  await as(user).post(`${base}/cook`, {revision: 1}).expect(409);
+  expect(gramsById(await lotsOf(user)).lentil).toBe(1000);
+  await as(user).post(`${base}/cook`, {revision: 3}).expect(200);
+  await as(user).post(`${base}/reset`, {revision: 2}).expect(409);
+  expect(gramsById(await lotsOf(user)).lentil).toBe(850);
+});
+
+test('reset joins a replacement lot instead of duplicating it', async () => {
+  const {user, base} = await setup();
+  const lentils = {userId: user._id, ingredientId: 'lentil', name: 'Lentils', unit: 'g', expiryDate: '2026-12-20'};
+  await InventoryItem.create({...lentils, quantity: 150, grams: 150});
+  await as(user).post(`${base}/cook`).expect(200);
+  await InventoryItem.create({...lentils, quantity: 200, grams: 200});
+  await as(user).post(`${base}/reset`).expect(200);
+  const active = await InventoryItem.find({userId: user._id, status: 'active'}).lean();
+  expect(active.map(lot => [lot.grams, lot.quantity])).toEqual([[350, 350]]);
+});
+
+test('a fridge change during replanning is refused', async () => {
+  const {user, plan, planUrl} = await setup({stock: 1000});
+  const before = await stored(plan.id);
+  const original = InventoryItem.find.bind(InventoryItem);
+  let calls = 0;
+  const find = jest.spyOn(InventoryItem, 'find').mockImplementation((...args) => {
+    calls += 1;
+    return calls === 1 ? original(...args) : {lean: () => Promise.resolve([])};
+  });
+  try {
+    const {body} = await as(user).post(`${planUrl}/replan`).expect(409);
+    expect(body.error.message).toMatch(/fridge changed/);
+  } finally {
+    find.mockRestore();
+  }
+  expect(await stored(plan.id)).toEqual(before);
+});
+
+test('a recipe removed from the catalogue does not break the plan', async () => {
+  const {user, base, planUrl, mealId} = await setup({stock: 1000});
+  const removed = await Recipe.findOneAndDelete({id: 'cooked-34'}).lean();
+  await refreshCatalogue();
+  try {
+    const cook = await as(user).post(`${base}/cook`).expect(409);
+    expect(cook.body.error.message).toMatch(/no longer available/);
+    expect(gramsById(await lotsOf(user)).lentil).toBe(1000);
+    const shown = await request(app).get('/api/meal-plans/current').set('X-User-Id', user.id).expect(200);
+    expect(shown.body.warnings.map(warning => warning.code)).toContain('RECIPE_UNAVAILABLE');
+    await as(user).patch(base, {locked: true, revision: 1}).expect(200);
+    const {body} = await as(user).post(`${planUrl}/replan`).expect(200);
+    expect(mealOf(body, mealId).recipeId).toBe('cooked-34');
+  } finally {
+    await Recipe.collection.insertOne(removed);
+    await refreshCatalogue();
+  }
 });
