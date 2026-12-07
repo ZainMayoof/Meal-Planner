@@ -43,6 +43,7 @@ export function matchRecipe(recipe, servings, lots, user, substitutions, today, 
           substituteId: substitute.id,
           name: substitute.name,
           inFridgeGrams: inFridge(substitute.id),
+          ratio: item.ratio ?? 1,
           note: item.note
         }))
     };

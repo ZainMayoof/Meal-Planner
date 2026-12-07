@@ -27,7 +27,7 @@ Until authentication and profiles are done, `npm run seed:demo -w server` create
 
 ## Recipe match
 
-Needs a user. `servings` defaults to `householdServings`. Expired lots and free-text items do not count. `coveragePct` is the share of ingredient lines that are fully available. Substitutions appear only on `partial` or `missing` lines, and never include one that conflicts with the user's allergies or diet.
+Needs a user. `servings` defaults to `householdServings`. Expired lots and free-text items do not count. `coveragePct` is the share of ingredient lines that are fully available. Substitutions appear only on `partial` or `missing` lines, and never include one that conflicts with the user's allergies or diet. `ratio` is the grams of substitute that replace one gram of the ingredient.
 
 Load the starter substitutions with `npm run seed:substitutions -w server`.
 
@@ -43,4 +43,5 @@ Load the starter substitutions with `npm run seed:substitutions -w server`.
 
 - Items without an `ingredientId` have `grams: null`, are never merged and are not used for recipe matching. They can only be used in their own unit.
 - Adding the same ingredient with the same expiry date merges into one lot. If the units differ, the lot is shown in grams.
+- Changing `unit` with `PATCH` needs `quantity` in the new unit.
 - Using more than is in stock clamps to zero, returns `usedGrams` and marks the lot `empty`.

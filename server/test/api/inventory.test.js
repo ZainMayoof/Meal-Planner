@@ -96,3 +96,11 @@ test('demo seed can be run twice', async () => {
   expect(await InventoryItem.countDocuments({userId})).toBe(lots);
   expect(await InventoryItem.countDocuments({userId, expiryDate: {$in: ['2026-12-08', '2026-12-09']}})).toBe(3);
 });
+
+test('changing the unit needs a quantity in that unit', async () => {
+  const {body} = await as(alice).post('/api/inventory', milk).expect(201);
+  const url = `/api/inventory/${body.item.id}`;
+  await as(alice).patch(url, {unit: 'ml'}).expect(400);
+  expect((await InventoryItem.findById(body.item.id).lean()).grams).toBe(1030);
+  expect((await as(alice).patch(url, {unit: 'ml', quantity: 1000}).expect(200)).body.grams).toBe(1030);
+});

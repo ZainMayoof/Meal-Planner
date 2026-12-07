@@ -4,6 +4,7 @@ import {createApp} from './app.js';
 import {refreshCatalogue} from './catalogue/cache.js';
 import {loadEnv, readConfig} from './config.js';
 import {connectDb} from './db.js';
+import {today} from './domain/dates.js';
 
 const fail = message => {
   console.error(message);
@@ -17,6 +18,11 @@ if (Recipe.base !== mongoose) {
 loadEnv();
 const config = readConfig();
 if (!Number.isInteger(config.port) || config.port < 0 || config.port > 65535) fail('PORT must be a number from 0 to 65535.');
+try {
+  today(undefined, config.timezone);
+} catch {
+  fail('APP_TIMEZONE is not a valid time zone, for example Asia/Bahrain.');
+}
 if (!config.mongodbUri || !config.mongodbDb) fail('Set MONGODB_URI and MONGODB_DB in the .env file at the repository root.');
 
 try {

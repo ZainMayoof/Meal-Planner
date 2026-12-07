@@ -78,3 +78,18 @@ test('substitutions need real ingredients and seed only once', async () => {
 test('match needs a user', async () => {
   await request(app).get('/api/recipes/cooked-34/match').expect(400);
 });
+
+test('substitutes carry a ratio, and lettuce is not offered for spinach', async () => {
+  const user = await makeUser();
+  const omelette = await match(user, 'cooked-07');
+  expect(suggested(omelette)).not.toContain('lettuce');
+  const salad = await match(user, 'cooked-12');
+  expect(salad.ingredients.find(line => line.ingredientId === 'lettuce').substitutions[0])
+    .toMatchObject({substituteId: 'spinach', ratio: 1});
+});
+
+test('a stored ratio is returned', async () => {
+  await Substitution.updateOne({ingredientId: 'lettuce', substituteId: 'spinach'}, {ratio: 0.75});
+  const body = await match(await makeUser(), 'cooked-12');
+  expect(body.ingredients.find(line => line.ingredientId === 'lettuce').substitutions[0].ratio).toBe(0.75);
+});
