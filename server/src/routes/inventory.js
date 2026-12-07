@@ -4,7 +4,7 @@ import {z} from 'zod';
 import {getCatalogue} from '../catalogue/cache.js';
 import {inTransaction} from '../db.js';
 import {addDays, isDate, today} from '../domain/dates.js';
-import {useStock, withExpiry} from '../domain/inventory.js';
+import {presentLot, useStock} from '../domain/inventory.js';
 import {assertQuantity, CATEGORIES, toGrams, UNITS} from '../domain/units.js';
 import {requireUser} from '../middleware/currentUser.js';
 import {AppError} from '../middleware/errorHandler.js';
@@ -34,11 +34,6 @@ const updateBody = z.strictObject({quantity, unit, expiryDate, category})
 const useBody = z.strictObject({quantity, unit});
 
 const todayFor = req => today(req.app.locals.clock, req.app.locals.config.timezone);
-
-const present = (item, todayDate) => {
-  const {_id, userId, ...fields} = item;
-  return {id: _id, ...fields, ...withExpiry(item, todayDate)};
-};
 
 function assertNotPast(date, todayDate) {
   if (date >= todayDate) return;
@@ -79,7 +74,7 @@ inventoryRouter.get('/', validate({query: listQuery}), async (req, res) => {
     ...(status !== 'all' && {status}),
     ...(expiringWithinDays !== undefined && {expiryDate: {$lte: addDays(todayDate, expiringWithinDays)}})
   }).sort({expiryDate: 1, createdAt: 1}).lean();
-  res.json({items: items.map(item => present(item, todayDate))});
+  res.json({items: items.map(item => presentLot(item, todayDate))});
 });
 
 // UC03, FR04
@@ -90,7 +85,7 @@ inventoryRouter.post('/', validate({body: createBody}), async (req, res) => {
   const added = {...entry, ingredientId, ...await measure(ingredientId, entry)};
 
   const {item, merged} = await inTransaction(session => addLot(req.userId, added, session));
-  res.status(merged ? 200 : 201).json({merged, item: present(item, todayDate)});
+  res.status(merged ? 200 : 201).json({merged, item: presentLot(item, todayDate)});
 });
 
 // UC03, FR04
@@ -116,7 +111,7 @@ inventoryRouter.patch('/:itemId', validate({body: updateBody}), async (req, res)
     await item.save({session});
     return item.toObject();
   });
-  res.json(present(updated, todayDate));
+  res.json(presentLot(updated, todayDate));
 });
 
 // UC03, FR04
@@ -142,5 +137,5 @@ inventoryRouter.post('/:itemId/use', validate({body: useBody}), async (req, res)
     await current.save({session});
     return {item: current.toObject(), usedGrams: used.usedGrams};
   });
-  res.json({item: present(item, todayDate), usedGrams});
+  res.json({item: presentLot(item, todayDate), usedGrams});
 });

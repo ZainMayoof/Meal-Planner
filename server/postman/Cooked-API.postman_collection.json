@@ -1,0 +1,1078 @@
+{
+  "info": {
+    "name": "Cooked API",
+    "description": "Run the whole collection in order. Set userId to the id printed by \"npm run seed:demo -w server\". It changes that demo user's fridge, preferences and this week's plan.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "itemId",
+      "value": ""
+    },
+    {
+      "key": "planId",
+      "value": ""
+    },
+    {
+      "key": "mealId",
+      "value": ""
+    },
+    {
+      "key": "revision",
+      "value": "0"
+    },
+    {
+      "key": "weekStart",
+      "value": ""
+    },
+    {
+      "key": "expiryDate",
+      "value": ""
+    },
+    {
+      "key": "gramsAfterCook",
+      "value": ""
+    },
+    {
+      "key": "ingredientId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Catalogue",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('catalogue loaded', () => pm.expect(pm.response.json().catalogue.recipes).to.eql(40));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search recipes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/recipes?meal=breakfast",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('10 breakfasts', () => pm.expect(pm.response.json().total).to.eql(10));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Recipe detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/recipes/cooked-01?servings=4",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unknown recipe is 404",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/recipes/does-not-exist",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));",
+                  "pm.test('NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ingredients",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/ingredients?q=egg",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Recipe photo",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/images/cooked-01.jpg",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/me",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update preferences",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/me/preferences",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"diet\": \"balanced\", \"allergies\": [], \"weeklyBudgetBhd\": 40}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fridge",
+      "item": [
+        {
+          "name": "Add lentils",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/inventory",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ingredientId\": \"lentil\", \"name\": \"Red lentils\", \"quantity\": 1000, \"unit\": \"g\", \"expiryDate\": \"{{expiryDate}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const date = new Date(Date.now() + 30 * 86400000);",
+                  "pm.collectionVariables.set('expiryDate', date.toISOString().slice(0, 10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('itemId', pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List fridge",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/inventory",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit lot",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/inventory/{{itemId}}",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"category\": \"Pantry\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Use stock",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/inventory/{{itemId}}/use",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\": 100, \"unit\": \"g\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Match recipe to fridge",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/recipes/cooked-34/match",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Meal plan",
+      "item": [
+        {
+          "name": "Generate week",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/meal-plans/generate",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"overwrite\": true}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "const plan = body.plan || body;",
+                  "pm.collectionVariables.set('revision', plan.revision);",
+                  "pm.collectionVariables.set('planId', plan.id);",
+                  "pm.collectionVariables.set('weekStart', plan.weekStart);",
+                  "pm.collectionVariables.set('mealId', plan.meals.filter(meal => meal.slot === 'lunch' && meal.status === 'planned').pop().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Current plan",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/meal-plans/current",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Plan by week",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/meal-plans/week/{{weekStart}}",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Suggestions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/suggestions",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Choose lentil soup",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"recipeId\": \"cooked-34\", \"revision\": {{revision}}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "const plan = body.plan || body;",
+                  "pm.collectionVariables.set('revision', plan.revision);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cooking: stock is deducted once",
+      "item": [
+        {
+          "name": "Cook",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/cook",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('first cook', () => pm.expect(pm.response.json().alreadyCooked).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stock after cooking",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/inventory?status=all",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const lot = pm.response.json().items.find(item => item.id === pm.collectionVariables.get('itemId'));",
+                  "pm.test('lentils deducted', () => pm.expect(lot.grams).to.be.below(900));",
+                  "pm.collectionVariables.set('gramsAfterCook', lot.grams);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cook again",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/cook",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('already cooked', () => pm.expect(pm.response.json().alreadyCooked).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stock unchanged",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/inventory?status=all",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const lot = pm.response.json().items.find(item => item.id === pm.collectionVariables.get('itemId'));",
+                  "pm.test('deducted once', () => pm.expect(lot.grams).to.eql(Number(pm.collectionVariables.get('gramsAfterCook'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Undo",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/reset",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Skip",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/skip",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Undo skip",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/reset",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "const plan = body.plan || body;",
+                  "pm.collectionVariables.set('revision', plan.revision);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replan",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/meal-plans/{{planId}}/replan",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"seed\": 3}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "const plan = body.plan || body;",
+                  "pm.collectionVariables.set('revision', plan.revision);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shopping and budget",
+      "item": [
+        {
+          "name": "Shopping list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/shopping-list",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('ingredientId', pm.response.json().items[0].ingredientId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Check off item",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/shopping-list/items/{{ingredientId}}",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"purchased\": true}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Uncheck item",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/shopping-list/items/{{ingredientId}}",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"purchased\": false}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Budget",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/budget",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/dashboard",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Infeasible vegan plan",
+      "item": [
+        {
+          "name": "Set diet to vegan",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/me/preferences",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"diet\": \"vegan\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Vegan plan is 422",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/meal-plans/generate",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"overwrite\": true}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 422', () => pm.response.to.have.status(422));",
+                  "pm.test('PLAN_INFEASIBLE at breakfast', () => {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('PLAN_INFEASIBLE');",
+                  "  pm.expect(pm.response.json().error.details[0].slot).to.eql('breakfast');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Restore diet",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/me/preferences",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"diet\": \"balanced\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Clean up",
+      "item": [
+        {
+          "name": "Delete lot",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/inventory/{{itemId}}",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{userId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,12 @@ import {daysBetween} from './dates.js';
 
 const SOON_DAYS = 3;
 
-export function withExpiry(item, todayDate) {
+export function presentLot(item, todayDate) {
+  const {_id, userId, ...fields} = item;
+  return {id: _id, ...fields, ...withExpiry(item, todayDate)};
+}
+
+function withExpiry(item, todayDate) {
   const daysToExpiry = daysBetween(todayDate, item.expiryDate);
   const expiryState = daysToExpiry < 0 ? 'expired' : daysToExpiry <= SOON_DAYS ? 'soon' : 'ok';
   return {daysToExpiry, expiryState};
