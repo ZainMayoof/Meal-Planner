@@ -108,7 +108,8 @@ function score(recipe, slot, bought, preferences) {
 
 // Never twice a day or on consecutive days, and at most `weeklyUses` times a week.
 function allowed(recipe, date, meals, weeklyUses) {
-  const same = meals.filter(meal => meal.recipeId === recipe.id);
+  // Skipped meals were never eaten, so they do not count.
+  const same = meals.filter(meal => meal.recipeId === recipe.id && meal.status !== 'skipped');
   return same.length < weeklyUses && !same.some(meal => Math.abs(daysBetween(meal.date, date)) <= 1);
 }
 
@@ -296,9 +297,11 @@ export function suggestReplacements({catalogue, user, lots, meals, meal, today, 
     }));
 }
 
-// Warnings that follow from manual choices.
-export function manualWarnings({catalogue, preferences, meals}) {
-  return meals.filter(meal => meal.source === 'manual' && meal.status === 'planned').flatMap(meal => {
+export const MEAL_WARNING_CODES = ['DIET_MISMATCH', 'ALLERGEN_CONFLICT'];
+
+// Checks every planned meal, since preferences can change after a meal was chosen.
+export function mealWarnings({catalogue, preferences, meals}) {
+  return meals.filter(meal => meal.status === 'planned').flatMap(meal => {
     const recipe = catalogue.recipes.get(meal.recipeId);
     const where = `${recipe.title} (${meal.slot}, ${meal.date})`;
     const allergens = preferences.allergies.filter(tag => recipe.allergenSet.has(tag));

@@ -1,7 +1,7 @@
 import {load} from '../../../catalogue/src/io.mjs';
 import {buildCatalogue} from '../../src/catalogue/cache.js';
 import {daysBetween} from '../../src/domain/dates.js';
-import {generatePlan, manualWarnings, suggestReplacements} from '../../src/domain/planner.js';
+import {generatePlan, mealWarnings, suggestReplacements} from '../../src/domain/planner.js';
 
 const data = load();
 const catalogue = buildCatalogue([data.recipes, data.ingredients, data.products, data.images]);
@@ -54,7 +54,7 @@ test('allergy failures never suggest dropping an allergy', () => {
   const result = plan({allergies: ['egg', 'milk', 'wheat', 'peanut', 'tree-nut', 'fish', 'soy', 'crustacean']});
   const failed = result.ok ? [] : result.failedConstraints;
   expect(failed[0].constraint).toBe('allergies');
-  expect(failed[0].suggestion).not.toMatch(/remove/i);
+  expect(failed[0].suggestion).toBe('Every breakfast recipe contains one of your allergens (0 of 10). Plan breakfasts yourself.');
 });
 
 test('a vegetarian week stays within three uses', () => {
@@ -89,7 +89,7 @@ test('locked meals are kept', () => {
   expect(plan({}, {lockedMeals: [locked]}).meals[0]).toMatchObject({recipeId: 'cooked-02', title: 'Locked'});
 });
 
-test('suggestions and manual warnings respect preferences', () => {
+test('suggestions and meal warnings respect preferences', () => {
   const {meals} = plan();
   const items = suggestReplacements({
     catalogue, user: user({allergies: ['egg']}), lots: [], meals, meal: meals[0], today: '2026-12-06'
@@ -97,6 +97,6 @@ test('suggestions and manual warnings respect preferences', () => {
   expect(items.length).toBeGreaterThan(0);
   expect(items.filter(item => catalogue.recipes.get(item.recipeId).allergenSet.has('egg'))).toEqual([]);
   const manual = {...meals[0], recipeId: 'cooked-01', source: 'manual'};
-  expect(manualWarnings({catalogue, preferences: user({diet: 'vegan', allergies: ['milk']}).preferences, meals: [manual]})
+  expect(mealWarnings({catalogue, preferences: user({diet: 'vegan', allergies: ['milk']}).preferences, meals: [manual]})
     .map(warning => warning.code)).toEqual(['DIET_MISMATCH', 'ALLERGEN_CONFLICT']);
 });

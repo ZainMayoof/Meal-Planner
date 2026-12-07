@@ -4,7 +4,7 @@ import {z} from 'zod';
 import {getCatalogue} from '../catalogue/cache.js';
 import {isDate, today, weekStartOf} from '../domain/dates.js';
 import {
-  budgetFor, calendar, generatePlan, manualWarnings, overBudgetWarning, priceMeals, suggestReplacements
+  budgetFor, calendar, generatePlan, MEAL_WARNING_CODES, mealWarnings, overBudgetWarning, priceMeals, suggestReplacements
 } from '../domain/planner.js';
 import {requireUser} from '../middleware/currentUser.js';
 import {AppError} from '../middleware/errorHandler.js';
@@ -26,7 +26,7 @@ const mealPatch = z.strictObject({
   servings: z.number().int().min(1).max(12).optional(),
   locked: z.boolean().optional(),
   acknowledgeAllergen: z.boolean().optional(),
-  revision: z.number().int().min(0).optional()
+  revision: z.number().int().min(0)
 }).refine(body => body.recipeId !== undefined || body.servings !== undefined || body.locked !== undefined,
   {message: 'Send recipeId, servings or locked.'});
 
@@ -34,10 +34,20 @@ const todayFor = req => today(req.app.locals.clock, req.app.locals.config.timezo
 const stockFor = req => InventoryItem.find({userId: req.userId, status: 'active', ingredientId: {$ne: null}}).lean();
 const changed = () => new AppError('CONFLICT', 'The plan changed, reload and try again.');
 
-function present(plan, catalogue) {
-  const {_id, userId, meals, ...fields} = plan;
+// Diet and allergy warnings are worked out on every response, against current preferences.
+function present(plan, catalogue, preferences) {
+  const {_id, userId, meals, warnings, ...fields} = plan;
   const list = meals.map(({_id: id, ...meal}) => ({id, ...meal}));
-  return {id: _id, ...fields, meals: list, days: calendar({catalogue, meals: list, weekStart: plan.weekStart})};
+  return {
+    id: _id,
+    ...fields,
+    meals: list,
+    days: calendar({catalogue, meals: list, weekStart: plan.weekStart}),
+    warnings: [
+      ...warnings.filter(warning => !MEAL_WARNING_CODES.includes(warning.code)),
+      ...mealWarnings({catalogue, preferences, meals: list})
+    ]
+  };
 }
 
 async function findPlan(req, weekStart) {
@@ -89,7 +99,7 @@ mealPlansRouter.post('/generate', validate({body: generateBody}), async (req, re
     preferencesSnapshot: {diet, allergies, dailyCalorieTarget, householdServings, weeklyBudgetBhd},
     meals: result.meals,
     budget: result.budget,
-    warnings: [...result.warnings, ...manualWarnings({catalogue, preferences: req.user.preferences, meals: result.meals})]
+    warnings: result.warnings
   };
 
   let plan;
@@ -108,19 +118,19 @@ mealPlansRouter.post('/generate', validate({body: generateBody}), async (req, re
       throw error;
     }
   }
-  res.status(201).json(present(plan, catalogue));
+  res.status(201).json(present(plan, catalogue, req.user.preferences));
 });
 
 // FR09
 mealPlansRouter.get('/current', async (req, res) => {
   const plan = await findPlan(req, weekStartOf(todayFor(req)));
-  res.json(present(plan, await getCatalogue()));
+  res.json(present(plan, await getCatalogue(), req.user.preferences));
 });
 
 // FR09
 mealPlansRouter.get('/week/:weekStart', validate({params: weekParams}), async (req, res) => {
   const plan = await findPlan(req, req.valid.params.weekStart);
-  res.json(present(plan, await getCatalogue()));
+  res.json(present(plan, await getCatalogue(), req.user.preferences));
 });
 
 // UC07
@@ -140,6 +150,7 @@ mealPlansRouter.patch('/:planId/meals/:mealId', validate({body: mealPatch}), asy
   const catalogue = await getCatalogue();
   const edits = recipeId !== undefined || servings !== undefined;
   if (edits && meal.status !== 'planned') throw new AppError('CONFLICT', `A ${meal.status} meal cannot be changed.`);
+  if (edits && meal.date < todayFor(req)) throw new AppError('CONFLICT', 'A past meal cannot be changed.');
 
   const changes = {...(locked !== undefined && {locked}), ...(servings !== undefined && {servings}), ...(edits && {source: 'manual'})};
   if (recipeId !== undefined) {
@@ -162,15 +173,14 @@ mealPlansRouter.patch('/:planId/meals/:mealId', validate({body: mealPatch}), asy
   const budget = budgetFor(priced.totalBhd, req.user.preferences.weeklyBudgetBhd);
   const warnings = [
     ...plan.warnings.filter(warning => ['VARIETY_RELAXED', 'SLOT_UNFILLED'].includes(warning.code)),
-    ...(budget.overBudget ? [overBudgetWarning(budget)] : []),
-    ...manualWarnings({catalogue, preferences: req.user.preferences, meals: priced.meals})
+    ...(budget.overBudget ? [overBudgetWarning(budget)] : [])
   ];
 
   const updated = await MealPlan.findOneAndUpdate(
-    {_id: plan._id, userId: req.userId, revision: revision ?? plan.revision},
+    {_id: plan._id, userId: req.userId, revision},
     {$set: {meals: priced.meals, budget, warnings}, $inc: {revision: 1}},
     {new: true, runValidators: true}
   ).lean();
   if (!updated) throw changed();
-  res.json(present(updated, catalogue));
+  res.json(present(updated, catalogue, req.user.preferences));
 });

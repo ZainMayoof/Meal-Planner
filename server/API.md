@@ -22,7 +22,7 @@ User routes need an `X-User-Id` header (or `DEV_USER_ID` in `.env`) until JWT lo
 | `POST /meal-plans/generate` | Build a week: `{ weekStart?, overwrite?, seed? }` |
 | `GET /meal-plans/current`, `GET /meal-plans/week/:weekStart` | Plan with `days[]` for the calendar |
 | `GET /meal-plans/:planId/meals/:mealId/suggestions?limit=` | Replacement options |
-| `PATCH /meal-plans/:planId/meals/:mealId` | `{ recipeId?, servings?, locked?, acknowledgeAllergen?, revision? }` |
+| `PATCH /meal-plans/:planId/meals/:mealId` | `{ revision, recipeId?, servings?, locked?, acknowledgeAllergen? }` |
 
 Recipe photos are served at `/images/:file`, outside the base path.
 
@@ -36,7 +36,8 @@ Until authentication and profiles are done, `npm run seed:demo -w server` create
 - A meal's `estCostBhd` is what the new packs it needs add to the week, so a meal that uses leftovers can cost 0. All prices are estimates.
 - Day totals are per person.
 - Regenerating with `overwrite: true` keeps locked, cooked, skipped and past meals. A different `seed` gives a different week.
-- Send the plan's `revision` with a `PATCH`; if the plan changed since, the answer is 409.
+- A `PATCH` must send the plan's `revision`; if the plan changed since, the answer is 409. Past meals cannot be edited.
+- Diet and allergy warnings are checked against the user's current preferences on every response.
 - Warning codes: `OVER_BUDGET`, `VARIETY_RELAXED`, `SLOT_UNFILLED`, `DIET_MISMATCH`, `ALLERGEN_CONFLICT`.
 - `PLAN_INFEASIBLE` lists the failed constraints in `details`. Suggestions never propose dropping an allergy.
 
