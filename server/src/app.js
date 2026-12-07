@@ -8,6 +8,8 @@ import {ingredientsRouter} from './routes/ingredients.js';
 import {inventoryRouter} from './routes/inventory.js';
 import {mealPlansRouter} from './routes/mealPlans.js';
 import {meRouter} from './routes/me.js';
+import {budgetRouter} from './routes/budget.js';
+import {shoppingListRouter} from './routes/shoppingList.js';
 import {recipesRouter} from './routes/recipes.js';
 
 const imagesDir = fileURLToPath(new URL('../../catalogue/assets/', import.meta.url));
@@ -26,6 +28,8 @@ export function createApp(config = readConfig(), {clock} = {}) {
   app.use('/api/me', meRouter);
   app.use('/api/inventory', inventoryRouter);
   app.use('/api/meal-plans', mealPlansRouter);
+  app.use('/api/shopping-list', shoppingListRouter);
+  app.use('/api/budget', budgetRouter);
 
   app.use(notFound);
   app.use(errorHandler);

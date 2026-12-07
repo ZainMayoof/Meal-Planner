@@ -5,7 +5,7 @@ import {getCatalogue} from '../catalogue/cache.js';
 import {inTransaction} from '../db.js';
 import {planCooking, requiredGrams, restoreLot, stockFingerprint} from '../domain/cooking.js';
 import {mergeLot} from '../domain/inventory.js';
-import {isDate, today, weekStartOf} from '../domain/dates.js';
+import {isDate, weekStartOf} from '../domain/dates.js';
 import {
   budgetFor, calendar, generatePlan, MEAL_WARNING_CODES, mealWarnings, overBudgetWarning, priceMeals, suggestReplacements,
   varietyWarnings
@@ -15,8 +15,7 @@ import {AppError} from '../middleware/errorHandler.js';
 import {validate} from '../middleware/validate.js';
 import {InventoryItem} from '../models/InventoryItem.js';
 import {MealPlan} from '../models/MealPlan.js';
-
-const sunday = z.string().refine(value => isDate(value) && weekStartOf(value) === value, {message: 'Use a Sunday as YYYY-MM-DD.'});
+import {sunday, todayFor} from './week.js';
 
 const generateBody = z.strictObject({
   weekStart: sunday.optional(),
@@ -45,7 +44,6 @@ const actionBody = z.strictObject({revision: z.number().int().min(0).optional()}
 const snapshot = ({diet, allergies, dailyCalorieTarget, householdServings, weeklyBudgetBhd}) =>
   ({diet, allergies, dailyCalorieTarget, householdServings, weeklyBudgetBhd});
 
-const todayFor = req => today(req.app.locals.clock, req.app.locals.config.timezone);
 const stockFor = req => InventoryItem.find({userId: req.userId, status: 'active', ingredientId: {$ne: null}}).lean();
 const changed = () => new AppError('CONFLICT', 'The plan changed, reload and try again.');
 

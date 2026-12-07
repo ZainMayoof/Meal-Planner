@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import {mergeLot} from '../domain/inventory.js';
 import {CATEGORIES, UNITS} from '../domain/units.js';
 
 const inventorySchema = new mongoose.Schema({
@@ -18,3 +19,17 @@ const inventorySchema = new mongoose.Schema({
 inventorySchema.index({userId: 1, ingredientId: 1, expiryDate: 1});
 
 export const InventoryItem = mongoose.model('InventoryItem', inventorySchema, 'cooked_inventory_items');
+
+// UC03 alternate flow: stock with the same ingredient and expiry date is one lot.
+export async function addLot(userId, added, session) {
+  const lot = added.ingredientId && await InventoryItem
+    .findOne({userId, ingredientId: added.ingredientId, expiryDate: added.expiryDate, status: 'active'})
+    .session(session);
+  if (lot) {
+    lot.set(mergeLot(lot, added));
+    await lot.save({session});
+    return {item: lot.toObject(), merged: true};
+  }
+  const [created] = await InventoryItem.create([{...added, userId}], {session});
+  return {item: created.toObject(), merged: false};
+}

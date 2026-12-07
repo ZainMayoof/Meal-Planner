@@ -283,6 +283,16 @@ export function generatePlan({catalogue, user, lots, weekStart, today, fromDate 
   return {ok: true, meals: priced.meals, days: calendar({catalogue, meals: priced.meals, weekStart}), budget, warnings};
 }
 
+// Recipes that could replace a meal under the user's diet, allergies and the variety rule.
+export function alternativesFor({catalogue, preferences, meals, meal}) {
+  const others = meals.filter(other => position(other) !== position(meal));
+  const candidates = candidatesFor(catalogue, meal.slot, preferences).filter(recipe => recipe.id !== meal.recipeId);
+  const within = weeklyUses => candidates.filter(recipe => allowed(recipe, meal.date, others, weeklyUses));
+  // A third use is offered only if the week already repeats that much, or nothing else is left.
+  const usable = within(repeatsTooOften(meals) ? RELAXED_WEEKLY_USES : WEEKLY_USES);
+  return usable.length ? usable : within(RELAXED_WEEKLY_USES);
+}
+
 // UC07: the best replacements for one meal, given the meals before it.
 export function suggestReplacements({catalogue, user, lots, meals, meal, today, limit = 5}) {
   const others = meals.filter(other => position(other) !== position(meal));
@@ -293,12 +303,7 @@ export function suggestReplacements({catalogue, user, lots, meals, meal, today, 
     if (!recipe || other.status !== 'planned' || other.date < today) continue;
     stock = shop(catalogue, recipe, other.servings, other.date, stock).lots;
   }
-  const candidates = candidatesFor(catalogue, meal.slot, user.preferences).filter(recipe => recipe.id !== meal.recipeId);
-  const within = weeklyUses => candidates.filter(recipe => allowed(recipe, meal.date, others, weeklyUses));
-  // A third use is offered only if the week already repeats that much, or nothing else is left.
-  let usable = within(repeatsTooOften(meals) ? RELAXED_WEEKLY_USES : WEEKLY_USES);
-  if (!usable.length) usable = within(RELAXED_WEEKLY_USES);
-  return usable
+  return alternativesFor({catalogue, preferences: user.preferences, meals, meal})
     .map(recipe => {
       const bought = shop(catalogue, recipe, meal.servings, meal.date, stock);
       return {recipe, bought, value: score(recipe, meal.slot, bought, user.preferences)};
