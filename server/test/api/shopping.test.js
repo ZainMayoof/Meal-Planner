@@ -90,3 +90,19 @@ test('weeks without a plan and bad dates', async () => {
   await as(user).get('/api/shopping-list').expect(404);
   await as(user).get('/api/budget?weekStart=2026-12-07').expect(400);
 });
+
+test('a checked item can be added to the fridge later, once', async () => {
+  const user = await planned();
+  const item = (await as(user).get('/api/shopping-list').expect(200)).body.items[0];
+  const url = `/api/shopping-list/items/${item.ingredientId}`;
+  const grams = async () => (await InventoryItem.find({userId: user._id}).lean()).map(lot => lot.grams);
+
+  await as(user).patch(url).send({purchased: true}).expect(200);
+  expect(await grams()).toEqual([]);
+  const add = {purchased: true, addToInventory: true, expiryDate: '2027-01-01'};
+  await as(user).patch(url).send(add).expect(200);
+  const added = await grams();
+  expect(added).toHaveLength(1);
+  await as(user).patch(url).send(add).expect(200);
+  expect(await grams()).toEqual(added);
+});

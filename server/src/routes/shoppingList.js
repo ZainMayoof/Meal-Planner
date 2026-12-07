@@ -47,13 +47,17 @@ shoppingListRouter.patch('/items/:ingredientId', validate({query: weekQuery, bod
       const row = buildShoppingList(plan, lots, catalogue, todayDate, stored).items
         .find(item => item.ingredientId === ingredientId);
       if (!row) throw new AppError('NOT_FOUND', 'That ingredient is not on this shopping list.');
-      // Repeating the same state changes nothing, so stock is never added twice.
-      if (row.purchased === purchased) return;
+      const current = stored.find(item => item.ingredientId === ingredientId);
+      // A checked item can still be added to the fridge, if it was not added when checked.
+      const addLater = row.purchased && addToInventory && current.addedToInventory === false;
+      // Otherwise repeating the same state changes nothing, so stock is never added twice.
+      if (row.purchased === purchased && !addLater) return;
 
       const others = stored.filter(item => item.ingredientId !== ingredientId);
-      const items = purchased
-        ? [...others, {ingredientId, purchased: true, purchasedAt: new Date(), packs: row.packs, costBhd: row.estCostBhd, addedToInventory: Boolean(addToInventory)}]
-        : others;
+      const checked = addLater
+        ? {...current, addedToInventory: true}
+        : {ingredientId, purchased: true, purchasedAt: new Date(), packs: row.packs, costBhd: row.estCostBhd, addedToInventory: Boolean(addToInventory)};
+      const items = purchased ? [...others, checked] : others;
       await ShoppingList.updateOne({userId: req.userId, weekStart}, {$set: {items}}, {upsert: true, session, runValidators: true});
 
       if (!addToInventory) return;

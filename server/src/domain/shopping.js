@@ -51,7 +51,7 @@ export function buildShoppingList(plan, lots, catalogue, today, stored = []) {
 
     // A checked item can need more than was bought, for example after a plan change.
     // Stock added to the fridge already lowers the need; otherwise subtract what was bought.
-    const covered = purchase && !purchase.addedToInventory ? (purchase.packs ?? 0) * (product?.usableGrams ?? 0) : 0;
+    const covered = purchase?.addedToInventory === false ? (purchase.packs ?? 0) * (product?.usableGrams ?? 0) : 0;
     const extraPacks = purchase ? packsFor(Math.max(0, need.grams - covered)) ?? 0 : 0;
     const extraCost = extraPacks ? priceOf(extraPacks) : 0;
 
@@ -80,7 +80,7 @@ export function buildShoppingList(plan, lots, catalogue, today, stored = []) {
   return {
     items,
     totals: {
-      toBuyCount: items.filter(item => !item.purchased).length,
+      toBuyCount: items.filter(item => !item.purchased || item.extraPacks > 0).length,
       estimatedCostBhd: sum(items, 'estCostBhd'),
       purchasedCostBhd: sum(items, 'paidBhd')
     },

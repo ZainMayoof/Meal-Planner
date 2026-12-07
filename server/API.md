@@ -1120,7 +1120,7 @@ Check or uncheck an item. **Serves:** UC08, FR11.
 
 **Errors:** `USER_REQUIRED` 400, `VALIDATION_ERROR` 400, `NOT_FOUND` 404, `CONFLICT` 409, `INTERNAL_ERROR` 500
 
-Checking records `packs` and cost. `addToInventory` adds the packs to the fridge once, when the item goes from unchecked to checked. **Unchecking does not remove stock.**
+Checking records `packs` and cost. `addToInventory` adds the bought packs to the fridge once, either when the item is checked or in a later request if it was checked without it. **Unchecking does not remove stock.**
 
 **Example response** (`200`, shortened):
 

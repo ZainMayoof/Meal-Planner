@@ -93,6 +93,10 @@ test('need beyond a purchase is added to the estimate, not to what was paid', ()
   // 1,200 g needed: one more pack.
   expect(pick(flourRow(24, false))).toMatchObject({extraPacks: 1, estCostBhd: 1.07, paidBhd: 0.535});
   expect(flourRow(24, false).totals.purchasedCostBhd).toBe(0.535);
+  // An item that needs another pack is still something to buy.
+  expect(flourRow(24, false).totals.toBuyCount).toBe(flourRow(2, false).totals.toBuyCount + 1);
+  // A row saved without the flag is not assumed to be outside the fridge.
+  expect(pick(flourRow(24, undefined))).toMatchObject({extraPacks: 2});
   // The bought pack is in the fridge, so only the remaining 200 g is extra.
   const bought = [{id: 'f', ingredientId: 'flour', grams: 1000, expiryDate: '2027-01-01', status: 'active'}];
   expect(pick(flourRow(24, true, bought))).toMatchObject({neededGrams: 200, extraPacks: 1, estCostBhd: 1.07});
