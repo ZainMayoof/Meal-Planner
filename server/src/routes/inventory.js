@@ -4,12 +4,12 @@ import {z} from 'zod';
 import {getCatalogue} from '../catalogue/cache.js';
 import {inTransaction} from '../db.js';
 import {addDays, isDate, today} from '../domain/dates.js';
-import {mergeLot, useStock, withExpiry} from '../domain/inventory.js';
+import {useStock, withExpiry} from '../domain/inventory.js';
 import {assertQuantity, CATEGORIES, toGrams, UNITS} from '../domain/units.js';
 import {requireUser} from '../middleware/currentUser.js';
 import {AppError} from '../middleware/errorHandler.js';
 import {validate} from '../middleware/validate.js';
-import {InventoryItem} from '../models/InventoryItem.js';
+import {addLot, InventoryItem} from '../models/InventoryItem.js';
 
 const quantity = z.number().positive();
 const unit = z.enum(UNITS);
@@ -34,6 +34,7 @@ const updateBody = z.strictObject({quantity, unit, expiryDate, category})
 const useBody = z.strictObject({quantity, unit});
 
 const todayFor = req => today(req.app.locals.clock, req.app.locals.config.timezone);
+
 const present = (item, todayDate) => {
   const {_id, userId, ...fields} = item;
   return {id: _id, ...fields, ...withExpiry(item, todayDate)};
@@ -88,19 +89,7 @@ inventoryRouter.post('/', validate({body: createBody}), async (req, res) => {
   assertNotPast(entry.expiryDate, todayDate);
   const added = {...entry, ingredientId, ...await measure(ingredientId, entry)};
 
-  const {item, merged} = await inTransaction(async session => {
-    // UC03 alternate flow: same ingredient and expiry date is one lot.
-    const lot = ingredientId && await InventoryItem
-      .findOne({userId: req.userId, ingredientId, expiryDate: entry.expiryDate, status: 'active'})
-      .session(session);
-    if (lot) {
-      lot.set(mergeLot(lot, added));
-      await lot.save({session});
-      return {item: lot.toObject(), merged: true};
-    }
-    const [created] = await InventoryItem.create([{...added, userId: req.userId}], {session});
-    return {item: created.toObject(), merged: false};
-  });
+  const {item, merged} = await inTransaction(session => addLot(req.userId, added, session));
   res.status(merged ? 200 : 201).json({merged, item: present(item, todayDate)});
 });
 

@@ -27,6 +27,10 @@ User routes need an `X-User-Id` header (or `DEV_USER_ID` in `.env`) until JWT lo
 | `POST /meal-plans/:planId/meals/:mealId/cook`, `/skip`, `/reset` | Mark cooked or skipped, or undo |
 | `POST /meal-plans/:planId/replan` | Regenerate the remaining meals: `{ fromDate?, seed?, revision? }` |
 
+| `GET /shopping-list?weekStart=` | What the plan needs beyond the fridge, with Talabat links |
+| `PATCH /shopping-list/items/:ingredientId?weekStart=` | `{ purchased, addToInventory?, expiryDate? }` |
+| `GET /budget?weekStart=` | Budget against estimated and spent cost |
+
 Recipe photos are served at `/images/:file`, outside the base path.
 
 ## Demo data (temporary)
@@ -53,6 +57,20 @@ Until authentication and profiles are done, `npm run seed:demo -w server` create
 - Send the plan's `revision` in the body of these three, so a late retry gets 409 instead of acting again. It is optional.
 - If an emptied lot has been replaced by a new one with the same ingredient and expiry date, `reset` adds to the new lot.
 - `replan` keeps locked, cooked, skipped and earlier meals unchanged and answers `replacedCount`, `keptCount` and `plan`. If it fails, the stored plan is not changed. `fromDate` cannot be in the past. A fridge change during replanning gives 409.
+
+## Shopping list
+
+- The list is worked out on every request from the planned meals from today on and the fridge. Only the check-off state is stored.
+- Checking an item records its `packs` and cost at that moment. A checked item stays on the list even once the fridge covers it. If more is needed later, `neededGrams` on the checked row is above 0.
+- `addToInventory` needs `expiryDate` and adds `packs` x the pack's usable grams to the fridge. It happens only when the item changes from unchecked to checked.
+- **Unchecking does not remove stock from the fridge.** Edit or delete the fridge item for that.
+- `mealsUsingFridgeItems` counts upcoming meals that use something already in the fridge, for example "12 of 21".
+
+## Budget
+
+- `estimatedCostBhd` covers every item on the list, `spentBhd` the checked ones.
+- `cheaperAlternatives` appears only when over budget. Apply one with `PATCH` on the meal.
+- **FR13 limitation:** the catalogue holds Talabat Mart prices only, so providers cannot be compared. `providers` lists Talabat Mart alone.
 
 ## Recipe match
 
