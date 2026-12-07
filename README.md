@@ -69,6 +69,19 @@ assets/images/        Meal photos
 docs/                 Screenshots and the navigation-flow diagram
 ```
 
+## Run the API
+
+Needs Node.js 22.14 or newer. From the repository root:
+
+1. Install: `npm install`
+2. Copy `.env.example` to `.env` and fill in `MONGODB_URI` and `MONGODB_DB`. Never commit `.env`.
+3. Create the demo user: `npm run seed:demo -w server`, then put the printed `DEV_USER_ID` in `.env`. This is temporary, until sign-up and profiles are done.
+4. Load the ingredient substitutions (once): `npm run seed:substitutions -w server`
+5. Start: `npm run dev`
+6. Check: `curl http://localhost:4000/api/health` (use your `PORT` if you changed it)
+
+Run the tests with `npm test`. Routes are described in [`server/API.md`](server/API.md), and [`server/postman/`](server/postman) holds a Postman collection.
+
 ## Planned full stack
 
 | Layer | Technology |

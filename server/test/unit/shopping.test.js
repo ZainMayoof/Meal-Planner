@@ -67,6 +67,11 @@ test('over budget offers valid cheaper swaps, biggest saving first', () => {
   expect(swaps.length).toBeLessThanOrEqual(5);
   expect(swaps.map(swap => swap.savingBhd)).toEqual(swaps.map(swap => swap.savingBhd).sort((a, b) => b - a));
   for (const swap of swaps) {
+    // The saving is what the shopping total really drops by.
+    const meals = own.meals.map(item => item._id === swap.mealId ? {...item, recipeId: swap.alternativeRecipeId} : item);
+    const {totals} = buildShoppingList({meals}, [], catalogue, TODAY);
+    expect(swap.savingBhd).toBeCloseTo(summary.estimatedCostBhd - totals.estimatedCostBhd, 3);
+
     const recipe = catalogue.recipes.get(swap.alternativeRecipeId);
     expect(recipe.eligibleMeals).toContain(swap.slot);
     expect(recipe.allergenSet.has('egg')).toBe(false);
@@ -74,4 +79,26 @@ test('over budget offers valid cheaper swaps, biggest saving first', () => {
       .filter(item => Math.abs(new Date(item.date) - new Date(swap.date)) <= 86400000);
     expect(nearby).toEqual([]);
   }
+});
+
+test('need beyond a purchase is added to the estimate, not to what was paid', () => {
+  const flourRow = (servings, addedToInventory, lots = []) => buildShoppingList(
+    {meals: [{...meal, servings}]}, lots, catalogue, TODAY,
+    [{ingredientId: 'flour', purchased: true, packs: 1, costBhd: 0.535, addedToInventory}]
+  );
+  const pick = list => list.items.find(item => item.ingredientId === 'flour');
+
+  // 100 g needed and a 1 kg pack bought.
+  expect(pick(flourRow(2, false))).toMatchObject({extraPacks: 0, estCostBhd: 0.535, paidBhd: 0.535});
+  // 1,200 g needed: one more pack.
+  expect(pick(flourRow(24, false))).toMatchObject({extraPacks: 1, estCostBhd: 1.07, paidBhd: 0.535});
+  expect(flourRow(24, false).totals.purchasedCostBhd).toBe(0.535);
+  // An item that needs another pack is still something to buy.
+  expect(flourRow(24, false).totals.toBuyCount).toBe(flourRow(2, false).totals.toBuyCount + 1);
+  // A row saved without the flag is not assumed to be outside the fridge.
+  expect(pick(flourRow(24, undefined))).toMatchObject({extraPacks: 2});
+  // The bought pack is in the fridge, so only the remaining 200 g is extra.
+  const bought = [{id: 'f', ingredientId: 'flour', grams: 1000, expiryDate: '2027-01-01', status: 'active'}];
+  expect(pick(flourRow(24, true, bought))).toMatchObject({neededGrams: 200, extraPacks: 1, estCostBhd: 1.07});
+  expect(pick(flourRow(2, true, bought))).toMatchObject({neededGrams: 0, extraPacks: 0, estCostBhd: 0.535});
 });

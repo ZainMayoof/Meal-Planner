@@ -1,4 +1,5 @@
 import request from 'supertest';
+import {Product} from '../../../catalogue/src/models.mjs';
 import {createApp} from '../../src/app.js';
 import {readConfig} from '../../src/config.js';
 import {InventoryItem} from '../../src/models/InventoryItem.js';
@@ -46,13 +47,18 @@ test('buying with addToInventory covers the need and keeps the row checked', asy
 
 test('stock is added once, and unchecking keeps it', async () => {
   const user = await planned();
-  const {ingredientId} = (await as(user).get('/api/shopping-list').expect(200)).body.items[0];
-  const url = `/api/shopping-list/items/${ingredientId}`;
+  const item = (await as(user).get('/api/shopping-list').expect(200)).body.items[0];
+  const url = `/api/shopping-list/items/${item.ingredientId}`;
+  const product = (await as(user).get(`/api/ingredients?limit=100`).expect(200)).body
+    .find(entry => entry.id === item.ingredientId).product;
   const results = await Promise.all([as(user).patch(url, buy), as(user).patch(url, buy)]);
   expect(results.every(result => [200, 409].includes(result.status))).toBe(true);
   await as(user).patch(url, buy).expect(200);
   expect(await InventoryItem.countDocuments({userId: user._id})).toBe(1);
   const [lot] = await InventoryItem.find({userId: user._id}).lean();
+  // One purchase only: merged duplicates would still be a single lot, so check the grams.
+  const {usableGrams} = await Product.findOne({name: product.name}).lean();
+  expect(lot.grams).toBe(item.packs * usableGrams);
   await as(user).patch(url, {purchased: false}).expect(200);
   expect((await InventoryItem.findById(lot._id).lean()).grams).toBe(lot.grams);
 });
@@ -83,4 +89,20 @@ test('weeks without a plan and bad dates', async () => {
   const user = await User.create({name: 'Empty'});
   await as(user).get('/api/shopping-list').expect(404);
   await as(user).get('/api/budget?weekStart=2026-12-07').expect(400);
+});
+
+test('a checked item can be added to the fridge later, once', async () => {
+  const user = await planned();
+  const item = (await as(user).get('/api/shopping-list').expect(200)).body.items[0];
+  const url = `/api/shopping-list/items/${item.ingredientId}`;
+  const grams = async () => (await InventoryItem.find({userId: user._id}).lean()).map(lot => lot.grams);
+
+  await as(user).patch(url).send({purchased: true}).expect(200);
+  expect(await grams()).toEqual([]);
+  const add = {purchased: true, addToInventory: true, expiryDate: '2027-01-01'};
+  await as(user).patch(url).send(add).expect(200);
+  const added = await grams();
+  expect(added).toHaveLength(1);
+  await as(user).patch(url).send(add).expect(200);
+  expect(await grams()).toEqual(added);
 });

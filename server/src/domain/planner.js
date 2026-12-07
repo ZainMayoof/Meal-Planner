@@ -1,5 +1,5 @@
 import {round} from '../../../catalogue/src/calculations.mjs';
-import {allocate} from './allocator.js';
+import {allocate, roundGrams} from './allocator.js';
 import {addDays, daysBetween, weekdayName} from './dates.js';
 
 export const SLOTS = ['breakfast', 'lunch', 'dinner'];
@@ -24,7 +24,7 @@ const eligible = (catalogue, slot) => [...catalogue.recipes.values()]
   .filter(recipe => recipe.eligibleMeals.includes(slot))
   .sort((a, b) => a.id.localeCompare(b.id));
 
-export const candidatesFor = (catalogue, slot, preferences) => eligible(catalogue, slot)
+const candidatesFor = (catalogue, slot, preferences) => eligible(catalogue, slot)
   .filter(recipe => fitsDiet(recipe, preferences.diet) && allergenFree(recipe, preferences.allergies));
 
 // UC06 alternate flow. Suggestions may relax the diet but never an allergy.
@@ -72,12 +72,12 @@ function shop(catalogue, recipe, servings, date, lots) {
     for (const used of line.fromLots) {
       if (daysBetween(date, used.expiryDate) <= SOON_DAYS) expiring += used.grams;
     }
-    const missing = round(line.requiredGrams - line.coveredGrams);
+    const missing = roundGrams(line.requiredGrams - line.coveredGrams);
     const product = catalogue.products.get(catalogue.ingredients.get(ingredientId).productId);
     if (missing <= 0 || !product?.usableGrams) continue;
     const packs = Math.ceil(missing / product.usableGrams);
     cost += packs * product.priceBhd;
-    const leftover = round(packs * product.usableGrams - missing);
+    const leftover = roundGrams(packs * product.usableGrams - missing);
     if (leftover > 0) {
       nextLots.push({id: `bought-${ingredientId}-${nextLots.length}`, ingredientId, grams: leftover, expiryDate: NO_EXPIRY});
     }
@@ -141,22 +141,29 @@ const buildMeal = (recipe, date, slot, servings) => ({
   shortfall: []
 });
 
-// Walks the plan in order. Each meal's cost is what its new packs add.
+// One meal against the stock left by the meals before it.
 // Cooked and past meals keep their recorded cost, and skipped meals cost nothing.
+function step(catalogue, meal, stock, today) {
+  if (meal.status === 'skipped') return {meal: {...meal, estCostBhd: 0}, stock, expiring: 0};
+  const recipe = catalogue.recipes.get(meal.recipeId);
+  // A recipe no longer in the catalogue keeps its recorded cost.
+  if (meal.status === 'cooked' || meal.date < today || !recipe) return {meal: {...meal}, stock, expiring: 0};
+  const bought = shop(catalogue, recipe, meal.servings, meal.date, stock);
+  return {meal: {...meal, estCostBhd: bought.cost}, stock: bought.lots, expiring: bought.expiring};
+}
+
+// Walks the plan in order. Each meal's cost is what its new packs add.
 export function priceMeals({catalogue, meals, lots, today}) {
   let stock = lots;
   let expiringGrams = 0;
   const priced = inOrder(meals).map(meal => {
-    if (meal.status === 'skipped') return {...meal, estCostBhd: 0};
-    const recipe = catalogue.recipes.get(meal.recipeId);
-    // A recipe no longer in the catalogue keeps its recorded cost.
-    if (meal.status === 'cooked' || meal.date < today || !recipe) return {...meal};
-    const bought = shop(catalogue, recipe, meal.servings, meal.date, stock);
-    stock = bought.lots;
-    expiringGrams += bought.expiring;
-    return {...meal, estCostBhd: bought.cost};
+    const result = step(catalogue, meal, stock, today);
+    stock = result.stock;
+    expiringGrams += result.expiring;
+    return result.meal;
   });
-  return {meals: priced, expiringGrams: round(expiringGrams), totalBhd: round(priced.reduce((sum, meal) => sum + (meal.estCostBhd ?? 0), 0))};
+  const totalBhd = round(priced.reduce((sum, meal) => sum + (meal.estCostBhd ?? 0), 0));
+  return {meals: priced, expiringGrams: round(expiringGrams), totalBhd};
 }
 
 export function budgetFor(totalBhd, weeklyBudgetBhd) {
@@ -193,19 +200,42 @@ function fitBudget({catalogue, preferences, meals, lots, today, budget, weeklyUs
   const price = list => priceMeals({catalogue, meals: list, lots, today});
 
   const cheaper = (current, keepExpiring) => {
-    const costliest = current.meals
-      .filter(meal => !fixed.has(position(meal)))
-      .sort((a, b) => b.estCostBhd - a.estCostBhd);
-    for (const meal of costliest) {
-      const others = current.meals.filter(other => other !== meal);
+    const ordered = current.meals;
+    // The state before each meal, so a swap only recalculates the meals from there on.
+    const before = [{stock: lots, cost: 0, expiring: 0}];
+    for (const meal of ordered) {
+      const {stock, cost, expiring} = before.at(-1);
+      const result = step(catalogue, meal, stock, today);
+      before.push({stock: result.stock, cost: cost + (result.meal.estCostBhd ?? 0), expiring: expiring + result.expiring});
+    }
+
+    const costliest = ordered
+      .map((meal, index) => ({meal, index}))
+      .filter(({meal}) => !fixed.has(position(meal)))
+      .sort((a, b) => b.meal.estCostBhd - a.meal.estCostBhd);
+
+    for (const {meal, index} of costliest) {
+      const others = ordered.filter(other => other !== meal);
+      let bestTotal = current.totalBhd;
       let best = null;
       for (const recipe of candidatesFor(catalogue, meal.slot, preferences)) {
         if (recipe.id === meal.recipeId || !allowed(recipe, meal.date, others, weeklyUses)) continue;
-        const priced = price([...others, buildMeal(recipe, meal.date, meal.slot, meal.servings)]);
-        if (keepExpiring && priced.expiringGrams < current.expiringGrams) continue;
-        if (priced.totalBhd < (best ?? current).totalBhd) best = priced;
+        const swap = buildMeal(recipe, meal.date, meal.slot, meal.servings);
+        let {stock, cost, expiring} = before[index];
+        let next = index;
+        // Costs only add up, so stop once this swap can no longer be the cheapest.
+        for (; next < ordered.length && cost < bestTotal - 0.0005; next += 1) {
+          const result = step(catalogue, next === index ? swap : ordered[next], stock, today);
+          stock = result.stock;
+          cost += result.meal.estCostBhd ?? 0;
+          expiring += result.expiring;
+        }
+        if (next < ordered.length || round(cost) >= bestTotal) continue;
+        if (keepExpiring && round(expiring) < current.expiringGrams) continue;
+        bestTotal = round(cost);
+        best = swap;
       }
-      if (best) return best;
+      if (best) return price([...others, best]);
     }
     return null;
   };

@@ -9,6 +9,7 @@ import {inventoryRouter} from './routes/inventory.js';
 import {mealPlansRouter} from './routes/mealPlans.js';
 import {meRouter} from './routes/me.js';
 import {budgetRouter} from './routes/budget.js';
+import {dashboardRouter} from './routes/dashboard.js';
 import {shoppingListRouter} from './routes/shoppingList.js';
 import {recipesRouter} from './routes/recipes.js';
 
@@ -30,6 +31,7 @@ export function createApp(config = readConfig(), {clock} = {}) {
   app.use('/api/meal-plans', mealPlansRouter);
   app.use('/api/shopping-list', shoppingListRouter);
   app.use('/api/budget', budgetRouter);
+  app.use('/api/dashboard', dashboardRouter);
 
   app.use(notFound);
   app.use(errorHandler);

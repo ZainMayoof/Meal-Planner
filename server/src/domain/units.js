@@ -8,7 +8,7 @@ const PACK_UNITS = new Set(['bags', 'cans', 'boxes']);
 const CUP_ML = 240;
 
 // Typical edible grams of one piece of produce. Always reported as an estimate.
-export const PIECE_GRAMS = {
+const PIECE_GRAMS = {
   banana: 100, apple: 160, onion: 150, tomato: 120, lemon: 60, avocado: 150,
   potato: 170, carrot: 60, cucumber: 120, pepper: 120, zucchini: 200
 };

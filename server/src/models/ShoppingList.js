@@ -8,7 +8,9 @@ const item = new mongoose.Schema({
   purchased: {type: Boolean, default: false},
   purchasedAt: {type: Date, default: null},
   packs: {type: Number, min: 0, default: null},
-  costBhd: {type: Number, min: 0, default: null}
+  costBhd: {type: Number, min: 0, default: null},
+  // No default: rows saved before this field existed must stay unknown.
+  addedToInventory: {type: Boolean}
 }, {_id: false, ...options});
 
 const shoppingListSchema = new mongoose.Schema({
