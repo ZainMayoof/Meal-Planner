@@ -113,6 +113,19 @@ function allowed(recipe, date, meals, weeklyUses) {
   return same.length < weeklyUses && !same.some(meal => Math.abs(daysBetween(meal.date, date)) <= 1);
 }
 
+const repeatsTooOften = meals => {
+  const uses = new Map();
+  for (const meal of meals) {
+    if (meal.status !== 'skipped') uses.set(meal.recipeId, (uses.get(meal.recipeId) ?? 0) + 1);
+  }
+  return [...uses.values()].some(count => count > WEEKLY_USES);
+};
+
+// Read from the meals themselves, so the warning goes away when the repeats do.
+export const varietyWarnings = meals => repeatsTooOften(meals)
+  ? [{code: 'VARIETY_RELAXED', message: 'Some recipes appear more than twice this week.'}]
+  : [];
+
 const buildMeal = (recipe, date, slot, servings) => ({
   date,
   slot,
@@ -256,14 +269,12 @@ export function generatePlan({catalogue, user, lots, weekStart, today, lockedMea
     meals.push(buildMeal(best.recipe, item.date, item.slot, preferences.householdServings));
   }
 
-  if (weeklyUses === RELAXED_WEEKLY_USES) {
-    warnings.push({code: 'VARIETY_RELAXED', message: 'Some recipes appear 3 times because too few suit your preferences.'});
-  }
   const priced = fitBudget({
     catalogue, preferences, meals, lots, today, weeklyUses,
     budget: preferences.weeklyBudgetBhd, fixed: new Set(fixed.keys())
   });
   const budget = budgetFor(priced.totalBhd, preferences.weeklyBudgetBhd);
+  warnings.push(...varietyWarnings(priced.meals));
   if (budget.overBudget) warnings.push(overBudgetWarning(budget));
 
   return {ok: true, meals: priced.meals, days: calendar({catalogue, meals: priced.meals, weekStart}), budget, warnings};
@@ -278,8 +289,12 @@ export function suggestReplacements({catalogue, user, lots, meals, meal, today, 
     if (other.status !== 'planned' || other.date < today) continue;
     stock = shop(catalogue, catalogue.recipes.get(other.recipeId), other.servings, other.date, stock).lots;
   }
-  return candidatesFor(catalogue, meal.slot, user.preferences)
-    .filter(recipe => recipe.id !== meal.recipeId && allowed(recipe, meal.date, others, RELAXED_WEEKLY_USES))
+  const candidates = candidatesFor(catalogue, meal.slot, user.preferences).filter(recipe => recipe.id !== meal.recipeId);
+  const within = weeklyUses => candidates.filter(recipe => allowed(recipe, meal.date, others, weeklyUses));
+  // A third use is offered only if the week already repeats that much, or nothing else is left.
+  let usable = within(repeatsTooOften(meals) ? RELAXED_WEEKLY_USES : WEEKLY_USES);
+  if (!usable.length) usable = within(RELAXED_WEEKLY_USES);
+  return usable
     .map(recipe => {
       const bought = shop(catalogue, recipe, meal.servings, meal.date, stock);
       return {recipe, bought, value: score(recipe, meal.slot, bought, user.preferences)};

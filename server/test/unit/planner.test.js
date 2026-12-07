@@ -1,7 +1,7 @@
 import {load} from '../../../catalogue/src/io.mjs';
 import {buildCatalogue} from '../../src/catalogue/cache.js';
 import {daysBetween} from '../../src/domain/dates.js';
-import {generatePlan, mealWarnings, suggestReplacements} from '../../src/domain/planner.js';
+import {generatePlan, mealWarnings, priceMeals, suggestReplacements, varietyWarnings} from '../../src/domain/planner.js';
 
 const data = load();
 const catalogue = buildCatalogue([data.recipes, data.ingredients, data.products, data.images]);
@@ -59,14 +59,19 @@ test('allergy failures never suggest dropping an allergy', () => {
 
 test('a vegetarian week stays within three uses', () => {
   const result = plan({diet: 'vegetarian'});
+  const unfilled = result.warnings.filter(warning => warning.code === 'SLOT_UNFILLED').length;
+  expect(result.meals.length).toBeGreaterThanOrEqual(18);
+  expect(result.meals.length + unfilled).toBe(21);
   expect(violations(result.meals, 3)).toEqual([]);
 });
 
 test('stock expiring tomorrow is used in the first two days', () => {
   const lots = ['spinach', 'chicken'].map(id => ({id, ingredientId: id, grams: 100, expiryDate: '2026-12-07', status: 'active'}));
   const early = plan({}, {lots}).meals.filter(meal => meal.date <= '2026-12-07');
-  const used = new Set(early.flatMap(meal => catalogue.recipes.get(meal.recipeId).ingredients.map(line => line.ingredientId)));
-  expect([...used]).toEqual(expect.arrayContaining(['spinach', 'chicken']));
+  // Grams actually drawn from each lot by the chosen meals.
+  for (const lot of lots) {
+    expect(priceMeals({catalogue, meals: early, lots: [lot], today: '2026-12-06'}).expiringGrams).toBeGreaterThan(0);
+  }
 });
 
 test('a tiny budget warns and costs less than an unlimited one', () => {
@@ -99,4 +104,22 @@ test('suggestions and meal warnings respect preferences', () => {
   const manual = {...meals[0], recipeId: 'cooked-01', source: 'manual'};
   expect(mealWarnings({catalogue, preferences: user({diet: 'vegan', allergies: ['milk']}).preferences, meals: [manual]})
     .map(warning => warning.code)).toEqual(['DIET_MISMATCH', 'ALLERGEN_CONFLICT']);
+});
+
+test('suggestions do not add a third use to a week without repeats beyond two', () => {
+  const {meals} = plan({weeklyBudgetBhd: 1000});
+  expect(varietyWarnings(meals)).toEqual([]);
+  const usedTwice = meal => meals.filter(other => other !== meal)
+    .map(other => other.recipeId)
+    .filter((id, index, ids) => ids.indexOf(id) !== index);
+  for (const meal of meals) {
+    const items = suggestReplacements({catalogue, user: user(), lots: [], meals, meal, today: '2026-12-06', limit: 20});
+    expect(items.filter(item => usedTwice(meal).includes(item.recipeId))).toEqual([]);
+  }
+});
+
+test('the variety warning follows the meals', () => {
+  const meal = recipeId => ({recipeId, status: 'planned'});
+  expect(varietyWarnings([meal('a'), meal('a'), meal('a')])).toHaveLength(1);
+  expect(varietyWarnings([meal('a'), meal('a'), {recipeId: 'a', status: 'skipped'}])).toEqual([]);
 });

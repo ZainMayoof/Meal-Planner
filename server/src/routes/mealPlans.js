@@ -4,7 +4,8 @@ import {z} from 'zod';
 import {getCatalogue} from '../catalogue/cache.js';
 import {isDate, today, weekStartOf} from '../domain/dates.js';
 import {
-  budgetFor, calendar, generatePlan, MEAL_WARNING_CODES, mealWarnings, overBudgetWarning, priceMeals, suggestReplacements
+  budgetFor, calendar, generatePlan, MEAL_WARNING_CODES, mealWarnings, overBudgetWarning, priceMeals, suggestReplacements,
+  varietyWarnings
 } from '../domain/planner.js';
 import {requireUser} from '../middleware/currentUser.js';
 import {AppError} from '../middleware/errorHandler.js';
@@ -172,7 +173,8 @@ mealPlansRouter.patch('/:planId/meals/:mealId', validate({body: mealPatch}), asy
   const priced = priceMeals({catalogue, meals, lots: await stockFor(req), today: todayFor(req)});
   const budget = budgetFor(priced.totalBhd, req.user.preferences.weeklyBudgetBhd);
   const warnings = [
-    ...plan.warnings.filter(warning => ['VARIETY_RELAXED', 'SLOT_UNFILLED'].includes(warning.code)),
+    ...plan.warnings.filter(warning => warning.code === 'SLOT_UNFILLED'),
+    ...varietyWarnings(priced.meals),
     ...(budget.overBudget ? [overBudgetWarning(budget)] : [])
   ];
 
