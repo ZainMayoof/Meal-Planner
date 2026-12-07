@@ -19,11 +19,27 @@ User routes need an `X-User-Id` header (or `DEV_USER_ID` in `.env`) until JWT lo
 | `DELETE /inventory/:itemId` | Remove a lot |
 | `POST /inventory/:itemId/use` | Subtract stock |
 
+| `POST /meal-plans/generate` | Build a week: `{ weekStart?, overwrite?, seed? }` |
+| `GET /meal-plans/current`, `GET /meal-plans/week/:weekStart` | Plan with `days[]` for the calendar |
+| `GET /meal-plans/:planId/meals/:mealId/suggestions?limit=` | Replacement options |
+| `PATCH /meal-plans/:planId/meals/:mealId` | `{ revision, recipeId?, servings?, locked?, acknowledgeAllergen? }` |
+
 Recipe photos are served at `/images/:file`, outside the base path.
 
 ## Demo data (temporary)
 
 Until authentication and profiles are done, `npm run seed:demo -w server` creates a demo user with a few fridge items and prints the id to set as `DEV_USER_ID`. Running it again replaces that user's fridge. Remove the script once real sign-up exists.
+
+## Meal plans
+
+- Weeks start on Sunday. Only today and later are planned, so a plan made mid-week has fewer than 21 meals.
+- A meal's `estCostBhd` is what the new packs it needs add to the week, so a meal that uses leftovers can cost 0. All prices are estimates.
+- Day totals are per person.
+- Regenerating with `overwrite: true` keeps locked, cooked, skipped and past meals. A different `seed` gives a different week.
+- A `PATCH` must send the plan's `revision`; if the plan changed since, the answer is 409. Past meals cannot be edited.
+- Diet and allergy warnings are checked against the user's current preferences on every response.
+- Warning codes: `OVER_BUDGET`, `VARIETY_RELAXED`, `SLOT_UNFILLED`, `DIET_MISMATCH`, `ALLERGEN_CONFLICT`.
+- `PLAN_INFEASIBLE` lists the failed constraints in `details`. Suggestions never propose dropping an allergy.
 
 ## Recipe match
 

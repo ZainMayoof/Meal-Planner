@@ -6,6 +6,7 @@ import {errorHandler, notFound} from './middleware/errorHandler.js';
 import {healthRouter} from './routes/health.js';
 import {ingredientsRouter} from './routes/ingredients.js';
 import {inventoryRouter} from './routes/inventory.js';
+import {mealPlansRouter} from './routes/mealPlans.js';
 import {meRouter} from './routes/me.js';
 import {recipesRouter} from './routes/recipes.js';
 
@@ -24,6 +25,7 @@ export function createApp(config = readConfig(), {clock} = {}) {
   app.use('/api/ingredients', ingredientsRouter);
   app.use('/api/me', meRouter);
   app.use('/api/inventory', inventoryRouter);
+  app.use('/api/meal-plans', mealPlansRouter);
 
   app.use(notFound);
   app.use(errorHandler);
