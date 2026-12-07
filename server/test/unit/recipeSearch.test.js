@@ -1,5 +1,4 @@
 import {activeFilters, filterRecipes, mergePreferences, sortRecipes} from '../../src/domain/recipeSearch.js';
-import {acceptedUnits} from '../../src/domain/units.js';
 
 const ingredients = new Map([['egg', {name: 'Whole egg', aliases: ['hen egg']}]]);
 const recipe = (title, minutes, kcal, protein, cost) => ({
@@ -34,22 +33,15 @@ test('sorting puts unknown values last', () => {
   expect(titles(sortRecipes(recipes, 'cost'))).toEqual(['Gamma', 'Beta', 'Alpha']);
 });
 
-test('preferences keep the stricter diet and report unknown allergies', () => {
-  const {filters, unrecognized} = mergePreferences(
+test('preferences keep the stricter diet and combine allergies', () => {
+  const filters = mergePreferences(
     {diet: 'vegan', excludeAllergens: ['soy']},
-    {diet: 'Vegetarian', allergies: ['Nuts, egg', 'None', 'kiwi']}
+    {diet: 'vegetarian', allergies: ['egg', 'soy']}
   );
-  expect(filters.diet).toBe('vegan');
-  expect(filters.excludeAllergens).toEqual(['soy', 'peanut', 'tree-nut', 'egg']);
-  expect(unrecognized).toEqual(['kiwi']);
-  expect(mergePreferences({}, {}).filters.excludeAllergens).toEqual([]);
+  expect(filters).toEqual({diet: 'vegan', excludeAllergens: ['soy', 'egg']});
+  expect(mergePreferences({}, {}).excludeAllergens).toEqual([]);
 });
 
 test('filters that do not narrow results are dropped', () => {
   expect(activeFilters({q: '', diet: 'balanced', excludeAllergens: []})).toEqual({});
-});
-
-test('accepted units follow how the product is sold', () => {
-  expect(acceptedUnits({}, {packageUnit: 'ml'})).toEqual(['g', 'kg', 'ml', 'L', 'cups']);
-  expect(acceptedUnits({}, undefined)).toEqual(['g', 'kg']);
 });

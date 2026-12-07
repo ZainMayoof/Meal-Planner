@@ -1,27 +1,10 @@
-export const ALLERGENS = ['egg', 'milk', 'wheat', 'peanut', 'tree-nut', 'fish', 'soy', 'crustacean'];
-
-// Words a user may have typed into the free-text allergies field.
-const ALLERGY_WORDS = {
-  eggs: ['egg'], dairy: ['milk'], gluten: ['wheat'], peanuts: ['peanut'], 'tree nut': ['tree-nut'],
-  'tree nuts': ['tree-nut'], 'tree-nuts': ['tree-nut'], nuts: ['peanut', 'tree-nut'],
-  soya: ['soy'], shellfish: ['crustacean'], shrimp: ['crustacean']
-};
-const DIET_STRICTNESS = ['balanced', 'vegetarian', 'vegan'];
+import {DIETS} from './preferences.js';
 
 export function mergePreferences(query, preferences) {
-  const diets = [query.diet, preferences.diet?.toLowerCase()].filter(Boolean);
-  const diet = diets.sort((a, b) => DIET_STRICTNESS.indexOf(b) - DIET_STRICTNESS.indexOf(a))[0];
-  const allergens = new Set(query.excludeAllergens ?? []);
-  const unrecognized = [];
-
-  for (const entry of preferences.allergies ?? []) {
-    for (const word of entry.split(',').map(part => part.trim().toLowerCase()).filter(Boolean)) {
-      if (ALLERGENS.includes(word)) allergens.add(word);
-      else if (ALLERGY_WORDS[word]) ALLERGY_WORDS[word].forEach(tag => allergens.add(tag));
-      else if (word !== 'none') unrecognized.push(word);
-    }
-  }
-  return {filters: {...query, diet, excludeAllergens: [...allergens]}, unrecognized};
+  const diets = [query.diet, preferences.diet].filter(Boolean);
+  const diet = diets.sort((a, b) => DIETS.indexOf(b) - DIETS.indexOf(a))[0];
+  const excludeAllergens = [...new Set([...query.excludeAllergens ?? [], ...preferences.allergies ?? []])];
+  return {...query, diet, excludeAllergens};
 }
 
 // Keeps only the filters that narrow the results.
