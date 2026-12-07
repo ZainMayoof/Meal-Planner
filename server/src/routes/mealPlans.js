@@ -2,6 +2,8 @@ import {Router} from 'express';
 import mongoose from 'mongoose';
 import {z} from 'zod';
 import {getCatalogue} from '../catalogue/cache.js';
+import {inTransaction} from '../db.js';
+import {planCooking, requiredGrams, restoreLot} from '../domain/cooking.js';
 import {isDate, today, weekStartOf} from '../domain/dates.js';
 import {
   budgetFor, calendar, generatePlan, MEAL_WARNING_CODES, mealWarnings, overBudgetWarning, priceMeals, suggestReplacements,
@@ -30,6 +32,15 @@ const mealPatch = z.strictObject({
   revision: z.number().int().min(0)
 }).refine(body => body.recipeId !== undefined || body.servings !== undefined || body.locked !== undefined,
   {message: 'Send recipeId, servings or locked.'});
+
+const replanBody = z.strictObject({
+  fromDate: z.string().refine(isDate, {message: 'Use a real date as YYYY-MM-DD.'}).optional(),
+  seed: z.number().int().min(0).max(2147483647).default(0),
+  revision: z.number().int().min(0).optional()
+});
+
+const snapshot = ({diet, allergies, dailyCalorieTarget, householdServings, weeklyBudgetBhd}) =>
+  ({diet, allergies, dailyCalorieTarget, householdServings, weeklyBudgetBhd});
 
 const todayFor = req => today(req.app.locals.clock, req.app.locals.config.timezone);
 const stockFor = req => InventoryItem.find({userId: req.userId, status: 'active', ingredientId: {$ne: null}}).lean();
@@ -93,11 +104,10 @@ mealPlansRouter.post('/generate', validate({body: generateBody}), async (req, re
     throw new AppError('PLAN_INFEASIBLE', 'No plan satisfies your preferences.', result.failedConstraints);
   }
 
-  const {diet, allergies, dailyCalorieTarget, householdServings, weeklyBudgetBhd} = req.user.preferences;
   const data = {
     timezone: req.app.locals.config.timezone,
     generatedAt: new Date(),
-    preferencesSnapshot: {diet, allergies, dailyCalorieTarget, householdServings, weeklyBudgetBhd},
+    preferencesSnapshot: snapshot(req.user.preferences),
     meals: result.meals,
     budget: result.budget,
     warnings: result.warnings
@@ -185,4 +195,148 @@ mealPlansRouter.patch('/:planId/meals/:mealId', validate({body: mealPatch}), asy
   ).lean();
   if (!updated) throw changed();
   res.json(present(updated, catalogue, req.user.preferences));
+});
+
+// Reads the plan and meal inside the transaction, so the guarded update sees the same state.
+async function mealInSession(req, session) {
+  const {planId, mealId} = req.params;
+  const valid = [planId, mealId].every(id => mongoose.isObjectIdOrHexString(id));
+  const plan = valid && await MealPlan.findOne({_id: planId, userId: req.userId}).session(session).lean();
+  const meal = plan && plan.meals.find(item => String(item._id) === mealId);
+  if (!meal) throw new AppError('NOT_FOUND', 'Meal not found.');
+  return meal;
+}
+
+// Changes the status only if the meal is still in one of the expected states.
+async function setStatus(req, session, from, changes) {
+  const {planId, mealId} = req.params;
+  const fields = Object.fromEntries(
+    Object.entries({...changes, statusChangedAt: new Date()}).map(([key, value]) => [`meals.$.${key}`, value])
+  );
+  const {modifiedCount} = await MealPlan.updateOne(
+    {_id: planId, userId: req.userId, meals: {$elemMatch: {_id: mealId, status: {$in: from}}}},
+    {$set: fields, $inc: {revision: 1}},
+    {session}
+  );
+  return modifiedCount === 1;
+}
+
+async function respondWithPlan(req, res, extra) {
+  const plan = await MealPlan.findOne({_id: req.params.planId, userId: req.userId}).lean();
+  res.json({...extra, plan: present(plan, await getCatalogue(), req.user.preferences)});
+}
+
+// UC10, FR14. Stock is deducted exactly once (C5).
+mealPlansRouter.post('/:planId/meals/:mealId/cook', async (req, res) => {
+  const {recipes, ingredients} = await getCatalogue();
+  const alreadyCooked = await inTransaction(async session => {
+    const meal = await mealInSession(req, session);
+    if (!await setStatus(req, session, ['planned', 'skipped'], {status: 'cooked'})) return true;
+
+    const recipe = recipes.get(meal.recipeId);
+    const lots = await InventoryItem
+      .find({userId: req.userId, status: 'active', ingredientId: {$ne: null}})
+      .sort({expiryDate: 1, createdAt: 1}).session(session).lean();
+    const {deductions, shortfall, updates} = planCooking(requiredGrams(recipe, meal.servings, ingredients), lots);
+    for (const {id, changes} of updates) {
+      await InventoryItem.updateOne({_id: id, userId: req.userId}, {$set: changes}, {session});
+    }
+    await MealPlan.updateOne(
+      {_id: req.params.planId, userId: req.userId, 'meals._id': meal._id},
+      {$set: {'meals.$.deductions': deductions, 'meals.$.shortfall': shortfall}},
+      {session}
+    );
+    return false;
+  });
+  await respondWithPlan(req, res, {alreadyCooked});
+});
+
+// UC10, FR14
+mealPlansRouter.post('/:planId/meals/:mealId/skip', async (req, res) => {
+  await inTransaction(async session => {
+    const meal = await mealInSession(req, session);
+    // Skipping a cooked meal would strand its deductions.
+    if (meal.status === 'cooked') throw new AppError('CONFLICT', 'Undo the cooked meal before skipping it.');
+    await setStatus(req, session, ['planned'], {status: 'skipped'});
+  });
+  await respondWithPlan(req, res, {});
+});
+
+// UC10, FR14: "Undo"
+mealPlansRouter.post('/:planId/meals/:mealId/reset', async (req, res) => {
+  const {ingredients, products} = await getCatalogue();
+  const unrestored = await inTransaction(async session => {
+    const meal = await mealInSession(req, session);
+    const cleared = {status: 'planned', deductions: [], shortfall: []};
+    if (!await setStatus(req, session, ['cooked'], cleared)) {
+      await setStatus(req, session, ['skipped'], cleared);
+      return [];
+    }
+    const lost = [];
+    for (const {inventoryItemId, ingredientId, grams} of meal.deductions) {
+      const lot = await InventoryItem.findOne({_id: inventoryItemId, userId: req.userId}).session(session);
+      // The user may have deleted the lot since cooking.
+      if (!lot) {
+        lost.push({ingredientId, grams});
+        continue;
+      }
+      const ingredient = ingredients.get(lot.ingredientId);
+      lot.set(restoreLot(lot, grams, ingredient, products.get(ingredient?.productId)));
+      await lot.save({session});
+    }
+    return lost;
+  });
+  await respondWithPlan(req, res, {unrestored});
+});
+
+// UC10, FR15, NFR06. Everything is computed first; one guarded write changes the plan.
+mealPlansRouter.post('/:planId/replan', validate({body: replanBody}), async (req, res) => {
+  const {seed, revision} = req.valid.body;
+  const todayDate = todayFor(req);
+  const fromDate = req.valid.body.fromDate ?? todayDate;
+  if (fromDate < todayDate) {
+    const message = 'Replanning cannot start in the past.';
+    throw new AppError('VALIDATION_ERROR', message, [{field: 'fromDate', message}]);
+  }
+  const missing = new AppError('NOT_FOUND', 'No such meal plan.');
+  if (!mongoose.isObjectIdOrHexString(req.params.planId)) throw missing;
+  const catalogue = await getCatalogue();
+
+  const outcome = await inTransaction(async session => {
+    const plan = await MealPlan.findOne({_id: req.params.planId, userId: req.userId}).session(session).lean();
+    if (!plan) throw missing;
+    if (revision !== undefined && revision !== plan.revision) throw changed();
+
+    const kept = plan.meals.filter(meal => meal.locked || meal.status !== 'planned' || meal.date < fromDate);
+    const lots = await InventoryItem
+      .find({userId: req.userId, status: 'active', ingredientId: {$ne: null}}).session(session).lean();
+    const result = generatePlan({
+      catalogue, user: req.user, lots, weekStart: plan.weekStart, today: todayDate, fromDate, lockedMeals: kept, seed
+    });
+    if (!result.ok) {
+      throw new AppError('PLAN_INFEASIBLE', 'No plan satisfies your preferences.', result.failedConstraints);
+    }
+
+    // Kept meals are written back exactly as they were.
+    const originals = new Map(kept.map(meal => [String(meal._id), meal]));
+    const updated = await MealPlan.findOneAndUpdate(
+      {_id: plan._id, userId: req.userId, revision: plan.revision},
+      {
+        $set: {
+          meals: result.meals.map(meal => originals.get(String(meal._id)) ?? meal),
+          budget: result.budget,
+          warnings: result.warnings,
+          preferencesSnapshot: snapshot(req.user.preferences),
+          generatedAt: new Date()
+        },
+        $inc: {revision: 1}
+      },
+      {new: true, runValidators: true, session}
+    ).lean();
+    if (!updated) throw changed();
+    return {plan: updated, keptCount: kept.length, replacedCount: updated.meals.length - kept.length};
+  });
+
+  const {plan, ...counts} = outcome;
+  res.json({...counts, plan: present(plan, catalogue, req.user.preferences)});
 });

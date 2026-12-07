@@ -2,6 +2,7 @@ import {Router} from 'express';
 import mongoose from 'mongoose';
 import {z} from 'zod';
 import {getCatalogue} from '../catalogue/cache.js';
+import {inTransaction} from '../db.js';
 import {addDays, isDate, today} from '../domain/dates.js';
 import {mergeLot, useStock, withExpiry} from '../domain/inventory.js';
 import {assertQuantity, CATEGORIES, toGrams, UNITS} from '../domain/units.js';
@@ -64,17 +65,6 @@ const ownItem = req => {
   if (!mongoose.isObjectIdOrHexString(req.params.itemId)) throw missing();
   return {_id: req.params.itemId, userId: req.userId};
 };
-
-async function inTransaction(work) {
-  const session = await mongoose.startSession();
-  try {
-    let result;
-    await session.withTransaction(async () => { result = await work(session); });
-    return result;
-  } finally {
-    await session.endSession();
-  }
-}
 
 export const inventoryRouter = Router();
 inventoryRouter.use(requireUser);
