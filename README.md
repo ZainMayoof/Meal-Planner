@@ -75,11 +75,13 @@ docs/                 Screenshots and the navigation-flow diagram
 Needs Node.js 22.14 or newer. From the repository root:
 
 1. Install: `npm install`
-2. Copy `.env.example` to `.env` and fill in `MONGODB_URI` and `MONGODB_DB`. Never commit `.env`.
-3. Create the demo user: `npm run seed:demo -w server`, then put the printed `DEV_USER_ID` in `.env`. This is temporary, until sign-up and profiles are done.
+2. Copy `.env.example` to `.env` and fill in `MONGODB_URI`, `MONGODB_DB` and `JWT_SECRET` (generate it with `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`). Never commit `.env`.
+3. Optional demo account: `npm run seed:demo -w server` creates `demo@cooked.invalid` and prints its password (or uses `DEMO_PASSWORD`).
 4. Load the ingredient substitutions (once): `npm run seed:substitutions -w server`
 5. Start: `npm run dev`
 6. Check: `curl http://localhost:4000/api/health` (use your `PORT` if you changed it)
+
+To make an admin, register in the app, then run `npm run make-admin -w server -- you@example.com`.
 
 Run the tests with `npm test`. Routes are described in [`server/API.md`](server/API.md), and [`server/postman/`](server/postman) holds a Postman collection.
 
@@ -93,9 +95,11 @@ The React and Tailwind CSS app is in [`client/`](client). Start the API first (a
 
 In development the app forwards `/api` and `/images` to the API on your `PORT`. It reads and writes data only through the API, which is what connects to MongoDB Atlas.
 
-**Deploying:** on Vercel set the root directory to `client`, set `VITE_API_URL` to the API address, and set `CORS_ORIGIN` on the API to the web address. See [`client/.env.example`](client/.env.example). Do not deploy publicly until login is in place.
+**Deploying:** on Vercel set the root directory to `client`, set `VITE_API_URL` to the API address, and set `CORS_ORIGIN` on the API to the web address. See [`client/.env.example`](client/.env.example). On Render set `NODE_ENV=production`, `TRUST_PROXY=1`, a new `JWT_SECRET` and `CORS_ORIGIN`; never reuse the local secret.
 
-Sign in and sign up are not connected yet, and there are no admin screens.
+## Security
+
+Accounts use bcrypt-hashed passwords and expiring JWT logins, with user and admin roles, rate-limited login, server-side validation, and secrets kept in environment variables. Guests can browse recipes; everything else needs an account, and users only ever reach their own data. Details are in [`docs/SECURITY.md`](docs/SECURITY.md).
 
 ## Planned full stack
 

@@ -1,5 +1,6 @@
 import {Link, useSearchParams} from 'react-router';
 import {asset} from '../api.js';
+import {useAuth} from '../auth.jsx';
 import {Callout, Empty, Loaded, PageHead} from '../components/ui.jsx';
 import {ALLERGENS, bhd, capitalise, SLOTS} from '../format.js';
 import {useApi} from '../hooks.js';
@@ -8,6 +9,7 @@ const PAGE_SIZE = 12;
 const FILTER_NAMES = {q: 'search text', meal: 'meal', diet: 'diet', maxMinutes: 'time limit'};
 
 export function Recipes() {
+  const {signedIn} = useAuth();
   // Filters live in the address, so a search can be shared and survives going back.
   const [params, setParams] = useSearchParams();
   const set = (key, value) => setParams(current => {
@@ -57,10 +59,12 @@ export function Recipes() {
             ))}
           </fieldset>
         </details>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" className="accent-forest" checked={params.get('usePreferences') === 'true'} onChange={event => set('usePreferences', event.target.checked ? 'true' : '')} />
-          Use my preferences
-        </label>
+        {signedIn && (
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" className="accent-forest" checked={params.get('usePreferences') === 'true'} onChange={event => set('usePreferences', event.target.checked ? 'true' : '')} />
+            Use my preferences
+          </label>
+        )}
       </form>
 
       <Loaded request={request}>
@@ -98,7 +102,7 @@ export function Recipes() {
                 <button type="button" className="btn btn-small" disabled={page * PAGE_SIZE >= total} onClick={() => set('page', String(page + 1))}>Next</button>
               </nav>
             )}
-            {params.get('usePreferences') === 'true' && <div className="mt-4"><Callout>Showing recipes that fit your saved diet and allergies.</Callout></div>}
+            {signedIn && params.get('usePreferences') === 'true' && <div className="mt-4"><Callout>Showing recipes that fit your saved diet and allergies.</Callout></div>}
           </>
         )}
       </Loaded>

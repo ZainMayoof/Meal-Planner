@@ -1,15 +1,15 @@
+import {bearer, testConfig} from '../helpers/auth.js';
 import request from 'supertest';
 import {createApp} from '../../src/app.js';
-import {readConfig} from '../../src/config.js';
 import {MealPlan} from '../../src/models/MealPlan.js';
 import {User} from '../../src/models/User.js';
 import {seedCatalogue, startDb, stopDb} from '../helpers/db.js';
 
-const app = createApp(readConfig({}), {clock: () => new Date('2026-12-06T09:00:00Z')});
+const app = createApp(testConfig(), {clock: () => new Date('2026-12-06T09:00:00Z')});
 const as = user => ({
-  get: url => request(app).get(url).set('X-User-Id', user.id),
-  post: (url, body = {}) => request(app).post(url).set('X-User-Id', user.id).send(body),
-  patch: (url, body) => request(app).patch(url).set('X-User-Id', user.id).send(body)
+  get: url => request(app).get(url).set(bearer(user.id)),
+  post: (url, body = {}) => request(app).post(url).set(bearer(user.id)).send(body),
+  patch: (url, body) => request(app).patch(url).set(bearer(user.id)).send(body)
 });
 const mealUrl = (plan, meal) => `/api/meal-plans/${plan.id}/meals/${meal.id}`;
 
@@ -96,7 +96,7 @@ test('a new allergy is flagged on an existing plan', async () => {
 test('past meals cannot be edited', async () => {
   const user = await User.create({name: 'History'});
   const {body} = await as(user).post('/api/meal-plans/generate').expect(201);
-  const later = createApp(readConfig({}), {clock: () => new Date('2026-12-08T09:00:00Z')});
-  await request(later).patch(mealUrl(body, body.meals[0])).set('X-User-Id', user.id)
+  const later = createApp(testConfig(), {clock: () => new Date('2026-12-08T09:00:00Z')});
+  await request(later).patch(mealUrl(body, body.meals[0])).set(bearer(user.id))
     .send({servings: 3, revision: 0}).expect(409);
 });
