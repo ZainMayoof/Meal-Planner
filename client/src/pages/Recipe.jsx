@@ -1,5 +1,6 @@
 import {Link, useParams, useSearchParams} from 'react-router';
 import {asset} from '../api.js';
+import {useAuth} from '../auth.jsx';
 import {Badge, Callout, Loaded, PageHead} from '../components/ui.jsx';
 import {bhd, grams} from '../format.js';
 import {useApi} from '../hooks.js';
@@ -12,7 +13,9 @@ export function Recipe() {
   const servings = Number(params.get('servings')) || 2;
   const id = encodeURIComponent(recipeId);
   const request = useApi(`/recipes/${id}?servings=${servings}`, {keep: true});
-  const match = useApi(`/recipes/${id}/match?servings=${servings}`);
+  const {signedIn} = useAuth();
+  // Comparing with the fridge needs an account; guests see the recipe only.
+  const match = useApi(signedIn ? `/recipes/${id}/match?servings=${servings}` : null);
   const lines = new Map(match.data?.ingredients.map(line => [line.ingredientId, line]));
 
   return (
@@ -53,6 +56,7 @@ export function Recipe() {
                 </div>
                 {match.data && <p className="mb-3 text-sm text-muted">Your fridge covers {match.data.summary.coveragePct}% of the ingredients.</p>}
                 {match.error && <div className="mb-3"><Callout tone="warn">The fridge check is not available: {match.error.message}</Callout></div>}
+                {!signedIn && <p className="mb-3 text-sm text-muted"><Link to="/sign-in" className="underline">Sign in</Link> to compare this recipe with your fridge.</p>}
                 <ul className="divide-y divide-line rounded-xl border border-line bg-white">
                   {recipe.ingredients.map(line => {
                     const found = lines.get(line.ingredientId);

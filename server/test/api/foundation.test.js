@@ -1,19 +1,19 @@
+import {bearer, testConfig} from '../helpers/auth.js';
 import express from 'express';
 import request from 'supertest';
 import {z} from 'zod';
 import {createApp} from '../../src/app.js';
 import {getCatalogue} from '../../src/catalogue/cache.js';
-import {readConfig} from '../../src/config.js';
 import {optionalUser, requireUser} from '../../src/middleware/currentUser.js';
 import {errorHandler} from '../../src/middleware/errorHandler.js';
 import {validate} from '../../src/middleware/validate.js';
 import {User} from '../../src/models/User.js';
 import {seedCatalogue, startDb, stopDb} from '../helpers/db.js';
 
-const app = createApp(readConfig({}));
+const app = createApp(testConfig());
 
 const probe = express();
-probe.locals.config = readConfig({});
+probe.locals.config = testConfig();
 probe.use(express.json());
 probe.get('/required', requireUser, (req, res) => res.json({name: req.user.name}));
 probe.get('/optional', optionalUser, (req, res) => res.json({user: req.user ?? null}));
@@ -54,11 +54,16 @@ test('unknown routes use the error body', async () => {
 
 test('current user middleware', async () => {
   const user = await User.create({name: 'Demo'});
-  expect((await request(probe).get('/required').expect(400)).body.error.code).toBe('USER_REQUIRED');
-  expect((await request(probe).get('/required').set('X-User-Id', 'abc').expect(400)).body.error.code).toBe('VALIDATION_ERROR');
-  await request(probe).get('/required').set('X-User-Id', '0123456789abcdef01234567').expect(404);
-  expect((await request(probe).get('/required').set('X-User-Id', user.id).expect(200)).body.name).toBe('Demo');
+  const required = headers => request(probe).get('/required').set(headers);
+  expect((await request(probe).get('/required').expect(401)).body.error.code).toBe('UNAUTHENTICATED');
+  expect((await required({Authorization: 'Basic abc'}).expect(401)).body.error.code).toBe('UNAUTHENTICATED');
+  expect((await required({Authorization: 'Bearer not-a-token'}).expect(401)).body.error.code).toBe('UNAUTHENTICATED');
+  await required(bearer('abc')).expect(401);
+  await required(bearer('0123456789abcdef01234567')).expect(401);
+  expect((await required(bearer(user.id)).expect(200)).body.name).toBe('Demo');
   expect((await request(probe).get('/optional').expect(200)).body.user).toBeNull();
+  expect((await request(probe).get('/optional').set({Authorization: 'Bearer stale'}).expect(200)).body.user).toBeNull();
+  expect((await request(probe).get('/optional').set(bearer(user.id)).expect(200)).body.user.name).toBe('Demo');
 });
 
 test('validation errors list each field', async () => {

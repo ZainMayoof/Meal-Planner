@@ -1,12 +1,12 @@
+import {bearer, testConfig} from '../helpers/auth.js';
 import {jest} from '@jest/globals';
 import request from 'supertest';
 import {Recipe} from '../../../catalogue/src/models.mjs';
 import {createApp} from '../../src/app.js';
-import {readConfig} from '../../src/config.js';
 import {User} from '../../src/models/User.js';
 import {seedCatalogue, startDb, stopDb} from '../helpers/db.js';
 
-const app = createApp(readConfig({}));
+const app = createApp(testConfig());
 const get = (url, status = 200) => request(app).get(url).expect(status).then(response => response.body);
 
 beforeAll(async () => {
@@ -45,7 +45,7 @@ test('pagination', async () => {
 
 test('saved preferences filter results only when asked', async () => {
   const user = await User.create({name: 'Demo', preferences: {diet: 'vegan', allergies: ['milk']}});
-  const asUser = url => request(app).get(url).set('X-User-Id', user.id).expect(200).then(response => response.body);
+  const asUser = url => request(app).get(url).set(bearer(user.id)).expect(200).then(response => response.body);
   expect((await asUser('/api/recipes')).total).toBe(40);
   const body = await asUser('/api/recipes?usePreferences=true');
   expect(body.total).toBe(3);

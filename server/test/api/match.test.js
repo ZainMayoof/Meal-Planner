@@ -1,14 +1,14 @@
+import {bearer, testConfig} from '../helpers/auth.js';
 import request from 'supertest';
 import {load} from '../../../catalogue/src/io.mjs';
 import {seedSubstitutions} from '../../scripts/seed-substitutions.js';
 import {createApp} from '../../src/app.js';
-import {readConfig} from '../../src/config.js';
 import {InventoryItem} from '../../src/models/InventoryItem.js';
 import {Substitution} from '../../src/models/Substitution.js';
 import {User} from '../../src/models/User.js';
 import {seedCatalogue, startDb, stopDb} from '../helpers/db.js';
 
-const app = createApp(readConfig({}), {clock: () => new Date('2026-12-07T09:00:00Z')});
+const app = createApp(testConfig(), {clock: () => new Date('2026-12-07T09:00:00Z')});
 const {recipes, ingredients} = load();
 const linesOf = id => recipes.find(recipe => recipe.id === id).ingredients;
 
@@ -18,7 +18,7 @@ const stock = (user, recipeId, expiryDate) => InventoryItem.insertMany(linesOf(r
   quantity: line.grams, unit: 'g', grams: line.grams, expiryDate
 })));
 const match = (user, recipeId, query = '') => request(app)
-  .get(`/api/recipes/${recipeId}/match${query}`).set('X-User-Id', user.id).expect(200).then(response => response.body);
+  .get(`/api/recipes/${recipeId}/match${query}`).set(bearer(user.id)).expect(200).then(response => response.body);
 const suggested = body => body.ingredients.flatMap(line => line.substitutions.map(item => item.substituteId));
 const recipeWith = id => recipes.find(recipe => recipe.ingredients.some(line => line.ingredientId === id)).id;
 
@@ -76,7 +76,7 @@ test('substitutions need real ingredients and seed only once', async () => {
 });
 
 test('match needs a user', async () => {
-  await request(app).get('/api/recipes/cooked-34/match').expect(400);
+  await request(app).get('/api/recipes/cooked-34/match').expect(401);
 });
 
 test('substitutes carry a ratio, and lettuce is not offered for spinach', async () => {

@@ -10,10 +10,6 @@
       "value": "http://localhost:4000"
     },
     {
-      "key": "userId",
-      "value": ""
-    },
-    {
       "key": "itemId",
       "value": ""
     },
@@ -44,9 +40,292 @@
     {
       "key": "ingredientId",
       "value": ""
+    },
+    {
+      "key": "email",
+      "value": "postman-tester@example.com"
+    },
+    {
+      "key": "password",
+      "value": "postman-pass-2026"
+    },
+    {
+      "key": "token",
+      "value": ""
     }
   ],
   "item": [
+    {
+      "name": "Auth and security",
+      "item": [
+        {
+          "name": "Register (201, or 409 if it already exists)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Tester\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"preferences\": {\n    \"diet\": \"balanced\",\n    \"dailyCalorieTarget\": 2000\n  }\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 or 409', () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('token', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login with a wrong password returns an error, not a token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"wrong-password-1\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('401', () => pm.response.to.have.status(401));",
+                  "pm.test('no token', () => pm.expect(pm.response.json().token).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('returns a token', () => pm.expect(pm.response.json().token).to.be.a('string'));",
+                  "if (pm.response.json().token) pm.collectionVariables.set('token', pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Private route without a token is refused",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Forged token is refused",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0.",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NoSQL operator in login is refused",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": {\n    \"$ne\": null\n  },\n  \"password\": {\n    \"$ne\": null\n  }\n}"
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Normal user is denied admin routes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "users"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('403 for a normal user', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "name": "Catalogue",
       "item": [
@@ -177,12 +456,7 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/me",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -202,10 +476,6 @@
             "method": "PATCH",
             "url": "{{baseUrl}}/api/me/preferences",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -239,10 +509,6 @@
             "method": "POST",
             "url": "{{baseUrl}}/api/inventory",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -281,12 +547,7 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/inventory",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -306,10 +567,6 @@
             "method": "PATCH",
             "url": "{{baseUrl}}/api/inventory/{{itemId}}",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -339,10 +596,6 @@
             "url": "{{baseUrl}}/api/inventory/{{itemId}}/use",
             "header": [
               {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -369,12 +622,7 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/recipes/cooked-34/match",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -399,10 +647,6 @@
             "method": "POST",
             "url": "{{baseUrl}}/api/meal-plans/generate",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -436,12 +680,7 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/meal-plans/current",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -460,12 +699,7 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/meal-plans/week/{{weekStart}}",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -484,12 +718,7 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/suggestions",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -509,10 +738,6 @@
             "method": "PATCH",
             "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -550,10 +775,6 @@
             "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/cook",
             "header": [
               {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -581,12 +802,7 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/inventory?status=all",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -609,10 +825,6 @@
             "method": "POST",
             "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/cook",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -641,12 +853,7 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/inventory?status=all",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -668,10 +875,6 @@
             "method": "POST",
             "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/reset",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -701,10 +904,6 @@
             "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/skip",
             "header": [
               {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -732,10 +931,6 @@
             "method": "POST",
             "url": "{{baseUrl}}/api/meal-plans/{{planId}}/meals/{{mealId}}/reset",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -767,10 +962,6 @@
             "method": "POST",
             "url": "{{baseUrl}}/api/meal-plans/{{planId}}/replan",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -806,12 +997,7 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/shopping-list",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -832,10 +1018,6 @@
             "method": "PATCH",
             "url": "{{baseUrl}}/api/shopping-list/items/{{ingredientId}}",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -865,10 +1047,6 @@
             "url": "{{baseUrl}}/api/shopping-list/items/{{ingredientId}}",
             "header": [
               {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -895,12 +1073,7 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/budget",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -919,12 +1092,7 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/dashboard",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -949,10 +1117,6 @@
             "method": "PATCH",
             "url": "{{baseUrl}}/api/me/preferences",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -981,10 +1145,6 @@
             "method": "POST",
             "url": "{{baseUrl}}/api/meal-plans/generate",
             "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
               {
                 "key": "Content-Type",
                 "value": "application/json"
@@ -1018,10 +1178,6 @@
             "url": "{{baseUrl}}/api/me/preferences",
             "header": [
               {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              },
-              {
                 "key": "Content-Type",
                 "value": "application/json"
               }
@@ -1053,12 +1209,7 @@
           "request": {
             "method": "DELETE",
             "url": "{{baseUrl}}/api/inventory/{{itemId}}",
-            "header": [
-              {
-                "key": "X-User-Id",
-                "value": "{{userId}}"
-              }
-            ]
+            "header": []
           },
           "event": [
             {
@@ -1074,5 +1225,15 @@
         }
       ]
     }
-  ]
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
 }

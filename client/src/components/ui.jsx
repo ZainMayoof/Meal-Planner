@@ -44,9 +44,6 @@ export function Loaded({request, children}) {
     return (
       <Callout tone="error">
         <p>{error.message}</p>
-        {error.code === 'USER_REQUIRED' && (
-          <p className="mt-1">Run <code>npm run seed:demo -w server</code>, put the printed <code>DEV_USER_ID</code> in the root <code>.env</code>, then restart the API.</p>
-        )}
         <button type="button" className="btn btn-small mt-2" onClick={reload}>Try again</button>
       </Callout>
     );

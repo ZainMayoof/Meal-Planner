@@ -1,21 +1,21 @@
+import {bearer, testConfig} from '../helpers/auth.js';
 import request from 'supertest';
 import {seedDemo} from '../../scripts/seed-demo.js';
 import {createApp} from '../../src/app.js';
-import {readConfig} from '../../src/config.js';
 import {InventoryItem} from '../../src/models/InventoryItem.js';
 import {User} from '../../src/models/User.js';
 import {seedCatalogue, startDb, stopDb} from '../helpers/db.js';
 
 const clock = () => new Date('2026-12-07T09:00:00Z');
-const app = createApp(readConfig({}), {clock});
+const app = createApp(testConfig(), {clock});
 let alice;
 let bob;
 
 const as = user => ({
-  get: url => request(app).get(url).set('X-User-Id', user.id),
-  post: (url, body) => request(app).post(url).set('X-User-Id', user.id).send(body),
-  patch: (url, body) => request(app).patch(url).set('X-User-Id', user.id).send(body),
-  delete: url => request(app).delete(url).set('X-User-Id', user.id)
+  get: url => request(app).get(url).set(bearer(user.id)),
+  post: (url, body) => request(app).post(url).set(bearer(user.id)).send(body),
+  patch: (url, body) => request(app).patch(url).set(bearer(user.id)).send(body),
+  delete: url => request(app).delete(url).set(bearer(user.id))
 });
 const milk = {ingredientId: 'milk', name: 'Milk', quantity: 1, unit: 'L', expiryDate: '2026-12-10', category: 'Dairy'};
 

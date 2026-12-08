@@ -1,18 +1,18 @@
+import {bearer, testConfig} from '../helpers/auth.js';
 import request from 'supertest';
 import {Product} from '../../../catalogue/src/models.mjs';
 import {createApp} from '../../src/app.js';
-import {readConfig} from '../../src/config.js';
 import {InventoryItem} from '../../src/models/InventoryItem.js';
 import {MealPlan} from '../../src/models/MealPlan.js';
 import {ShoppingList} from '../../src/models/ShoppingList.js';
 import {User} from '../../src/models/User.js';
 import {seedCatalogue, startDb, stopDb} from '../helpers/db.js';
 
-const app = createApp(readConfig({}), {clock: () => new Date('2026-12-06T09:00:00Z')});
+const app = createApp(testConfig(), {clock: () => new Date('2026-12-06T09:00:00Z')});
 const as = user => ({
-  get: url => request(app).get(url).set('X-User-Id', user.id),
-  post: (url, body = {}) => request(app).post(url).set('X-User-Id', user.id).send(body),
-  patch: (url, body) => request(app).patch(url).set('X-User-Id', user.id).send(body)
+  get: url => request(app).get(url).set(bearer(user.id)),
+  post: (url, body = {}) => request(app).post(url).set(bearer(user.id)).send(body),
+  patch: (url, body) => request(app).patch(url).set(bearer(user.id)).send(body)
 });
 const buy = {purchased: true, addToInventory: true, expiryDate: '2026-12-30'};
 

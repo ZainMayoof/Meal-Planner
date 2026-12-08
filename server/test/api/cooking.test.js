@@ -1,22 +1,22 @@
+import {bearer, testConfig} from '../helpers/auth.js';
 import {jest} from '@jest/globals';
 import request from 'supertest';
 import {load} from '../../../catalogue/src/io.mjs';
 import {Recipe} from '../../../catalogue/src/models.mjs';
 import {createApp} from '../../src/app.js';
 import {refreshCatalogue} from '../../src/catalogue/cache.js';
-import {readConfig} from '../../src/config.js';
 import {InventoryItem} from '../../src/models/InventoryItem.js';
 import {MealPlan} from '../../src/models/MealPlan.js';
 import {User} from '../../src/models/User.js';
 import {seedCatalogue, startDb, stopDb} from '../helpers/db.js';
 
-const app = createApp(readConfig({}), {clock: () => new Date('2026-12-06T09:00:00Z')});
+const app = createApp(testConfig(), {clock: () => new Date('2026-12-06T09:00:00Z')});
 const recipe = load().recipes.find(item => item.id === 'cooked-34');
 const lentilSoup = recipe.ingredients.filter(line => line.ingredientId !== 'water');
 
 const as = user => ({
-  post: (url, body = {}) => request(app).post(url).set('X-User-Id', user.id).send(body),
-  patch: (url, body) => request(app).patch(url).set('X-User-Id', user.id).send(body)
+  post: (url, body = {}) => request(app).post(url).set(bearer(user.id)).send(body),
+  patch: (url, body) => request(app).patch(url).set(bearer(user.id)).send(body)
 });
 const stored = id => MealPlan.findById(id).lean();
 const lotsOf = user => InventoryItem.find({userId: user._id}).lean();
@@ -227,7 +227,7 @@ test('a recipe removed from the catalogue does not break the plan', async () => 
     const cook = await as(user).post(`${base}/cook`).expect(409);
     expect(cook.body.error.message).toMatch(/no longer available/);
     expect(gramsById(await lotsOf(user)).lentil).toBe(1000);
-    const shown = await request(app).get('/api/meal-plans/current').set('X-User-Id', user.id).expect(200);
+    const shown = await request(app).get('/api/meal-plans/current').set(bearer(user.id)).expect(200);
     expect(shown.body.warnings.map(warning => warning.code)).toContain('RECIPE_UNAVAILABLE');
     await as(user).patch(base, {locked: true, revision: 1}).expect(200);
     const {body} = await as(user).post(`${planUrl}/replan`).expect(200);
