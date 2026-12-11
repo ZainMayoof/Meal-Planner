@@ -2,10 +2,13 @@ import {round} from '../../../catalogue/src/calculations.mjs';
 import {AppError} from '../middleware/errorHandler.js';
 
 export const UNITS = ['pcs', 'g', 'kg', 'ml', 'L', 'bags', 'cans', 'boxes', 'cups'];
-export const CATEGORIES = ['Produce', 'Pantry', 'Dairy'];
+// The same groups as the shopping list, so chicken is not filed under Produce.
+export const CATEGORIES = ['Produce', 'Pantry', 'Dairy', 'Meat & Fish', 'Bakery'];
 const WHOLE_UNITS = new Set(['pcs', 'bags', 'cans', 'boxes']);
 const PACK_UNITS = new Set(['bags', 'cans', 'boxes']);
 const CUP_ML = 240;
+// Far more than any kitchen holds. Larger numbers would overflow the gram maths (1e308 kg is Infinity g).
+export const MAX_QUANTITY = 100_000;
 
 // Typical edible grams of one piece of produce. Always reported as an estimate.
 const PIECE_GRAMS = {
@@ -16,6 +19,7 @@ const PIECE_GRAMS = {
 export function assertQuantity({quantity, unit}) {
   let message;
   if (!Number.isFinite(quantity) || quantity <= 0) message = 'Quantity must be greater than 0.';
+  else if (quantity > MAX_QUANTITY) message = `Quantity must be at most ${MAX_QUANTITY.toLocaleString('en')}.`;
   else if (WHOLE_UNITS.has(unit) && !Number.isInteger(quantity)) message = `Quantity must be a whole number for ${unit}.`;
   if (message) throw new AppError('VALIDATION_ERROR', message, [{field: 'quantity', message}]);
 }

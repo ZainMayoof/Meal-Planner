@@ -4,6 +4,7 @@ import {getCatalogue} from '../catalogue/cache.js';
 import {inTransaction} from '../db.js';
 import {fridgeCategory} from '../domain/categories.js';
 import {isDate} from '../domain/dates.js';
+import {assertExpiry} from '../domain/inventory.js';
 import {buildShoppingList} from '../domain/shopping.js';
 import {requireUser} from '../middleware/currentUser.js';
 import {AppError} from '../middleware/errorHandler.js';
@@ -61,10 +62,7 @@ shoppingListRouter.patch('/items/:ingredientId', validate({query: weekQuery, bod
       await ShoppingList.updateOne({userId: req.userId, weekStart}, {$set: {items}}, {upsert: true, session, runValidators: true});
 
       if (!addToInventory) return;
-      if (expiryDate < todayDate) {
-        const message = 'Expiry date cannot be in the past.';
-        throw new AppError('VALIDATION_ERROR', message, [{field: 'expiryDate', message}]);
-      }
+      assertExpiry(expiryDate, todayDate);
       const ingredient = catalogue.ingredients.get(ingredientId);
       const grams = row.packs * catalogue.products.get(ingredient.productId).usableGrams;
       await addLot(req.userId, {

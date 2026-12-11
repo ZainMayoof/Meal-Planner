@@ -15,6 +15,5 @@ export const CATEGORY_BY_INGREDIENT = Object.fromEntries(
 
 export const categoryOf = ingredientId => CATEGORY_BY_INGREDIENT[ingredientId] ?? 'Pantry';
 
-// The fridge has fewer categories than the shopping list.
-export const fridgeCategory = ingredientId => ({Bakery: 'Pantry', 'Meat & Fish': 'Produce'})[categoryOf(ingredientId)]
-  ?? categoryOf(ingredientId);
+// The fridge uses the same groups as the shopping list.
+export const fridgeCategory = categoryOf;

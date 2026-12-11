@@ -4,14 +4,14 @@ import {z} from 'zod';
 import {getCatalogue} from '../catalogue/cache.js';
 import {inTransaction} from '../db.js';
 import {addDays, isDate, today} from '../domain/dates.js';
-import {presentLot, useStock} from '../domain/inventory.js';
-import {assertQuantity, CATEGORIES, toGrams, UNITS} from '../domain/units.js';
+import {assertExpiry, presentLot, useStock} from '../domain/inventory.js';
+import {assertQuantity, CATEGORIES, MAX_QUANTITY, toGrams, UNITS} from '../domain/units.js';
 import {requireUser} from '../middleware/currentUser.js';
 import {AppError} from '../middleware/errorHandler.js';
 import {validate} from '../middleware/validate.js';
 import {addLot, InventoryItem} from '../models/InventoryItem.js';
 
-const quantity = z.number().positive();
+const quantity = z.number().positive().max(MAX_QUANTITY);
 const unit = z.enum(UNITS);
 const expiryDate = z.string().refine(isDate, {message: 'Use a real date as YYYY-MM-DD.'});
 const category = z.enum(CATEGORIES);
@@ -34,12 +34,6 @@ const updateBody = z.strictObject({quantity, unit, expiryDate, category})
 const useBody = z.strictObject({quantity, unit});
 
 const todayFor = req => today(req.app.locals.clock, req.app.locals.config.timezone);
-
-function assertNotPast(date, todayDate) {
-  if (date >= todayDate) return;
-  const message = 'Expiry date cannot be in the past.';
-  throw new AppError('VALIDATION_ERROR', message, [{field: 'expiryDate', message}]);
-}
 
 // Grams for a catalogue ingredient; null for a free-text item.
 async function measure(ingredientId, entry) {
@@ -81,7 +75,7 @@ inventoryRouter.get('/', validate({query: listQuery}), async (req, res) => {
 inventoryRouter.post('/', validate({body: createBody}), async (req, res) => {
   const {ingredientId = null, ...entry} = req.valid.body;
   const todayDate = todayFor(req);
-  assertNotPast(entry.expiryDate, todayDate);
+  assertExpiry(entry.expiryDate, todayDate);
   const added = {...entry, ingredientId, ...await measure(ingredientId, entry)};
 
   const {item, merged} = await inTransaction(session => addLot(req.userId, added, session));
@@ -93,7 +87,7 @@ inventoryRouter.patch('/:itemId', validate({body: updateBody}), async (req, res)
   const changes = req.valid.body;
   const todayDate = todayFor(req);
   const filter = ownItem(req);
-  if (changes.expiryDate) assertNotPast(changes.expiryDate, todayDate);
+  if (changes.expiryDate) assertExpiry(changes.expiryDate, todayDate);
 
   // In a transaction, so an edit cannot overwrite stock used at the same moment.
   const updated = await inTransaction(async session => {

@@ -72,7 +72,7 @@ meRouter.post('/password', limit('auth'), validate({body: passwordBody}), async 
     {$set: {passwordHash: await hashPassword(newPassword, config.bcryptRounds)}, $inc: {tokenVersion: 1}},
     {new: true}
   ).lean();
-  audit(req, 'password_changed');
+  await audit(req, 'password_changed');
   res.json(session(user, config));
 });
 
@@ -81,7 +81,7 @@ meRouter.put('/support-access', validate({body: supportBody}), async (req, res) 
   const {days} = req.valid.body;
   const until = days === 0 ? null : new Date(Date.now() + days * 24 * 60 * 60 * 1000);
   const user = await User.findOneAndUpdate({_id: req.userId}, {$set: {supportAccessUntil: until}}, {new: true}).lean();
-  audit(req, 'support_access_changed', days === 0 ? 'Withdrawn' : `Granted for ${days} days`);
+  await audit(req, 'support_access_changed', days === 0 ? 'Withdrawn' : `Granted for ${days} days`);
   res.json(presentUser(user));
 });
 
@@ -92,6 +92,6 @@ meRouter.delete('/', limit('auth'), validate({body: confirmBody}), async (req, r
     throw new AppError('CONFLICT', 'You are the only admin. Make another admin before deleting this account.');
   }
   await deleteUserData(req.userId);
-  audit(req, 'account_deleted');
+  await audit(req, 'account_deleted');
   res.status(204).end();
 });

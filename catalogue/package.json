@@ -10,7 +10,7 @@
     "test": "node --test",
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate.mjs",
-    "seed": "node scripts/seed.mjs",
+    "seed": "node --env-file-if-exists=../.env scripts/seed.mjs",
     "discover": "node scripts/discover.mjs"
   },
   "dependencies": {

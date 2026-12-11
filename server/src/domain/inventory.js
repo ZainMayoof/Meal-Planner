@@ -1,8 +1,18 @@
 import {round} from '../../../catalogue/src/calculations.mjs';
 import {AppError} from '../middleware/errorHandler.js';
-import {daysBetween} from './dates.js';
+import {addDays, daysBetween} from './dates.js';
 
 const SOON_DAYS = 3;
+
+export const MAX_EXPIRY_YEARS = 10;
+
+// Not in the past, and not so far ahead that it is clearly a typo (for example 9999-12-31).
+export function assertExpiry(date, todayDate) {
+  let message;
+  if (date < todayDate) message = 'Expiry date cannot be in the past.';
+  else if (date > addDays(todayDate, MAX_EXPIRY_YEARS * 366)) message = `Expiry date must be within ${MAX_EXPIRY_YEARS} years.`;
+  if (message) throw new AppError('VALIDATION_ERROR', message, [{field: 'expiryDate', message}]);
+}
 
 export function presentLot(item, todayDate) {
   const {_id, userId, ...fields} = item;
@@ -17,6 +27,8 @@ function withExpiry(item, todayDate) {
 
 // Adding to an existing lot. Mixed units are combined in grams.
 export function mergeLot(lot, added) {
+  // A free-text item has no grams: only the same unit is merged, by quantity.
+  if (lot.grams === null || added.grams === null) return {quantity: round(lot.quantity + added.quantity)};
   const grams = round(lot.grams + added.grams);
   const sameUnit = lot.unit === added.unit;
   return {

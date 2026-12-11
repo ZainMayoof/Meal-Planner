@@ -65,7 +65,7 @@ authRouter.post('/register', limit('register'), validate({body: registerBody}), 
     preferences,
     lastLoginAt: new Date()
   })).toObject();
-  audit(req, 'register', '', {userId: user._id, email});
+  await audit(req, 'register', '', {userId: user._id, email});
   res.status(201).json(session(user, config));
 });
 
@@ -78,22 +78,22 @@ authRouter.post('/login', limit('login'), limit('auth'), validate({body: loginBo
   // The same answer, and about the same delay, whether the email or the password is wrong.
   const ok = user?.passwordHash ? await checkPassword(password, user.passwordHash) : await checkAgainstDummy(password);
   if (!ok) {
-    audit(req, 'login_failed', '', {userId: user?._id ?? null, email});
+    await audit(req, 'login_failed', '', {userId: user?._id ?? null, email});
     throw new AppError('UNAUTHENTICATED', WRONG_LOGIN);
   }
   if (user.disabled) {
-    audit(req, 'login_disabled', '', {userId: user._id, email});
+    await audit(req, 'login_disabled', '', {userId: user._id, email});
     throw new AppError('ACCOUNT_DISABLED', 'This account has been disabled. Contact support.');
   }
 
   await User.updateOne({_id: user._id}, {$set: {lastLoginAt: new Date()}});
-  audit(req, 'login_success', '', {userId: user._id, email});
+  await audit(req, 'login_success', '', {userId: user._id, email});
   res.json(session(user, config));
 });
 
 // Ends every session of this user, on every device, by retiring the current tokens.
 authRouter.post('/logout-all', requireUser, async (req, res) => {
   await User.updateOne({_id: req.userId}, {$inc: {tokenVersion: 1}});
-  audit(req, 'logout_all');
+  await audit(req, 'logout_all');
   res.status(204).end();
 });
