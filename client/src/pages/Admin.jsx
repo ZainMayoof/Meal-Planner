@@ -74,7 +74,7 @@ function Users() {
 
   return (
     <section className="panel grid gap-4">
-      <h2 className="text-xl font-bold">Accounts</h2>
+      <h2 className="font-display text-xl font-semibold">Accounts</h2>
       <form className="flex gap-2" onSubmit={event => { event.preventDefault(); setSearch(query.trim()); }}>
         <label className="sr-only" htmlFor="user-search">Search by name or email</label>
         <input id="user-search" className="input" placeholder="Search by name or email" maxLength={60} value={query} onChange={event => setQuery(event.target.value)} />
@@ -84,7 +84,7 @@ function Users() {
       <Loaded request={request}>
         {({items, total}) => items.length === 0 ? <Empty>No accounts match.</Empty> : (
           <div className="overflow-x-auto">
-            <p className="mb-2 text-sm text-muted">{total} accounts</p>
+            <p className="mb-2 text-sm text-muted">{total === 1 ? "1 account" : `${total} accounts`}</p>
             <table className="w-full text-left text-sm">
               <thead className="text-xs text-muted"><tr><th className="p-2">Name</th><th className="p-2">Email</th><th className="p-2">Status</th><th className="p-2">Last sign in</th><th className="p-2">Actions</th></tr></thead>
               <tbody>
@@ -164,7 +164,7 @@ function Substitutions() {
 
   return (
     <section className="panel grid gap-4">
-      <h2 className="text-xl font-bold">Substitutions</h2>
+      <h2 className="font-display text-xl font-semibold">Substitutions</h2>
       <datalist id="ingredient-ids">{ingredients.data?.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</datalist>
       <form className="grid gap-3 sm:grid-cols-5" onSubmit={add}>
         <label className="label">Ingredient<input className="input" list="ingredient-ids" required maxLength={60} value={form.ingredientId} onChange={update('ingredientId')} /></label>
@@ -198,7 +198,7 @@ function Logs() {
   return (
     <section className="panel grid gap-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 className="text-xl font-bold">Security and error log</h2>
+        <h2 className="font-display text-xl font-semibold">Security and error log</h2>
         <label className="label">Show
           <select className="input" value={type} onChange={event => setType(event.target.value)}>
             {LOG_TYPES.map(value => <option key={value} value={value}>{value ? value.replaceAll('_', ' ') : 'Everything'}</option>)}
@@ -212,7 +212,7 @@ function Logs() {
               <li key={entry.id} className="grid gap-1 border-t border-line py-2 sm:grid-cols-[170px_160px_1fr]">
                 <span className="text-muted">{when(entry.createdAt)}</span>
                 <span className="font-bold">{entry.type.replaceAll('_', ' ')}</span>
-                <span className="break-words">{[entry.email, entry.ip, entry.message].filter(Boolean).join(' · ')}</span>
+                <span className="break-words">{[entry.email, entry.ip, entry.message].filter(Boolean).join(', ')}</span>
               </li>
             ))}
           </ul>

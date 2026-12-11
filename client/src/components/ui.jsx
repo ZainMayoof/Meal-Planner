@@ -1,64 +1,105 @@
 import {createContext, useCallback, useContext, useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router';
+import {usePageTitle} from '../hooks.js';
+import {Icon} from './Icons.jsx';
 
-export function PageHead({title, children, actions}) {
+export function PageHead({title, children, actions, documentTitle}) {
+  usePageTitle(documentTitle ?? title);
   return (
-    <header className="mt-4 mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 className="text-4xl font-bold tracking-tight md:text-5xl">{title}</h1>
-        {children && <p className="mt-2 max-w-prose text-muted">{children}</p>}
+    <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 md:mb-8">
+      <div className="min-w-0">
+        <h1 className="font-display text-[32px] leading-[1.05] font-bold tracking-[-0.03em] md:text-[44px]">{title}</h1>
+        {children && <p className="mt-2 max-w-[62ch] text-muted">{children}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </header>
   );
 }
 
-const BADGES = {ok: 'bg-[#e6efdf] text-[#44603a]', warn: 'bg-[#fff0d9] text-[#7a5220]', danger: 'bg-[#fce1d8] text-[#8f3f2a]'};
-export const Badge = ({tone = 'ok', children}) => (
-  <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold whitespace-nowrap ${BADGES[tone]}`}>{children}</span>
+const BADGES = {
+  ok: 'bg-mint text-[#3d5c35]',
+  warn: 'bg-amber-soft text-amber',
+  danger: 'bg-coral-soft text-coral-deep',
+  neutral: 'bg-canvas text-muted',
+  solid: 'bg-forest text-white'
+};
+export const Badge = ({tone = 'ok', children, icon}) => (
+  <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] leading-5 font-semibold whitespace-nowrap ${BADGES[tone]}`}>
+    {icon && <Icon name={icon} className="size-3.5" strokeWidth={2.2} />}{children}
+  </span>
 );
 
-const CALLOUTS = {info: 'bg-[#eef5e9] text-[#3f5d3c]', warn: 'bg-[#fff4df] text-[#7a5220]', error: 'bg-[#fce8e2] text-[#8f3f2a]'};
-export const Callout = ({tone = 'info', children}) => (
-  <div role={tone === 'error' ? 'alert' : undefined} className={`rounded-2xl px-4 py-3 text-sm ${CALLOUTS[tone]}`}>{children}</div>
-);
+const CALLOUTS = {
+  info: ['bg-mint text-[#36533a]', 'info'],
+  warn: ['bg-amber-soft text-amber', 'alert'],
+  error: ['bg-coral-soft text-coral-deep', 'alert']
+};
+export function Callout({tone = 'info', children}) {
+  const [classes, icon] = CALLOUTS[tone];
+  return (
+    <div role={tone === 'error' ? 'alert' : undefined} className={`flex gap-2.5 rounded-xl px-4 py-3 text-[14px] ${classes}`}>
+      <Icon name={icon} className="mt-0.5 size-[18px] shrink-0" />
+      <div className="min-w-0">{children}</div>
+    </div>
+  );
+}
 
-export const Empty = ({children}) => (
-  <div className="rounded-2xl border border-dashed border-[#cbd9c5] p-8 text-center text-muted">{children}</div>
-);
-
-export const Progress = ({value, over = false, label}) => (
-  <div role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value)} className="h-2.5 overflow-hidden rounded-full bg-[#dae6d3]">
-    <div className={`h-full rounded-full ${over ? 'bg-coral' : 'bg-leaf'}`} style={{width: `${Math.min(100, Math.max(0, value))}%`}} />
+export const Empty = ({icon, title, children, action}) => (
+  <div className="grid justify-items-center rounded-2xl border border-dashed border-line-strong bg-panel/60 px-6 py-10 text-center">
+    {icon && <span className="mb-3 grid size-12 place-items-center rounded-full bg-mint text-forest"><Icon name={icon} className="size-6" /></span>}
+    {title && <p className="font-display text-lg font-semibold">{title}</p>}
+    {children && <div className="mt-1 max-w-[46ch] text-[14px] text-muted">{children}</div>}
+    {action && <div className="mt-4 flex flex-wrap justify-center gap-2">{action}</div>}
   </div>
 );
 
-export const Metric = ({value, unit}) => (
-  <p className="text-3xl font-bold text-forest">{value} {unit && <small className="text-sm font-normal text-muted">{unit}</small>}</p>
+export const Progress = ({value, over = false, label, className = 'h-2.5'}) => (
+  <div role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.min(100, Math.max(0, value)))}
+    className={`overflow-hidden rounded-full bg-mint-deep ${className}`}>
+    <div className={`h-full rounded-full transition-[width] duration-500 ease-(--ease-out-quint) ${over ? 'bg-coral' : 'bg-leaf'}`}
+      style={{width: `${Math.min(100, Math.max(0, value))}%`}} />
+  </div>
 );
 
+export const Metric = ({value, unit, className = ''}) => (
+  <p className={`num font-display text-[30px] leading-tight font-bold tracking-[-0.02em] text-forest ${className}`}>
+    {value}{unit && ' '}{unit && <small className="ml-1 font-sans text-[14px] font-medium tracking-normal text-muted">{unit}</small>}
+  </p>
+);
+
+// A placeholder in the shape of the content that is on its way.
+export function Skeleton({lines = 3}) {
+  return (
+    <div role="status" aria-label="Loading" className="grid gap-4">
+      <div className="skeleton h-28" />
+      <div className="grid gap-4 sm:grid-cols-3">
+        {Array.from({length: lines}, (_, index) => <div key={index} className="skeleton h-40" />)}
+      </div>
+    </div>
+  );
+}
+
 // Shows loading and errors for a useApi result, and the children once data arrives.
-export function Loaded({request, children}) {
+export function Loaded({request, children, fallback}) {
   const {data, error, reload} = request;
   if (error) {
     return (
       <Callout tone="error">
         <p>{error.message}</p>
-        <button type="button" className="btn btn-small mt-2" onClick={reload}>Try again</button>
+        <button type="button" className="btn btn-small mt-2" onClick={reload}><Icon name="refresh" className="size-4" />Try again</button>
       </Callout>
     );
   }
-  return data ? children(data) : <p role="status" className="py-8 text-muted">Loading…</p>;
+  return data ? children(data) : (fallback ?? <Skeleton />);
 }
 
-export const NoPlan = () => (
-  <Empty>
-    <p>There is no meal plan for this week yet.</p>
-    <Link className="btn btn-primary mt-3" to="/planner">Plan this week</Link>
+export const NoPlan = ({children = 'There is no meal plan for this week yet.'}) => (
+  <Empty icon="planner" title="No plan for this week" action={<Link className="btn btn-primary" to="/planner">Plan this week</Link>}>
+    {children}
   </Empty>
 );
 
-export function Modal({title, onClose, children, wide = false}) {
+export function Modal({title, onClose, children, wide = false, header}) {
   const ref = useRef(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -66,13 +107,21 @@ export function Modal({title, onClose, children, wide = false}) {
     return () => dialog.close();
   }, []);
   return (
-    <dialog ref={ref} aria-label={title} onCancel={event => { event.preventDefault(); onClose(); }}
-      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-auto rounded-3xl bg-paper p-6 text-ink shadow-2xl backdrop:bg-ink/40 ${wide ? 'max-w-2xl' : 'max-w-lg'}`}>
-      <header className="mb-4 flex items-start justify-between gap-4">
-        <h2 className="text-xl font-bold">{title}</h2>
-        <button type="button" aria-label="Close" onClick={onClose} className="grid size-8 shrink-0 place-items-center rounded-full bg-mint text-xl text-forest">×</button>
-      </header>
-      {children}
+    <dialog ref={ref} aria-labelledby="dialog-title" onCancel={event => { event.preventDefault(); onClose(); }}
+      onClick={event => { if (event.target === ref.current) onClose(); }}
+      className={`m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] overflow-auto rounded-3xl bg-paper p-0 text-ink shadow-pop ${wide ? 'max-w-2xl' : 'max-w-lg'}`}>
+      <div className="p-5 sm:p-6">
+        <header className="mb-4 flex items-start justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-3">
+            {header}
+            <h2 id="dialog-title" className="font-display text-[22px] leading-tight font-bold tracking-[-0.02em]">{title}</h2>
+          </div>
+          <button type="button" aria-label="Close" onClick={onClose} className="grid size-9 shrink-0 place-items-center rounded-full bg-mint text-forest transition-colors hover:bg-mint-deep">
+            <Icon name="close" className="size-4" strokeWidth={2.2} />
+          </button>
+        </header>
+        {children}
+      </div>
     </dialog>
   );
 }
@@ -83,13 +132,26 @@ export function FormError({error}) {
     <Callout tone="error">
       <p>{error.message}</p>
       {Array.isArray(error.details) && (
-        <ul className="list-disc pl-5">
+        <ul className="mt-1 list-disc pl-5">
           {error.details.map((detail, index) => (
             <li key={index}>{detail.suggestion ?? detail.message}{detail.field ? ` (${detail.field})` : ''}</li>
           ))}
         </ul>
       )}
     </Callout>
+  );
+}
+
+// One segmented row of filter buttons, such as All / Use soon / Expired.
+export function Segmented({label, value, onChange, options}) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+      {options.map(([key, text, count]) => (
+        <button key={key} type="button" className="chip" aria-pressed={value === key} onClick={() => onChange(key)}>
+          {text}{count !== undefined && <span className={`num rounded-full px-1.5 text-[12px] ${value === key ? 'bg-white/20' : 'bg-mint'}`}>{count}</span>}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -107,8 +169,12 @@ export function ToastProvider({children}) {
   return (
     <ToastContext.Provider value={show}>
       {children}
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
-        {toast && <p className={`rounded-xl px-4 py-3 text-white shadow-lg ${toast.tone === 'error' ? 'bg-coral' : 'bg-ink'}`}>{toast.message}</p>}
+      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4 md:bottom-6">
+        {toast && (
+          <p key={toast.id} className={`toast-in flex items-center gap-2 rounded-xl px-4 py-3 text-[14px] font-medium text-white shadow-pop ${toast.tone === 'error' ? 'bg-coral-deep' : 'bg-ink'}`}>
+            <Icon name={toast.tone === 'error' ? 'alert' : 'check'} className="size-4 shrink-0" strokeWidth={2.2} />{toast.message}
+          </p>
+        )}
       </div>
     </ToastContext.Provider>
   );

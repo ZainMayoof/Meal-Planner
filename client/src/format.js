@@ -1,7 +1,7 @@
 export const SLOTS = ['breakfast', 'lunch', 'dinner'];
 export const ALLERGENS = ['egg', 'milk', 'wheat', 'peanut', 'tree-nut', 'fish', 'soy', 'crustacean'];
 export const UNITS = ['pcs', 'g', 'kg', 'ml', 'L', 'bags', 'cans', 'boxes', 'cups'];
-export const CATEGORIES = ['Produce', 'Pantry', 'Dairy'];
+export const CATEGORIES = ['Produce', 'Pantry', 'Dairy', 'Meat & Fish', 'Bakery'];
 
 export const capitalise = text => text.charAt(0).toUpperCase() + text.slice(1);
 export const bhd = value => (value === null || value === undefined ? 'No price' : `BD ${Number(value).toFixed(3)}`);
@@ -25,3 +25,18 @@ export function expiryText(days) {
   if (days === 1) return 'Tomorrow';
   return `In ${days} days`;
 }
+
+export const firstName = name => (name ?? '').trim().split(/\s+/)[0] ?? '';
+export const longDate = date => asUtc(date).toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'});
+export const dayNumber = date => asUtc(date).getUTCDate();
+
+// Greeting by the hour in Bahrain.
+export function greeting(now = new Date()) {
+  const hour = Number(new Intl.DateTimeFormat('en-GB', {hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Bahrain'}).format(now));
+  if (hour < 5) return 'Good evening';
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
+}
+
+export const plural = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;

@@ -1,8 +1,9 @@
 import {useState} from 'react';
 import {api} from '../api.js';
+import {Icon} from '../components/Icons.jsx';
 import {Callout, Empty, FormError, Loaded, Metric, Modal, NoPlan, PageHead, Progress, useAction, useToast} from '../components/ui.jsx';
 import {WeekPicker} from '../components/WeekPicker.jsx';
-import {bhd, capitalise, shortDate, todayDate, weekStartOf} from '../format.js';
+import {bhd, capitalise, shortDate, todayDate, weekdayName, weekStartOf} from '../format.js';
 import {useApi} from '../hooks.js';
 
 function EditBudget({current, onClose, onSaved}) {
@@ -13,11 +14,17 @@ function EditBudget({current, onClose, onSaved}) {
     if (await run(() => api('/me/preferences', {method: 'PATCH', body: {weeklyBudgetBhd: Number(value)}}))) onSaved();
   };
   return (
-    <Modal title="Set weekly budget" onClose={onClose}>
-      <form className="grid gap-3" onSubmit={save}>
-        <label className="label">Budget in BD<input className="input" type="number" required min="0.001" step="any" value={value} onChange={event => setValue(event.target.value)} /></label>
+    <Modal title="Weekly budget" onClose={onClose}>
+      <form className="grid gap-4" onSubmit={save}>
+        <label className="label">Budget in BD
+          <input className="input num" type="number" inputMode="decimal" required min="0.001" max="10000" step="any" value={value} onChange={event => setValue(event.target.value)} />
+          <span className="hint">Your next plan aims to stay under this.</span>
+        </label>
         <FormError error={error} />
-        <button type="submit" className="btn btn-primary" disabled={busy}>Save budget</button>
+        <div className="flex gap-2">
+          <button type="submit" className="btn btn-primary flex-1" disabled={busy}>Save budget</button>
+          <button type="button" className="btn" onClick={onClose}>Cancel</button>
+        </div>
       </form>
     </Modal>
   );
@@ -45,63 +52,86 @@ export function Budget() {
 
   return (
     <>
-      <PageHead title="Weekly budget" actions={
+      <PageHead title="Weekly budget" documentTitle="Budget" actions={
         <>
           <WeekPicker weekStart={weekStart} onChange={value => { setError(null); setWeekStart(value); }} />
-          {budget && <button type="button" className="btn btn-primary" onClick={() => setEditing(true)}>Edit budget</button>}
+          {budget && <button type="button" className="btn btn-primary h-[42px]" onClick={() => setEditing(true)}><Icon name="edit" className="size-4" />Edit budget</button>}
         </>
-      } />
-      {request.error?.code === 'NOT_FOUND' ? <NoPlan /> : (
-        <Loaded request={{...request, data: budget}}>
-          {data => (
-            <div className="grid gap-4">
-              <FormError error={error} />
-              {data.overBudget && <Callout tone="warn">This week is estimated {bhd(data.overByBhd)} over budget.</Callout>}
-              <div className="grid gap-4 md:grid-cols-3">
-                <section className="panel">
-                  <h2 className="mb-2 font-bold">Estimated cost</h2>
-                  <Metric value={bhd(data.estimatedCostBhd)} unit={`of ${bhd(data.weeklyBudgetBhd)}`} />
-                  <div className="mt-3"><Progress label="Estimated cost against budget" over={data.overBudget} value={data.estimatedCostBhd / data.weeklyBudgetBhd * 100} /></div>
-                </section>
-                <section className="panel"><h2 className="mb-2 font-bold">Bought so far</h2><Metric value={bhd(data.spentBhd)} /><p className="mt-2 text-sm text-muted">{bhd(data.remainingBhd)} of the budget left.</p></section>
-                <section className="panel"><h2 className="mb-2 font-bold">After buying everything</h2><Metric value={bhd(data.projectedRemainingBhd)} /><p className="mt-2 text-sm text-muted">left over</p></section>
-              </div>
-              {data.byCategory.length > 0 && (
-                <section className="panel">
-                  <h2 className="mb-3 font-bold">Cost by category</h2>
-                  <div className="overflow-x-auto rounded-2xl border border-line bg-white">
-                    <table className="w-full text-left">
-                      <thead className="bg-panel text-xs text-muted"><tr><th className="px-4 py-3">Category</th><th className="px-4 py-3">Estimate</th><th className="px-4 py-3">Share</th></tr></thead>
-                      <tbody className="divide-y divide-line">
-                        {data.byCategory.map(row => (
-                          <tr key={row.category}><td className="px-4 py-3">{row.category}</td><td className="px-4 py-3">{bhd(row.estCostBhd)}</td><td className="px-4 py-3">{Math.round(row.share * 100)}%</td></tr>
-                        ))}
-                      </tbody>
-                    </table>
+      }>
+        What this week’s groceries should cost, from Talabat Mart listing prices.
+      </PageHead>
+      {request.error?.code === 'NOT_FOUND' ? <NoPlan>Plan the week to see what it will cost.</NoPlan> : (
+        <Loaded request={{...request, data: budget}} fallback={<div role="status" aria-label="Loading" className="grid gap-4"><div className="skeleton h-44" /><div className="skeleton h-64" /></div>}>
+          {data => {
+            const pct = data.estimatedCostBhd / data.weeklyBudgetBhd * 100;
+            const maxShare = Math.max(...data.byCategory.map(row => row.share), 0.01);
+            return (
+              <div className="grid gap-5">
+                <FormError error={error} />
+                {data.overBudget && <Callout tone="warn">This week is estimated <strong>{bhd(data.overByBhd)}</strong> over budget. The swaps below can bring it down.</Callout>}
+
+                <section className="surface grid gap-6 p-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)] md:p-6" aria-label="Budget summary">
+                  <div>
+                    <h2 className="text-[14px] font-semibold text-muted">Estimated for the week</h2>
+                    <Metric value={bhd(data.estimatedCostBhd)} unit={`of ${bhd(data.weeklyBudgetBhd)}`} className={data.overBudget ? 'text-coral-deep' : ''} />
+                    <div className="mt-3"><Progress label="Estimated cost against budget" over={data.overBudget} value={pct} className="h-3" /></div>
+                    <p className="num mt-2 text-[13px] text-muted">{Math.round(pct)}% of your budget</p>
+                  </div>
+                  <div className="md:border-l md:border-line md:pl-6">
+                    <h2 className="text-[14px] font-semibold text-muted">Bought so far</h2>
+                    <Metric value={bhd(data.spentBhd)} />
+                    <p className="num mt-1 text-[13px] text-muted">{bhd(data.remainingBhd)} of the budget left</p>
+                  </div>
+                  <div className="md:border-l md:border-line md:pl-6">
+                    <h2 className="text-[14px] font-semibold text-muted">Left after buying everything</h2>
+                    <Metric value={bhd(data.projectedRemainingBhd)} className={data.projectedRemainingBhd < 0 ? 'text-coral-deep' : ''} />
                   </div>
                 </section>
-              )}
-              {data.overBudget && (
-                <section className="panel">
-                  <h2 className="mb-3 font-bold">Cheaper swaps</h2>
-                  {!data.cheaperAlternatives?.length ? <Empty>No single swap would lower the cost.</Empty> : (
-                    <ul className="divide-y divide-line rounded-2xl border border-line bg-white">
-                      {data.cheaperAlternatives.map(option => (
-                        <li key={option.mealId} className="flex flex-wrap items-center gap-3 px-4 py-3">
-                          <div className="min-w-0 flex-1">
-                            <p><strong>{option.alternativeTitle}</strong> instead of {option.currentTitle}</p>
-                            <p className="text-xs text-muted">{capitalise(option.slot)}, {shortDate(option.date)}. Saves about {bhd(option.savingBhd)}.</p>
-                          </div>
-                          <button type="button" className="btn btn-small" disabled={busy} onClick={() => swap(option)}>Swap</button>
-                        </li>
-                      ))}
-                    </ul>
+
+                <div className={`grid gap-5 lg:items-start ${data.overBudget ? 'lg:grid-cols-2' : 'lg:max-w-[720px]'}`}>
+                  {data.byCategory.length > 0 && (
+                    <section className="panel" aria-labelledby="by-category">
+                      <h2 id="by-category" className="font-display text-lg font-semibold">Where the money goes</h2>
+                      <ul className="mt-4 grid gap-3.5">
+                        {data.byCategory.map(row => (
+                          <li key={row.category}>
+                            <div className="num flex items-baseline justify-between gap-2 text-[14px]">
+                              <span className="font-medium">{row.category}</span>
+                              <span><strong>{bhd(row.estCostBhd)}</strong> <span className="text-muted">{Math.round(row.share * 100)}%</span></span>
+                            </div>
+                            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-mint-deep" aria-hidden="true">
+                              <div className="h-full rounded-full bg-forest-soft" style={{width: `${row.share / maxShare * 100}%`}} />
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
                   )}
-                </section>
-              )}
-              <p className="text-xs text-muted">{data.note}</p>
-            </div>
-          )}
+                  {data.overBudget && (
+                    <section className="panel" aria-labelledby="swaps">
+                      <h2 id="swaps" className="font-display text-lg font-semibold">Cheaper swaps</h2>
+                      {!data.cheaperAlternatives?.length ? <p className="mt-2 text-[14px] text-muted">No single swap would lower the cost.</p> : (
+                        <ul className="surface mt-4 divide-y divide-line">
+                          {data.cheaperAlternatives.map(option => (
+                            <li key={option.mealId} className="flex flex-wrap items-center gap-3 px-4 py-3">
+                              <div className="min-w-0 flex-1">
+                                <p className="font-medium">{option.alternativeTitle}</p>
+                                <p className="text-[13px] text-muted">instead of {option.currentTitle}, {capitalise(option.slot)} on {weekdayName(option.date)} {shortDate(option.date)}</p>
+                              </div>
+                              <span className="num text-[13px] font-semibold text-forest">Saves {bhd(option.savingBhd)}</span>
+                              <button type="button" className="btn btn-small" disabled={busy} onClick={() => swap(option)}>Swap</button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </section>
+                  )}
+                  {!data.overBudget && data.byCategory.length === 0 && <Empty icon="check" title="Nothing to buy">Your fridge covers this week.</Empty>}
+                </div>
+                <p className="text-[13px] text-muted">{data.note}</p>
+              </div>
+            );
+          }}
         </Loaded>
       )}
       {editing && budget && <EditBudget current={budget.weeklyBudgetBhd} onClose={() => setEditing(false)} onSaved={() => { setEditing(false); toast('Weekly budget updated.'); request.reload(); }} />}

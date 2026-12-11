@@ -1,11 +1,13 @@
 import {useState} from 'react';
 import {Link, Navigate, useLocation, useNavigate} from 'react-router';
 import {useAuth} from '../auth.jsx';
-import {Logo} from '../components/Icons.jsx';
+import {Icon, Logo} from '../components/Icons.jsx';
+import {Plates} from '../components/Plates.jsx';
 import {Callout, FormError} from '../components/ui.jsx';
 import {capitalise} from '../format.js';
+import {usePageTitle} from '../hooks.js';
 
-const FEATURES = ['Weekly meal planning', 'Shopping lists from your plan', 'Recipes that fit your diet'];
+const FEATURES = ['A week of meals built from your fridge', 'Shopping lists with Talabat Mart links', 'Recipes that fit your diet and allergies'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME = /^[\p{L}\p{M}\p{N} .'-]+$/u;
 
@@ -42,11 +44,12 @@ function validate(form, signUp) {
 function Field({label, error, hint, children}) {
   const id = label.replace(/\W+/g, '-').toLowerCase();
   return (
-    <label className="label" htmlFor={id}>{label}
+    <div className="label">
+      <label htmlFor={id}>{label}</label>
       {children(id, error ? `${id}-error` : hint ? `${id}-hint` : undefined)}
-      {error ? <span id={`${id}-error`} className="font-normal text-[#8f3f2a]">{error}</span>
-        : hint && <span id={`${id}-hint`} className="font-normal">{hint}</span>}
-    </label>
+      {error ? <span id={`${id}-error`} className="hint flex items-center gap-1 text-coral-deep"><Icon name="alert" className="size-3.5 shrink-0" />{error}</span>
+        : hint && <span id={`${id}-hint`} className="hint">{hint}</span>}
+    </div>
   );
 }
 
@@ -61,6 +64,9 @@ export function AuthPage({mode}) {
   const [errors, setErrors] = useState({});
   const [failure, setFailure] = useState(null);
   const [busy, setBusy] = useState(false);
+  usePageTitle(signUp ? 'Create an account' : 'Sign in', signUp
+    ? 'Create a free Cooked account to plan a week of meals around your fridge, with shopping lists and a grocery budget in BD.'
+    : 'Sign in to Cooked to see today’s meals, your fridge, shopping list and weekly budget.');
 
   if (auth.signedIn) return <Navigate to={location.state?.from?.pathname ?? '/'} replace />;
 
@@ -99,53 +105,65 @@ export function AuthPage({mode}) {
   const passwordType = showPassword ? 'text' : 'password';
 
   return (
-    <main className="grid min-h-dvh md:grid-cols-2">
-      <aside className="flex flex-col justify-between gap-10 bg-forest p-8 text-white md:p-12">
-        <Link to="/recipes" aria-label="Browse recipes"><Logo /></Link>
-        <div>
-          <h1 className="text-4xl leading-tight font-bold md:text-5xl">Make room<br />for good food.</h1>
-          <ul className="mt-6 grid gap-2 text-[#d2eadb]">{FEATURES.map(feature => <li key={feature}>{feature}</li>)}</ul>
+    <main className="grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:grid-rows-1">
+      <aside className="flex flex-col gap-8 bg-forest px-6 py-6 text-white md:px-12 md:py-10">
+        <Link to="/" aria-label="Cooked home" className="self-start"><Logo /></Link>
+        <div className="hidden lg:block">
+          <Plates className="max-w-[400px]" />
+          <p className="font-display mt-10 text-[40px] leading-[1.05] font-bold tracking-[-0.035em]">Make room<br />for good food.</p>
+          <ul className="mt-5 grid gap-2.5 text-sage">
+            {FEATURES.map(feature => <li key={feature} className="flex items-center gap-2.5"><Icon name="check" className="size-4 shrink-0 text-leaf" strokeWidth={2.4} />{feature}</li>)}
+          </ul>
         </div>
-        <Link to="/recipes" className="text-sm text-[#d2eadb] underline">Browse recipes without an account</Link>
+        <Link to="/recipes" className="mt-auto hidden text-[14px] text-sage underline hover:text-white lg:block">Browse recipes without an account</Link>
       </aside>
-      <section className="m-auto grid w-full max-w-md gap-4 p-8">
-        <h2 className="text-2xl font-bold">{signUp ? 'Create your Cooked account' : 'Sign in to Cooked'}</h2>
-        {auth.notice && !failure && <Callout>{auth.notice}</Callout>}
-        <form className="grid gap-4" onSubmit={submit} noValidate>
-          {signUp && <Field label="Name" error={errors.name}>{input('name', {autoComplete: 'name', maxLength: 60})}</Field>}
-          <Field label="Email" error={errors.email}>{input('email', {type: 'email', autoComplete: 'email', maxLength: 254})}</Field>
-          <Field label="Password" error={errors.password} hint={signUp ? 'At least 8 characters, with a letter and a number.' : undefined}>
-            {input('password', {type: passwordType, autoComplete: signUp ? 'new-password' : 'current-password', maxLength: 200})}
-          </Field>
-          {signUp && (
-            <>
-              <Field label="Confirm password" error={errors.confirm}>{input('confirm', {type: passwordType, autoComplete: 'new-password', maxLength: 200})}</Field>
-              <div className="grid grid-cols-2 gap-3">
-                <Field label="Diet">
-                  {id => (
-                    <select id={id} className="input" value={form.diet} onChange={update('diet')}>
-                      {['balanced', 'vegetarian', 'vegan'].map(diet => <option key={diet} value={diet}>{capitalise(diet)}</option>)}
-                    </select>
-                  )}
-                </Field>
-                <Field label="Daily calories" error={errors.dailyCalorieTarget}>{input('dailyCalorieTarget', {type: 'number', min: 800, max: 5000})}</Field>
-              </div>
-            </>
-          )}
-          <div className="flex flex-wrap justify-between gap-2 text-sm">
-            <label className="flex items-center gap-2">
-              <input type="checkbox" className="accent-forest" checked={showPassword} onChange={event => setShowPassword(event.target.checked)} />Show password
-            </label>
-            <label className="flex items-center gap-2">
-              <input type="checkbox" className="accent-forest" checked={remember} onChange={event => setRemember(event.target.checked)} />Keep me signed in
-            </label>
+      <section className="flex items-start justify-center px-5 py-10 md:px-10 lg:items-center">
+        <div className="grid w-full max-w-[420px] gap-5">
+          <div>
+            <h1 className="font-display text-[30px] leading-tight font-bold tracking-[-0.03em]">{signUp ? 'Create your account' : 'Welcome back'}</h1>
+            <p className="mt-1 text-muted">{signUp ? 'Free, and your first week is planned in a minute.' : 'Sign in to see today’s meals.'}</p>
           </div>
-          <FormError error={failure} />
-          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Please wait…' : signUp ? 'Create account' : 'Sign in'}</button>
-        </form>
-        <Link to={signUp ? '/sign-in' : '/sign-up'} state={location.state} className="text-center text-sm text-forest underline">
-          {signUp ? 'I already have an account' : 'Create an account'}
-        </Link>
+          {auth.notice && !failure && <Callout>{auth.notice}</Callout>}
+          <form className="grid gap-4" onSubmit={submit} noValidate>
+            {signUp && <Field label="Name" error={errors.name}>{input('name', {autoComplete: 'name', maxLength: 60})}</Field>}
+            <Field label="Email" error={errors.email}>{input('email', {type: 'email', autoComplete: 'email', maxLength: 254, inputMode: 'email'})}</Field>
+            <Field label="Password" error={errors.password} hint={signUp ? 'At least 8 characters, with a letter and a number.' : undefined}>
+              {(id, describedBy) => (
+                <span className="relative">
+                  <input id={id} className="input pr-16" value={form.password} onChange={update('password')} aria-invalid={Boolean(errors.password)} aria-describedby={describedBy}
+                    type={passwordType} autoComplete={signUp ? 'new-password' : 'current-password'} maxLength={200} />
+                  <button type="button" className="absolute top-1/2 right-2 -translate-y-1/2 rounded-lg px-2 py-1 text-[13px] font-semibold text-forest hover:bg-mint"
+                    aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>{showPassword ? 'Hide' : 'Show'}<span className="sr-only"> password</span></button>
+                </span>
+              )}
+            </Field>
+            {signUp && (
+              <>
+                <Field label="Confirm password" error={errors.confirm}>{input('confirm', {type: passwordType, autoComplete: 'new-password', maxLength: 200})}</Field>
+                <div className="grid grid-cols-2 gap-3">
+                  <Field label="Diet">
+                    {id => (
+                      <select id={id} className="input" value={form.diet} onChange={update('diet')}>
+                        {['balanced', 'vegetarian', 'vegan'].map(diet => <option key={diet} value={diet}>{capitalise(diet)}</option>)}
+                      </select>
+                    )}
+                  </Field>
+                  <Field label="Daily calories" error={errors.dailyCalorieTarget}>{input('dailyCalorieTarget', {type: 'number', min: 800, max: 5000, inputMode: 'numeric'})}</Field>
+                </div>
+              </>
+            )}
+            <label className="flex items-center gap-2 text-[14px]">
+              <input type="checkbox" className="size-4" checked={remember} onChange={event => setRemember(event.target.checked)} />Keep me signed in on this device
+            </label>
+            <FormError error={failure} />
+            <button type="submit" className="btn btn-primary h-12 text-[15px]" disabled={busy}>{busy ? 'Please wait…' : signUp ? 'Create account' : 'Sign in'}</button>
+          </form>
+          <p className="text-center text-[14px] text-muted">
+            {signUp ? 'Already have an account? ' : 'New to Cooked? '}
+            <Link to={signUp ? '/sign-in' : '/sign-up'} state={location.state} className="font-semibold text-forest underline">{signUp ? 'Sign in' : 'Create an account'}</Link>
+          </p>
+          <Link to="/recipes" className="text-center text-[14px] text-muted underline lg:hidden">Browse recipes without an account</Link>
+        </div>
       </section>
     </main>
   );
