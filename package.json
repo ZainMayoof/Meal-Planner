@@ -1,12 +1,21 @@
 {
   "name": "cooked",
   "private": true,
-  "workspaces": ["catalogue", "server", "client"],
+  "workspaces": [
+    "catalogue",
+    "server",
+    "client"
+  ],
   "scripts": {
     "test": "npm test --workspaces --if-present",
     "start": "npm start -w server",
     "dev": "npm run dev -w server",
     "dev:web": "npm run dev -w client",
     "build:web": "npm run build -w client"
+  },
+  "overrides": {
+    "mongodb-memory-server-core": {
+      "mongodb": "^7.9.1"
+    }
   }
 }
