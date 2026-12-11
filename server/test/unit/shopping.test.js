@@ -18,8 +18,8 @@ const plan = {meals: week.meals.map((item, index) => ({...item, _id: `m${index}`
 
 test('every ingredient has a category', () => {
   expect(Object.keys(CATEGORY_BY_INGREDIENT).sort()).toEqual(data.ingredients.map(item => item.id).sort());
-  expect(fridgeCategory('bread')).toBe('Pantry');
-  expect(fridgeCategory('beef')).toBe('Produce');
+  expect(fridgeCategory('bread')).toBe('Bakery');
+  expect(fridgeCategory('beef')).toBe('Meat & Fish');
   expect(fridgeCategory('milk')).toBe('Dairy');
 });
 

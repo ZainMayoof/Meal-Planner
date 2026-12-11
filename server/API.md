@@ -267,6 +267,7 @@ Ingredient autocomplete. **Serves:** UC03.
     "allergens": [
       "egg"
     ],
+    "category": "Dairy",
     "product": {
       "name": "bahraini eggs 6 pcs",
       "packageQuantity": 6,
@@ -413,11 +414,11 @@ Fridge lots, soonest expiry first. **Serves:** UC03, FR04.
 
 Add stock. **Serves:** UC03, FR04.
 
-**Input:** user. Body: `ingredientId?`, `name` (2 to 60), `quantity` (above 0, whole for pcs, bags, cans, boxes), `unit` (`pcs, g, kg, ml, L, bags, cans, boxes, cups`), `expiryDate` (`YYYY-MM-DD`, not past), `category?` (`Produce|Pantry|Dairy`).
+**Input:** user. Body: `ingredientId?`, `name` (2 to 60), `quantity` (above 0 and at most 100,000, whole for pcs, bags, cans, boxes), `unit` (`pcs, g, kg, ml, L, bags, cans, boxes, cups`), `expiryDate` (`YYYY-MM-DD`, not past and within 10 years), `category?` (`Produce|Pantry|Dairy|Meat & Fish|Bakery`; the web app fills it in from `/api/ingredients`).
 
 **Errors:** `UNAUTHENTICATED` 401, `ACCOUNT_DISABLED` 403, `VALIDATION_ERROR` 400, `NOT_FOUND` 404, `UNIT_NOT_CONVERTIBLE` 422, `INTERNAL_ERROR` 500
 
-`201` for a new lot, `200` with `merged: true` when the same ingredient and expiry date already exist (mixed units are shown in grams). Items without `ingredientId` have `grams: null`, are never merged and are not used for matching.
+`201` for a new lot, `200` with `merged: true` when the same ingredient and expiry date already exist (mixed units are shown in grams). Items without `ingredientId` have `grams: null` and are not used for matching; they merge only with an item of the same name (any case), unit and expiry date.
 
 **Example response** (`201`, shortened):
 

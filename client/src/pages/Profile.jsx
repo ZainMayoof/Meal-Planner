@@ -1,11 +1,25 @@
 import {useState} from 'react';
-import {useNavigate} from 'react-router';
+import {Link, useNavigate} from 'react-router';
 import {api} from '../api.js';
 import {useAuth} from '../auth.jsx';
+import {Icon} from '../components/Icons.jsx';
 import {Callout, FormError, Loaded, Modal, PageHead, useAction, useToast} from '../components/ui.jsx';
 import {passwordProblems} from './Auth.jsx';
 import {ALLERGENS, capitalise} from '../format.js';
 import {useApi} from '../hooks.js';
+
+const ALLERGEN_NAMES = {egg: 'Egg', milk: 'Milk', wheat: 'Wheat', peanut: 'Peanut', 'tree-nut': 'Tree nuts', fish: 'Fish', soy: 'Soy', crustacean: 'Shellfish'};
+
+// A settings block: what it is on the left, the controls on the right.
+const Section = ({title, description, children, id}) => (
+  <section aria-labelledby={id} className="grid gap-4 border-t border-line py-8 first:border-t-0 first:pt-0 md:grid-cols-[260px_minmax(0,1fr)] md:gap-10">
+    <div>
+      <h2 id={id} className="font-display text-xl font-semibold tracking-[-0.01em]">{title}</h2>
+      {description && <p className="mt-1 text-[14px] text-muted">{description}</p>}
+    </div>
+    <div className="min-w-0">{children}</div>
+  </section>
+);
 
 function Preferences({preferences}) {
   const toast = useToast();
@@ -42,31 +56,33 @@ function Preferences({preferences}) {
   };
 
   return (
-    <form className="panel grid gap-4 sm:grid-cols-2" onSubmit={save}>
-      <label className="label">Dietary preference
+    <form className="grid gap-5 sm:grid-cols-2" onSubmit={save}>
+      <label className="label">Diet
         <select className="input" value={form.diet} onChange={update('diet')}>
           {['balanced', 'vegetarian', 'vegan'].map(diet => <option key={diet} value={diet}>{capitalise(diet)}</option>)}
         </select>
-        {form.diet === 'vegan' && <span className="font-normal">The catalogue has no vegan breakfast yet, so a full vegan week cannot be planned.</span>}
+        {form.diet === 'vegan' && <span className="hint">The catalogue has no vegan breakfast yet, so a full vegan week cannot be planned.</span>}
       </label>
-      <label className="label">Daily calorie target<input className="input" type="number" required min="800" max="5000" value={form.dailyCalorieTarget} onChange={update('dailyCalorieTarget')} /></label>
-      <label className="label">Daily protein target in grams (optional)<input className="input" type="number" min="0" step="any" value={form.proteinTargetG} onChange={update('proteinTargetG')} /></label>
-      <label className="label">People you cook for<input className="input" type="number" required min="1" max="8" value={form.householdServings} onChange={update('householdServings')} /></label>
-      <label className="label">Weekly grocery budget in BD
-        <input className="input" required inputMode="decimal" pattern="\s*\d+(\.\d+)?\s*([Bb][Dd])?\s*" title="An amount like 40 or 40 BD" value={form.weeklyBudgetBhd} onChange={update('weeklyBudgetBhd')} />
+      <label className="label">People you cook for<input className="input num" type="number" inputMode="numeric" required min="1" max="8" value={form.householdServings} onChange={update('householdServings')} /></label>
+      <label className="label">Daily calories<input className="input num" type="number" inputMode="numeric" required min="800" max="5000" value={form.dailyCalorieTarget} onChange={update('dailyCalorieTarget')} /><span className="hint">800 to 5000 kcal</span></label>
+      <label className="label">Daily protein in grams<input className="input num" type="number" inputMode="decimal" min="0" max="500" step="any" placeholder="Optional" value={form.proteinTargetG} onChange={update('proteinTargetG')} /></label>
+      <label className="label sm:col-span-2">Weekly grocery budget in BD
+        <input className="input num sm:max-w-[calc(50%-0.625rem)]" required inputMode="decimal" pattern="\s*\d+(\.\d+)?\s*([Bb][Dd])?\s*" title="An amount like 40 or 40 BD" value={form.weeklyBudgetBhd} onChange={update('weeklyBudgetBhd')} />
       </label>
       <fieldset className="sm:col-span-2">
-        <legend className="mb-2 text-xs font-bold text-muted">Allergies to avoid</legend>
-        <div className="flex flex-wrap gap-3">
+        <legend className="mb-2 text-[13px] font-semibold">Allergies to avoid</legend>
+        <div className="flex flex-wrap gap-2">
           {ALLERGENS.map(tag => (
-            <label key={tag} className="flex items-center gap-1.5">
-              <input type="checkbox" className="accent-forest" checked={form.allergies.includes(tag)} onChange={toggle(tag)} />{tag}
+            <label key={tag} className="chip">
+              <input type="checkbox" className="sr-only" checked={form.allergies.includes(tag)} onChange={toggle(tag)} />
+              {form.allergies.includes(tag) && <Icon name="check" className="size-3.5" strokeWidth={2.6} />}{ALLERGEN_NAMES[tag]}
             </label>
           ))}
         </div>
+        <p className="hint mt-2">Recipes with these are never planned for you.</p>
       </fieldset>
       <div className="sm:col-span-2"><FormError error={error} /></div>
-      <button type="submit" className="btn btn-primary sm:col-span-2" disabled={busy}>Save preferences</button>
+      <div className="sm:col-span-2"><button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save preferences'}</button></div>
     </form>
   );
 }
@@ -91,14 +107,13 @@ function ChangePassword({email}) {
   };
 
   return (
-    <form className="panel grid gap-4 sm:grid-cols-3" onSubmit={save}>
-      <h2 className="font-bold sm:col-span-3">Change password</h2>
-      <label className="label">Current password<input className="input" type="password" required autoComplete="current-password" maxLength={200} value={form.currentPassword} onChange={update('currentPassword')} /></label>
+    <form className="grid gap-4 sm:grid-cols-2" onSubmit={save}>
+      <label className="label sm:col-span-2 sm:max-w-[calc(50%-0.5rem)]">Current password<input className="input" type="password" required autoComplete="current-password" maxLength={200} value={form.currentPassword} onChange={update('currentPassword')} /></label>
       <label className="label">New password<input className="input" type="password" required autoComplete="new-password" maxLength={200} value={form.newPassword} onChange={update('newPassword')} /></label>
       <label className="label">Confirm new password<input className="input" type="password" required autoComplete="new-password" maxLength={200} value={form.confirm} onChange={update('confirm')} /></label>
-      <p className="text-sm text-muted sm:col-span-3">At least 8 characters, with a letter and a number. Changing it signs you out on other devices.</p>
-      <div className="sm:col-span-3"><FormError error={error} /></div>
-      <button type="submit" className="btn sm:col-span-3" disabled={busy}>Change password</button>
+      <p className="hint sm:col-span-2">At least 8 characters, with a letter and a number.</p>
+      <div className="sm:col-span-2"><FormError error={error} /></div>
+      <div className="sm:col-span-2"><button type="submit" className="btn" disabled={busy}>Change password</button></div>
     </form>
   );
 }
@@ -117,18 +132,16 @@ function SupportAccess({until}) {
   });
 
   return (
-    <section className="panel grid gap-3">
-      <h2 className="font-bold">Support access</h2>
-      <p className="text-sm text-muted">Admins cannot see your fridge, plans or preferences. If you need help, you can let them for a few days.</p>
+    <div className="grid gap-3">
       {current
-        ? <Callout tone="warn">Support access is on until {new Date(current).toLocaleString()}.</Callout>
-        : <p className="text-sm">Support access is off.</p>}
+        ? <Callout tone="warn">Support can see your kitchen until {new Date(current).toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short'})}.</Callout>
+        : <p className="flex items-center gap-2 text-[14px]"><Icon name="lock" className="size-4 text-forest" />Support access is off.</p>}
       <FormError error={error} />
       <div className="flex flex-wrap gap-2">
-        <button type="button" className="btn btn-small" disabled={busy} onClick={() => change(3)}>Allow for 3 days</button>
+        <button type="button" className="btn btn-small" disabled={busy} onClick={() => change(3)}>{current ? 'Extend to 3 days' : 'Allow for 3 days'}</button>
         {current && <button type="button" className="btn btn-small" disabled={busy} onClick={() => change(0)}>Withdraw access</button>}
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -149,21 +162,22 @@ function DeleteAccount() {
   };
 
   return (
-    <section className="panel grid gap-3">
-      <h2 className="font-bold">Delete account</h2>
-      <p className="text-sm text-muted">Removes your account, fridge, meal plans and shopping lists for good.</p>
-      <button type="button" className="btn btn-danger justify-self-start" onClick={() => setOpen(true)}>Delete my account</button>
+    <>
+      <button type="button" className="btn border-coral/40 text-coral-deep hover:border-coral hover:bg-coral-soft" onClick={() => setOpen(true)}><Icon name="trash" className="size-4" />Delete my account</button>
       {open && (
         <Modal title="Delete your account?" onClose={() => setOpen(false)}>
           <form className="grid gap-4" onSubmit={remove}>
-            <p>This cannot be undone. Enter your password to confirm.</p>
-            <label className="label">Password<input className="input" type="password" required autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} /></label>
+            <p>This removes your account, fridge, meal plans and shopping lists for good. It cannot be undone.</p>
+            <label className="label">Enter your password to confirm<input className="input" type="password" required autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} /></label>
             <FormError error={error} />
-            <button type="submit" className="btn btn-danger" disabled={busy || !password}>Delete everything</button>
+            <div className="flex gap-2">
+              <button type="submit" className="btn btn-danger flex-1" disabled={busy || !password}>Delete everything</button>
+              <button type="button" className="btn" onClick={() => setOpen(false)}>Keep my account</button>
+            </div>
           </form>
         </Modal>
       )}
-    </section>
+    </>
   );
 }
 
@@ -186,22 +200,33 @@ export function Profile() {
   };
   return (
     <>
-      <PageHead title="Make Cooked yours" actions={(
-        <>
-          <button type="button" className="btn" onClick={leave}>Sign out</button>
-          <button type="button" className="btn" onClick={leaveEverywhere}>Sign out everywhere</button>
-        </>
-      )}>
-        These preferences shape your nutrition and weekly meal plan.
+      <PageHead title="Make Cooked yours" documentTitle="Profile" actions={
+        <button type="button" className="btn" onClick={leave}><Icon name="logout" className="size-4" />Sign out</button>
+      }>
+        These preferences shape your nutrition targets and every weekly plan.
       </PageHead>
-      <Loaded request={request}>
+      <Loaded request={request} fallback={<div role="status" aria-label="Loading" className="skeleton h-96" />}>
         {me => (
-          <div className="grid gap-4">
-            <p className="text-muted">{me.name}{me.email ? `, ${me.email}` : ''}{me.role === 'admin' ? ' (admin)' : ''}</p>
-            <Preferences preferences={me.preferences} />
-            <ChangePassword email={me.email} />
-            <SupportAccess until={me.supportAccessUntil} />
-            <DeleteAccount />
+          <div className="surface p-5 md:p-8">
+            <div className="mb-8 flex flex-wrap items-center gap-4 rounded-2xl bg-mint p-4">
+              <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-forest font-display text-xl font-bold text-white">
+                {me.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join('')}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-xl font-semibold">{me.name}</p>
+                <p className="truncate text-[14px] text-muted">{me.email}{me.role === 'admin' ? ', administrator' : ''}</p>
+              </div>
+              {me.role === 'admin' && <Link to="/admin" className="btn btn-small"><Icon name="lock" className="size-4" />Admin</Link>}
+            </div>
+            <Section id="prefs" title="Food and budget" description="Used for recipe filters, nutrition targets and the weekly plan."><Preferences preferences={me.preferences} /></Section>
+            <Section id="password" title="Password" description="Changing it signs you out on your other devices."><ChangePassword email={me.email} /></Section>
+            <Section id="support" title="Support access" description="Admins cannot see your fridge, plans or preferences. If you need help, you can let them for a few days.">
+              <SupportAccess until={me.supportAccessUntil} />
+            </Section>
+            <Section id="sessions" title="Devices" description="Sign out on every phone and computer that uses your account.">
+              <button type="button" className="btn" onClick={leaveEverywhere}><Icon name="logout" className="size-4" />Sign out everywhere</button>
+            </Section>
+            <Section id="delete" title="Delete account" description="Removes your account and all of its data for good."><DeleteAccount /></Section>
           </div>
         )}
       </Loaded>

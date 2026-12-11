@@ -99,7 +99,7 @@ export function AuthProvider({children}) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-const Waiting = () => <p role="status" className="p-8 text-muted">Loading…</p>;
+const Waiting = () => <div role="status" aria-label="Loading" className="skeleton h-40" />;
 
 // Pages for signed-in users only. Guests go to sign in, then come back.
 export function RequireAuth() {

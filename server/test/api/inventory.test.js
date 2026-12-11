@@ -104,3 +104,27 @@ test('changing the unit needs a quantity in that unit', async () => {
   expect((await InventoryItem.findById(body.item.id).lean()).grams).toBe(1030);
   expect((await as(alice).patch(url, {unit: 'ml', quantity: 1000}).expect(200)).body.grams).toBe(1030);
 });
+
+test('refuses absurd amounts and far-off expiry dates, so stock maths stays finite', async () => {
+  const huge = await as(alice).post('/api/inventory', {...milk, quantity: 1e308}).expect(400);
+  expect(huge.body.error.details[0].field).toBe('quantity');
+  const far = await as(alice).post('/api/inventory', {...milk, expiryDate: '9999-12-31'}).expect(400);
+  expect(far.body.error.details).toEqual([{field: 'expiryDate', message: 'Expiry date must be within 10 years.'}]);
+  await as(alice).post('/api/inventory', {...milk, expiryDate: '2036-12-01'}).expect(201);
+  expect(await InventoryItem.countDocuments({userId: alice._id})).toBe(1);
+});
+
+test('free-text items merge when the name, unit and expiry match', async () => {
+  const tofu = {name: 'Tofu', quantity: 1, unit: 'boxes', expiryDate: '2026-12-12', category: 'Dairy'};
+  await as(alice).post('/api/inventory', tofu).expect(201);
+  const merged = await as(alice).post('/api/inventory', {...tofu, name: ' tofu '}).expect(200);
+  expect(merged.body).toMatchObject({merged: true, item: {name: 'Tofu', quantity: 2, unit: 'boxes', grams: null}});
+  await as(alice).post('/api/inventory', {...tofu, name: 'Tofu (silken)'}).expect(201);
+  await as(alice).post('/api/inventory', {...tofu, unit: 'g', quantity: 400}).expect(201);
+  expect(await InventoryItem.countDocuments({userId: alice._id})).toBe(3);
+});
+
+test('ingredient search suggests the fridge category', async () => {
+  const {body} = await request(app).get('/api/ingredients?q=chicken').expect(200);
+  expect(body[0]).toMatchObject({id: 'chicken', category: 'Meat & Fish'});
+});

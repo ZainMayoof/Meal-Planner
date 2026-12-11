@@ -41,6 +41,8 @@ test.each(['bags', 'cans', 'boxes'])('%s count as retail packs', unit => {
 test('quantity rules', () => {
   expect(code(() => convert('egg', 1.5, 'pcs'))).toBe('VALIDATION_ERROR');
   expect(code(() => convert('flour', 0, 'g'))).toBe('VALIDATION_ERROR');
+  expect(code(() => convert('flour', 1e308, 'kg'))).toBe('VALIDATION_ERROR');
+  expect(convert('flour', 100_000, 'g').grams).toBe(100_000);
 });
 
 test('accepted units', () => {

@@ -45,5 +45,16 @@ export async function api(path, {method = 'GET', body, signal, token = session.t
   return data;
 }
 
-// Recipe photos come back as /images/... when the API has no PUBLIC_BASE_URL.
-export const asset = url => (url?.startsWith('/') ? `${BASE}${url}` : url);
+// Recipe photos: the web app ships small WebP copies (scripts/recipe-images.mjs), so they load from the CDN
+// instead of the API. Any other image comes from the API, as /images/... when it has no PUBLIC_BASE_URL.
+const RECIPE_PHOTO = /\/images\/(cooked-\d+)\.(?:jpe?g|png|webp)$/i;
+export const asset = (url, width = 720) => {
+  const photo = url?.match(RECIPE_PHOTO);
+  if (photo) return `/recipes/${photo[1]}-${[160, 360].includes(width) ? width : 720}.webp`;
+  return url?.startsWith('/') ? `${BASE}${url}` : url;
+};
+
+// The photo for a catalogue recipe id, for places (like a saved plan) that keep only the id.
+export const recipePhoto = (recipeId, width = 160) => (/^cooked-\d+$/.test(recipeId ?? '') ? `/recipes/${recipeId}-${[160, 360].includes(width) ? width : 720}.webp` : undefined);
+// A photo that fails to load leaves the plain plate colour instead of a broken image.
+export const hideBroken = event => { event.currentTarget.style.visibility = 'hidden'; };

@@ -1,6 +1,7 @@
 import {Router} from 'express';
 import {z} from 'zod';
 import {getCatalogue} from '../catalogue/cache.js';
+import {fridgeCategory} from '../domain/categories.js';
 import {acceptedUnits} from '../domain/units.js';
 import {optionalUser} from '../middleware/currentUser.js';
 import {validate} from '../middleware/validate.js';
@@ -29,6 +30,8 @@ ingredientsRouter.get('/', optionalUser, validate({query}), async (req, res) => 
       id: ingredient.id,
       name: ingredient.name,
       allergens: ingredient.allergens,
+      // The fridge category the add-item form preselects.
+      category: fridgeCategory(ingredient.id),
       product: product ? {
         name: product.name,
         packageQuantity: product.packageQuantity,

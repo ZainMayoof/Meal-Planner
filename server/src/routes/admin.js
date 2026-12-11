@@ -120,7 +120,7 @@ adminRouter.patch('/users/:userId', validate({params: idParams, body: userChange
   // Disabling also retires the account's tokens, so open sessions end at once.
   const update = {$set: changes, ...(changes.disabled && {$inc: {tokenVersion: 1}})};
   const user = await User.findOneAndUpdate({_id: target._id}, update, {new: true, runValidators: true}).lean();
-  audit(req, 'admin_user_updated', `${target.email ?? target._id}: ${JSON.stringify(changes)}`);
+  await audit(req, 'admin_user_updated', `${target.email ?? target._id}: ${JSON.stringify(changes)}`);
   res.json(presentAccount(user));
 });
 
@@ -129,7 +129,7 @@ adminRouter.delete('/users/:userId', validate({params: idParams}), async (req, r
   const target = await findAccount(req.valid.params.userId);
   await assertKeepsAnAdmin(req, target, {deleted: true});
   await deleteUserData(target._id);
-  audit(req, 'admin_user_deleted', String(target.email ?? target._id));
+  await audit(req, 'admin_user_deleted', String(target.email ?? target._id));
   res.status(204).end();
 });
 
@@ -143,7 +143,7 @@ adminRouter.get('/users/:userId/support', validate({params: idParams}), async (r
     InventoryItem.find({userId: target._id, status: 'active'}).sort({expiryDate: 1}).lean(),
     MealPlan.findOne({userId: target._id, weekStart: weekStartOf(todayFor(req))}).lean()
   ]);
-  audit(req, 'admin_support_view', String(target.email ?? target._id));
+  await audit(req, 'admin_support_view', String(target.email ?? target._id));
   res.json({
     user: presentAccount(target),
     supportAccessUntil: target.supportAccessUntil,
@@ -175,13 +175,13 @@ adminRouter.post('/substitutions', validate({body: substitutionBody}), async (re
   }
   if (await Substitution.exists({ingredientId, substituteId})) throw new AppError('CONFLICT', 'That substitution already exists.');
   const created = (await Substitution.create(req.valid.body)).toObject();
-  audit(req, 'admin_substitution_added', `${ingredientId} -> ${substituteId}`);
+  await audit(req, 'admin_substitution_added', `${ingredientId} -> ${substituteId}`);
   res.status(201).json({id: created._id, ingredientId, substituteId, ratio: created.ratio, note: created.note});
 });
 
 adminRouter.delete('/substitutions/:substitutionId', validate({params: substitutionParams}), async (req, res) => {
   const removed = await Substitution.findByIdAndDelete(req.valid.params.substitutionId).lean();
   if (!removed) throw new AppError('NOT_FOUND', 'Substitution not found.');
-  audit(req, 'admin_substitution_deleted', `${removed.ingredientId} -> ${removed.substituteId}`);
+  await audit(req, 'admin_substitution_deleted', `${removed.ingredientId} -> ${removed.substituteId}`);
   res.status(204).end();
 });

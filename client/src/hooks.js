@@ -26,3 +26,14 @@ export function useApi(path, {keep = false} = {}) {
     reload: useCallback(() => setVersion(value => value + 1), [])
   };
 }
+
+const SITE = 'Cooked';
+const DEFAULT_DESCRIPTION = 'Cooked plans a week of meals around the food already in your fridge, then builds the shopping list and keeps your grocery budget in Bahraini dinar.';
+
+// Sets the browser tab title (and the description search engines read) for each screen.
+export function usePageTitle(title, description = DEFAULT_DESCRIPTION) {
+  useEffect(() => {
+    document.title = title ? `${title} | ${SITE}` : `${SITE}: meal planning that starts with your fridge`;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+  }, [title, description]);
+}

@@ -61,9 +61,9 @@ export async function optionalUser(req, res, next) {
 }
 
 // Role-based access control. Use after requireUser.
-export const requireRole = (...roles) => (req, res, next) => {
+export const requireRole = (...roles) => async (req, res, next) => {
   if (!roles.includes(req.user?.role)) {
-    audit(req, 'forbidden', `${req.method} ${req.originalUrl}`);
+    await audit(req, 'forbidden', `${req.method} ${req.originalUrl}`);
     throw new AppError('FORBIDDEN', 'You do not have permission to do that.');
   }
   next();

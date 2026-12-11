@@ -21,9 +21,15 @@ inventorySchema.index({userId: 1, ingredientId: 1, expiryDate: 1});
 export const InventoryItem = mongoose.model('InventoryItem', inventorySchema, 'cooked_inventory_items');
 
 // UC03 alternate flow: stock with the same ingredient and expiry date is one lot.
+// Free-text items merge when the name (any case), unit and expiry date all match.
+const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 export async function addLot(userId, added, session) {
-  const lot = added.ingredientId && await InventoryItem
-    .findOne({userId, ingredientId: added.ingredientId, expiryDate: added.expiryDate, status: 'active'})
+  const same = added.ingredientId
+    ? {ingredientId: added.ingredientId}
+    : {ingredientId: null, unit: added.unit, name: new RegExp(`^${escape(added.name.trim())}$`, 'i')};
+  const lot = await InventoryItem
+    .findOne({userId, ...same, expiryDate: added.expiryDate, status: 'active'})
     .session(session);
   if (lot) {
     lot.set(mergeLot(lot, added));

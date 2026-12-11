@@ -4,9 +4,11 @@ Cooked is a web app that helps students and households plan a week of meals arou
 
 COSC 484 / 485 Web Engineering project, supervised by Dr. Husain Hameed.
 
+**Live app:** https://cooked-ph7.pages.dev (web app on Cloudflare Pages, API on Render at https://meal-planner-my2d.onrender.com. The free API plan sleeps when idle, so the first request can take up to a minute.)
+
 **Live prototype:** https://zainmayoof.github.io/Meal-Planner/
 
-> **Which is which?** The app is in [`client/`](client) (React) and [`server/`](server) (API). The early HTML prototype is kept in [`prototype/`](prototype) for reference and is not connected to the API. The live link above is served from the [`prototype` branch](https://github.com/ZainMayoof/Meal-Planner/tree/prototype).
+> **Which is which?** The app is in [`client/`](client) (React) and [`server/`](server) (API). The early HTML prototype is kept in [`prototype/`](prototype) for reference and is not connected to the API. The prototype link above is served from the [`prototype` branch](https://github.com/ZainMayoof/Meal-Planner/tree/prototype).
 
 ![Cooked dashboard](docs/screenshots/dashboard.png)
 
@@ -67,23 +69,24 @@ prototype/            Early HTML prototype, kept for reference
   assets/css/styles.css Shared styles and design tokens (colours, spacing)
   assets/js/app.js      Shared behaviour: pop-ups, messages, form validation, search
   assets/images/        Meal photos
-docs/                 Screenshots and the navigation-flow diagram
+docs/                 Screenshots, the navigation-flow diagram and quality check results (docs/quality)
 ```
 
 ## Run the API
 
-Needs Node.js 22.14 or newer. From the repository root:
+Needs Node.js 22.14 or newer and a MongoDB database that supports transactions (any MongoDB Atlas cluster, including the free tier). From the repository root:
 
 1. Install: `npm install`
 2. Copy `.env.example` to `.env` and fill in `MONGODB_URI`, `MONGODB_DB` and `JWT_SECRET` (generate it with `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`). Never commit `.env`.
-3. Optional demo account: `npm run seed:demo -w server` creates `demo@cooked.invalid` and prints its password (or uses `DEMO_PASSWORD`).
-4. Load the ingredient substitutions (once): `npm run seed:substitutions -w server`
-5. Start: `npm run dev`
-6. Check: `curl http://localhost:4000/api/health` (use your `PORT` if you changed it)
+3. Set up the database: `npm run seed -w catalogue -- --apply` loads the 40 recipes, 61 ingredients, 60 Talabat Mart products and photo records into `MONGODB_DB`. Without `--apply` it only checks the data. The app's own collections (users, fridge items, plans, shopping lists) are created on first use; their schemas are in [`server/src/models/`](server/src/models).
+4. Optional demo account: `npm run seed:demo -w server` creates `demo@cooked.invalid` and prints its password (or uses `DEMO_PASSWORD`).
+5. Load the ingredient substitutions (once): `npm run seed:substitutions -w server`
+6. Start: `npm run dev`
+7. Check: `curl http://localhost:4000/api/health` (use your `PORT` if you changed it). It should report 40 recipes.
 
 To make an admin, register in the app, then run `npm run make-admin -w server -- you@example.com`.
 
-Run the tests with `npm test`. Routes are described in [`server/API.md`](server/API.md), and [`server/postman/`](server/postman) holds a Postman collection.
+Run the tests with `npm test` from the repository root. The API tests start a throwaway in-memory MongoDB (downloaded once by `mongodb-memory-server`), so they never touch Atlas and need no `.env`. Routes are described in [`server/API.md`](server/API.md), and [`server/postman/`](server/postman) holds a Postman collection.
 
 ## Run the web app
 
@@ -95,13 +98,19 @@ The React and Tailwind CSS app is in [`client/`](client). Start the API first (a
 
 In development the app forwards `/api` and `/images` to the API on your `PORT`. It reads and writes data only through the API, which is what connects to MongoDB Atlas.
 
-**Deploying:** on Vercel set the root directory to `client`, set `VITE_API_URL` to the API address, and set `CORS_ORIGIN` on the API to the web address. See [`client/.env.example`](client/.env.example). On Render set `NODE_ENV=production`, `TRUST_PROXY=1`, a new `JWT_SECRET` and `CORS_ORIGIN`; never reuse the local secret.
+Recipe photos are served by the web app as small WebP files in `client/public/recipes/`. After changing a photo in `catalogue/assets/`, run `npm run images -w client` to make them again.
+
+**Deploying:** on Cloudflare Pages set the root directory to `client`, the build command to `npm run build` and the output directory to `dist`, and set `VITE_API_URL` to the API address. `client/public/_headers` sets the security headers there (Vercel uses `client/vercel.json` instead). Set `CORS_ORIGIN` on the API to the web address. See [`client/.env.example`](client/.env.example). On Render set `NODE_ENV=production`, `TRUST_PROXY=1`, a new `JWT_SECRET` and `CORS_ORIGIN`; never reuse the local secret.
+
+## Quality checks
+
+Every main page scores 96 to 100 for performance and 100 for accessibility, best practices and SEO in Lighthouse, passes the Nu HTML Checker (the engine behind the W3C validator) with no errors or warnings, and was tested in Chrome and Firefox. Results and screenshots are in [`docs/quality/`](docs/quality).
 
 ## Security
 
 Accounts use bcrypt-hashed passwords and expiring JWT logins, with user and admin roles, rate-limited login, server-side validation, and secrets kept in environment variables. Guests can browse recipes; everything else needs an account, and users only ever reach their own data. Details are in [`docs/SECURITY.md`](docs/SECURITY.md).
 
-## Planned full stack
+## Full stack
 
 | Layer | Technology |
 |---|---|
@@ -111,8 +120,8 @@ Accounts use bcrypt-hashed passwords and expiring JWT logins, with user and admi
 | Authentication | JWT, bcrypt |
 | Recipe data | Our own catalogue of 40 recipes in MongoDB (no external recipe API) |
 | External services | Talabat Mart product links |
-| Hosting | Vercel (frontend), Render (backend), MongoDB Atlas |
-| Testing | Jest, React Testing Library, Postman |
+| Hosting | Cloudflare Pages (frontend), Render (backend), MongoDB Atlas |
+| Testing | Jest, Supertest, mongodb-memory-server, Node test runner, Postman |
 
 ## Branches
 
