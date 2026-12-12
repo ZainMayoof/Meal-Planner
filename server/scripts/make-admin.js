@@ -23,7 +23,7 @@ if (!config.mongodbUri || !config.mongodbDb) {
 
 try {
   await connectDb(config.mongodbUri, config.mongodbDb);
-  const user = await User.findOneAndUpdate({email}, {$set: {role: remove ? 'user' : 'admin'}}, {new: true});
+  const user = await User.findOneAndUpdate({email}, {$set: {role: remove ? 'user' : 'admin'}}, {returnDocument: 'after'});
   if (!user) throw new Error(`No account uses ${email}. Register it in the app first.`);
   console.log(`${email} is now ${user.role === 'admin' ? 'an admin' : 'a normal user'}. The change applies on their next request.`);
 } catch (error) {

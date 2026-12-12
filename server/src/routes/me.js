@@ -49,7 +49,7 @@ meRouter.get('/', (req, res) => res.json(presentUser(req.user)));
 
 // UC02
 meRouter.patch('/', validate({body: profileBody}), async (req, res) => {
-  const user = await User.findOneAndUpdate({_id: req.userId}, {$set: req.valid.body}, {new: true, runValidators: true}).lean();
+  const user = await User.findOneAndUpdate({_id: req.userId}, {$set: req.valid.body}, {returnDocument: 'after', runValidators: true}).lean();
   res.json(presentUser(user));
 });
 
@@ -58,7 +58,7 @@ meRouter.patch('/preferences', validate({body: preferences}), async (req, res) =
   const changes = Object.fromEntries(
     Object.entries(req.valid.body).map(([key, value]) => [`preferences.${key}`, value])
   );
-  const user = await User.findOneAndUpdate({_id: req.userId}, {$set: changes}, {new: true, runValidators: true}).lean();
+  const user = await User.findOneAndUpdate({_id: req.userId}, {$set: changes}, {returnDocument: 'after', runValidators: true}).lean();
   res.json(presentUser(user));
 });
 
@@ -70,7 +70,7 @@ meRouter.post('/password', limit('auth'), validate({body: passwordBody}), async 
   const user = await User.findOneAndUpdate(
     {_id: req.userId},
     {$set: {passwordHash: await hashPassword(newPassword, config.bcryptRounds)}, $inc: {tokenVersion: 1}},
-    {new: true}
+    {returnDocument: 'after'}
   ).lean();
   await audit(req, 'password_changed');
   res.json(session(user, config));
@@ -80,7 +80,7 @@ meRouter.post('/password', limit('auth'), validate({body: passwordBody}), async 
 meRouter.put('/support-access', validate({body: supportBody}), async (req, res) => {
   const {days} = req.valid.body;
   const until = days === 0 ? null : new Date(Date.now() + days * 24 * 60 * 60 * 1000);
-  const user = await User.findOneAndUpdate({_id: req.userId}, {$set: {supportAccessUntil: until}}, {new: true}).lean();
+  const user = await User.findOneAndUpdate({_id: req.userId}, {$set: {supportAccessUntil: until}}, {returnDocument: 'after'}).lean();
   await audit(req, 'support_access_changed', days === 0 ? 'Withdrawn' : `Granted for ${days} days`);
   res.json(presentUser(user));
 });

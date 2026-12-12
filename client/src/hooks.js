@@ -35,5 +35,7 @@ export function usePageTitle(title, description = DEFAULT_DESCRIPTION) {
   useEffect(() => {
     document.title = title ? `${title} | ${SITE}` : `${SITE}: meal planning that starts with your fridge`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    // Each page is its own canonical address, so search engines do not fold every page into the start page.
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${location.origin}${location.pathname}`);
   }, [title, description]);
 }
