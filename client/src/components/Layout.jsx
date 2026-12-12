@@ -49,11 +49,11 @@ export function Layout({children}) {
         </nav>
         <div className="mt-auto">
           {signedIn ? (
-            <NavLink to="/profile" className={({isActive}) => `flex items-center gap-3 rounded-xl p-2.5 transition-colors ${isActive ? 'bg-paper text-forest' : 'hover:bg-white/10'}`}>
+            <NavLink to="/profile" className={({isActive}) => `group flex items-center gap-3 rounded-xl p-2.5 transition-colors ${isActive ? 'bg-paper text-forest' : 'hover:bg-white/10'}`}>
               <Avatar user={user} />
               <span className="min-w-0">
                 <span className="block truncate text-[14px] font-semibold">{user?.name ?? 'Your account'}</span>
-                <span className="block text-[12px] opacity-75">Profile and settings</span>
+                <span className="block text-[12px] text-sage group-aria-[current=page]:text-muted">Profile and settings</span>
               </span>
             </NavLink>
           ) : (

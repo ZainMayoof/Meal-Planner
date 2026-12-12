@@ -43,3 +43,5 @@ The same flows were run in Chrome 158 and Firefox 155 at 1440 px and 390 px wide
 | Security headers in `vercel.json` were not applied on Cloudflare Pages | Checking the live site's response headers | Added `client/public/_headers` with the same policy |
 | A `<button>` inside a `<label>` on the sign-in form, and `<dd>` before `<dt>` on the recipe page | Nu HTML Checker | Restructured the markup |
 | `robots.txt`, a sitemap, a canonical link and social preview tags were missing | Lighthouse SEO and review | Added `robots.txt`, `sitemap.xml` (all 40 recipes), canonical URL, Open Graph image and JSON-LD |
+| Every page's canonical link pointed at the start page, so Lighthouse SEO was 92 on nine pages of the live site | Lighthouse SEO on the live site (desktop) | Each page now sets its own canonical address |
+| The faded "Profile and settings" label in the sidebar failed contrast on the Profile page | Lighthouse accessibility on the live site | Uses a solid muted colour instead of 75% opacity |
