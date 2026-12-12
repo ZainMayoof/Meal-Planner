@@ -119,7 +119,7 @@ mealPlansRouter.post('/generate', validate({body: generateBody}), async (req, re
     plan = await MealPlan.findOneAndUpdate(
       {_id: existing._id, userId: req.userId, revision: existing.revision},
       {$set: data, $inc: {revision: 1}},
-      {new: true, runValidators: true}
+      {returnDocument: 'after', runValidators: true}
     ).lean();
     if (!plan) throw changed();
   } else {
@@ -192,7 +192,7 @@ mealPlansRouter.patch('/:planId/meals/:mealId', validate({body: mealPatch}), asy
   const updated = await MealPlan.findOneAndUpdate(
     {_id: plan._id, userId: req.userId, revision},
     {$set: {meals: priced.meals, budget, warnings}, $inc: {revision: 1}},
-    {new: true, runValidators: true}
+    {returnDocument: 'after', runValidators: true}
   ).lean();
   if (!updated) throw changed();
   res.json(present(updated, catalogue, req.user.preferences));
@@ -362,7 +362,7 @@ mealPlansRouter.post('/:planId/replan', validate({body: replanBody}), async (req
         },
         $inc: {revision: 1}
       },
-      {new: true, runValidators: true, session}
+      {returnDocument: 'after', runValidators: true, session}
     ).lean();
     if (!updated) throw changed();
     return {plan: updated, keptCount: kept.length, replacedCount: updated.meals.length - kept.length};

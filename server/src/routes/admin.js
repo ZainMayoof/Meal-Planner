@@ -119,7 +119,7 @@ adminRouter.patch('/users/:userId', validate({params: idParams, body: userChange
   await assertKeepsAnAdmin(req, target, changes);
   // Disabling also retires the account's tokens, so open sessions end at once.
   const update = {$set: changes, ...(changes.disabled && {$inc: {tokenVersion: 1}})};
-  const user = await User.findOneAndUpdate({_id: target._id}, update, {new: true, runValidators: true}).lean();
+  const user = await User.findOneAndUpdate({_id: target._id}, update, {returnDocument: 'after', runValidators: true}).lean();
   await audit(req, 'admin_user_updated', `${target.email ?? target._id}: ${JSON.stringify(changes)}`);
   res.json(presentAccount(user));
 });

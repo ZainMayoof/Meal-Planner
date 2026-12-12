@@ -44,7 +44,7 @@ export async function seedDemo({clock, timezone, password, bcryptRounds = 12} = 
       ...(password && {passwordHash: await hashPassword(password, bcryptRounds)}),
       preferences: {diet: 'balanced', allergies: [], dailyCalorieTarget: 2000, householdServings: 2, weeklyBudgetBhd: 40}
     }},
-    {upsert: true, new: true, runValidators: true}
+    {upsert: true, returnDocument: 'after', runValidators: true}
   );
   await InventoryItem.deleteMany({userId: user._id});
   await InventoryItem.insertMany(rows.map(row => ({...row, userId: user._id})));
