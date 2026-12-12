@@ -45,3 +45,4 @@ The same flows were run in Chrome 158 and Firefox 155 at 1440 px and 390 px wide
 | `robots.txt`, a sitemap, a canonical link and social preview tags were missing | Lighthouse SEO and review | Added `robots.txt`, `sitemap.xml` (all 40 recipes), canonical URL, Open Graph image and JSON-LD |
 | Every page's canonical link pointed at the start page, so Lighthouse SEO was 92 on nine pages of the live site | Lighthouse SEO on the live site (desktop) | Each page now sets its own canonical address |
 | The faded "Profile and settings" label in the sidebar failed contrast on the Profile page | Lighthouse accessibility on the live site | Uses a solid muted colour instead of 75% opacity |
+| The Meat & Fish aisle heading on the shopping list had an `id` with spaces in it | W3C validator (validator.w3.org) on the live Shopping list | Aisle ids are now lowercase words joined by hyphens, such as `aisle-meat-fish` |

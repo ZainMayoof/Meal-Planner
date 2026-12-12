@@ -7,6 +7,9 @@ import {WeekPicker} from '../components/WeekPicker.jsx';
 import {addDays, bhd, grams, todayDate, weekStartOf} from '../format.js';
 import {useApi} from '../hooks.js';
 
+// An id may not contain spaces, so "Meat & Fish" becomes "aisle-meat-fish".
+const aisleId = category => `aisle-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
 function CheckOff({item, onClose, onConfirm, busy, error}) {
   const [addToInventory, setAdd] = useState(true);
   const [expiryDate, setExpiry] = useState(() => addDays(todayDate(), 7));
@@ -91,8 +94,8 @@ export function Shopping() {
                     </label>
                   )}
                   {categories.map(category => (
-                    <section key={category} aria-labelledby={`aisle-${category}`}>
-                      <h2 id={`aisle-${category}`} className="mb-2 flex items-baseline gap-2 font-display text-lg font-semibold">
+                    <section key={category} aria-labelledby={aisleId(category)}>
+                      <h2 id={aisleId(category)} className="mb-2 flex items-baseline gap-2 font-display text-lg font-semibold">
                         {category}<span className="num font-sans text-[13px] font-medium text-muted">{shown.filter(item => item.category === category).length}</span>
                       </h2>
                       <ul className="surface divide-y divide-line">
